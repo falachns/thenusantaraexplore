@@ -6,8 +6,8 @@ export interface NavItem {
 export interface ExperienceSlide {
   id: string;
   tag: string;
-  titleId: string;
-  titleEn: string;
+  title: string;
+  subtitle: string;
   description: string;
   image: string;
   alt: string;
@@ -81,62 +81,62 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
   {
     id: "interior",
     tag: "THE INTERIOR",
-    titleId: "Koridor Tenang Bernuansa Kawung",
-    titleEn: "Quiet corridors woven with Batik Kawung craft",
+    title: "Serene Kawung Corridors",
+    subtitle: "Acoustic sanctuary with brass & batik craft",
     description:
-      "Warm lantern lighting traces brass trim and batik carpets along sound-insulated carriages.",
+      "Warm lantern lighting traces carved brass trim and custom batik carpets along sound-insulated carriages.",
     image: "/images/interior-corridor.webp",
     alt: "Warm golden corridor inside The Nusantara Explorer train with ceiling lanterns and patterned batik carpet",
   },
   {
     id: "dining",
     tag: "THE DINING EXPERIENCE",
-    titleId: "Santapan Istimewa di Atas Rel",
-    titleEn: "Curated Nusantara fine dining in motion",
+    title: "Bespoke Gastronomy in Motion",
+    subtitle: "Curated Nusantara fine dining",
     description:
-      "Wayang artistry and brass lattice screens frame multi-course regional dining prepared fresh on board.",
+      "Wayang artistry and brass lattice screens frame multi-course regional menus plated fresh on board.",
     image: "/images/dining-restaurant.webp",
     alt: "The Nusantara Explorer Grand Restaurant carriage featuring marble dining table, brass partitions, and traditional wayang wall motifs",
   },
   {
     id: "lounge",
     tag: "THE LOUNGE",
-    titleId: "Alunan Piano di Setiap Perjalanan",
-    titleEn: "Live piano melodies and panoramic salon seating",
+    title: "An Intimate Evening Piano Salon",
+    subtitle: "Live melodies & panoramic views",
     description:
-      "Swivel armchairs, an onboard bar, and a live Clavinova piano create an intimate evening salon.",
+      "Plush swivel armchairs, a private bar, and a live Clavinova piano create an unhurried evening gathering space.",
     image: "/images/lounge-piano.webp",
     alt: "The Nusantara Explorer Lounge carriage with ivory swivel chairs, gold ceiling accents, bar counter, and piano",
   },
   {
     id: "suites",
     tag: "PRIVATE SUITES",
-    titleId: "Ruang Istirahat Pribadi Penuh Kehangatan",
-    titleEn: "Restful private suites with Wayang & Kawung detail",
+    title: "Artisan Sleeper Sanctuaries",
+    subtitle: "Wayang Gunungan & Batik Kawung detail",
     description:
-      "Tailored upholstery and blackout blinds meet Javanese brasswork and custom batik textiles.",
+      "Tailored upholstery and blackout blinds meet Javanese brass metalwork and custom batik textiles.",
     image: "/images/cabin-signature.webp",
     alt: "Signature Class sleeper suite aboard The Nusantara Explorer featuring Wayang Gunungan brass headboard and Batik Kawung bedding",
   },
   {
     id: "kitchen",
     tag: "CULINARY GALLEY",
-    titleId: "Dapur Modern Tanpa Asap",
-    titleEn: "Modern smoke-free onboard culinary galley",
+    title: "Modern Smoke-Free Galley",
+    subtitle: "Live culinary preparation on board",
     description:
-      "A modern stainless steel galley supports live cooking and warm plated service throughout the voyage.",
+      "A bespoke stainless steel galley enables our culinary brigade to serve warm, freshly plated courses throughout the journey.",
     image: "/images/facility-kitchen.webp",
     alt: "Stainless steel onboard kitchen galley aboard The Nusantara Explorer prepared for live culinary service",
   },
   {
     id: "meeting",
     tag: "MEETING WITH THE VIEW",
-    titleId: "Ruang Pertemuan Eksklusif Berlatar Lanskap",
-    titleEn: "Exclusive private dining & executive gathering space",
+    title: "Private Executive & Diplomatic Table",
+    subtitle: "Bespoke dining & high tea salon",
     description:
-      "Tailored for diplomatic charters and intimate gatherings with Nusantara high tea.",
+      "Designed for state charters, executive briefings, and private celebrations framed by Java's landscapes.",
     image: "/images/dining-meeting.webp",
-    alt: "Private executive dining table set with traditional Indonesian kue, glassware, and floral centerpiece",
+    alt: "Private executive dining table set with traditional Indonesian delicacies, glassware, and floral centerpiece",
   },
 ];
 
@@ -395,11 +395,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 ];
 
 export const BRAND_PILLARS = [
-  { id: "elegan", wordId: "ELEGAN", wordEn: "Elegant", detail: "Refined brass craft and unhurried grace." },
-  { id: "hangat", wordId: "HANGAT", wordEn: "Warm", detail: "Golden lighting and genuine hospitality." },
-  { id: "berbudaya", wordId: "BERBUDAYA", wordEn: "Cultured", detail: "Batik Kawung and Wayang heritage." },
-  { id: "tenang", wordId: "TENANG", wordEn: "Calm", detail: "Acoustic serenity and generous space." },
-  { id: "berkesan", wordId: "BERKESAN", wordEn: "Memorable", detail: "Built at Balai Yasa Surabaya Gubeng." },
+  { id: "elegant", title: "ELEGANT", subtitle: "Timeless Poise", detail: "Refined brass craft and unhurried grace." },
+  { id: "warm", title: "WARM", subtitle: "Gracious Hosting", detail: "Golden lighting and attentive personal care." },
+  { id: "cultured", title: "CULTURED", subtitle: "Living Heritage", detail: "Batik Kawung and Wayang artistry throughout." },
+  { id: "calm", title: "CALM", subtitle: "Private Serenity", detail: "Acoustic stillness and generous living space." },
+  { id: "memorable", title: "MEMORABLE", subtitle: "Artisan Built", detail: "Hand-crafted at Balai Yasa Surabaya Gubeng." },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [

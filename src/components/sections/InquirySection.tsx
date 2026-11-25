@@ -556,8 +556,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                 <p className="flex items-center gap-2 text-xs text-[#9AB3AC]">
                   <Shield className="size-4 text-[#C5A24E]" aria-hidden="true" />
                   <span>
-                    Phase 1 concierge inquiry · No instant payment collected
-                    online.
+                    Private concierge consultation · Personal quotation prepared upon review.
                   </span>
                 </p>
 

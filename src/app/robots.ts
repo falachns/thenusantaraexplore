@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://thenusantaraexplore.vercel.app/sitemap.xml",
+    sitemap: "https://thenusantaraexplorer.vercel.app/sitemap.xml",
   };
 }

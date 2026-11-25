@@ -43,11 +43,11 @@ export function StandardsFaqSection() {
                 <div className="flex items-center gap-2">
                   <KawungRosette size={14} color="#C5A24E" />
                   <span className="text-xs font-semibold tracking-[0.2em] text-[#C5A24E]">
-                    {pillar.wordId}
+                    {pillar.title}
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs italic text-[#DFC378]">
-                  {pillar.wordEn}
+                  {pillar.subtitle}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#D7E2DE]">
                   {pillar.detail}

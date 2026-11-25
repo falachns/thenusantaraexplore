@@ -37,9 +37,9 @@ export function Footer() {
             </div>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#9AB3AC]">
-              Kemewahan yang tenang, berakar pada budaya Nusantara.{" "}
+              Quiet luxury rooted in Nusantara heritage.{" "}
               <span className="italic text-[#C7D4cf]">
-                PT Kereta Api Indonesia’s luxury tourist train across Java.
+                PT Kereta Api Indonesia’s flagship VVIP tourist train across Java.
               </span>
             </p>
 

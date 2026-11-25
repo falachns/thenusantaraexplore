@@ -195,10 +195,10 @@ export function StoryExperienceSection() {
                   {activeSlide.tag}
                 </p>
                 <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl">
-                  {activeSlide.titleId}
+                  {activeSlide.title}
                 </h3>
                 <p className="mt-1 text-sm italic text-[#DFC378]">
-                  {activeSlide.titleEn}
+                  {activeSlide.subtitle}
                 </p>
                 <DoubleGoldDivider className="my-5 max-w-[200px]" />
                 <p className="text-base leading-relaxed text-[#D7E2DE]">
