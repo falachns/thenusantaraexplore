@@ -59,7 +59,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.65, delay: idx * 0.08, ease: LUXURY_EASE }}
+                transition={{ duration: 0.9, delay: idx * 0.1, ease: LUXURY_EASE }}
                 className={
                   isSignature
                     ? "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E] bg-[#092620]"

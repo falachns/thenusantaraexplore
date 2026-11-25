@@ -160,15 +160,9 @@ export function JourneyRoutesSection() {
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <a
-                    href="#inquiry"
-                    className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#C5A24E] px-6 py-2.5 text-sm font-semibold text-[#051814] transition-colors duration-150 hover:bg-[#DFC378]"
-                  >
-                    Plan Your Journey
-                  </a>
-                  <span className="text-xs text-[#C7D4cf]">
-                    Private charter &amp; group inquiries welcome
+                <div className="mt-7 border-t border-[#C5A24E]/15 pt-5">
+                  <span className="text-xs italic text-[#C7D4cf]">
+                    Private charter &amp; bespoke group voyages confirmed per inquiry
                   </span>
                 </div>
               </motion.div>

@@ -76,16 +76,16 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "corridor",
-    label: "Golden Kawung Corridor",
-    image: "/images/hero-corridor.webp",
-    alt: "Warmly illuminated Batik Kawung and brass corridor inside The Nusantara Explorer VVIP train",
-  },
-  {
     id: "lounge",
     label: "The Piano Lounge Salon",
     image: "/images/lounge-piano.webp",
     alt: "Panoramic Lounge carriage with ivory swivel armchairs, private bar counter, and grand piano",
+  },
+  {
+    id: "corridor",
+    label: "Golden Kawung Corridor",
+    image: "/images/interior-corridor.webp",
+    alt: "Warmly illuminated Batik Kawung and brass corridor inside The Nusantara Explorer VVIP train",
   },
   {
     id: "dining",

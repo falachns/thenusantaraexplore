@@ -1,28 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React from "react";
 import { EXPERIENCE_SLIDES } from "@/data/nusantara";
 import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
-import { LUXURY_EASE, LuxuryReveal } from "@/components/motion/LuxuryMotion";
-import { cn } from "@/lib/utils";
+import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 
 export function StoryExperienceSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeSlide = EXPERIENCE_SLIDES[activeIndex];
-
-  const handlePrev = () => {
-    setActiveIndex((prev) =>
-      prev === 0 ? EXPERIENCE_SLIDES.length - 1 : prev - 1
-    );
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) =>
-      prev === EXPERIENCE_SLIDES.length - 1 ? 0 : prev + 1
-    );
-  };
+  const marqueeCards = [...EXPERIENCE_SLIDES, ...EXPERIENCE_SLIDES];
 
   return (
     <>
@@ -71,7 +55,7 @@ export function StoryExperienceSection() {
               </div>
             </LuxuryReveal>
 
-            <LuxuryReveal delay={0.1} className="min-w-0 lg:col-span-6">
+            <LuxuryReveal delay={0.12} className="min-w-0 lg:col-span-6">
               <div className="overflow-hidden rounded-none border border-[#103B32]/20 bg-[#092620]">
                 <img
                   src="/images/cabin-signature.webp"
@@ -90,121 +74,54 @@ export function StoryExperienceSection() {
         </div>
       </section>
 
-      {/* On-Board Experience Interactive Carousel */}
+      {/* On-Board Experience Continuous Left-Gliding Card Marquee (pause + zoom on hover) */}
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
+        className="overflow-hidden bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <LuxuryReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <h2
-                id="experience-heading"
-                className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
-              >
-                Life On Board the Train
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-medium tabular-nums tracking-widest text-[#DFC378]">
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(EXPERIENCE_SLIDES.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous onboard experience"
-                className="inline-flex size-11 items-center justify-center rounded-none border border-[#C5A24E]/50 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15 cursor-pointer"
-              >
-                <ChevronLeft className="size-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next onboard experience"
-                className="inline-flex size-11 items-center justify-center rounded-none border border-[#C5A24E]/50 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15 cursor-pointer"
-              >
-                <ChevronRight className="size-5" aria-hidden="true" />
-              </button>
-            </div>
-          </LuxuryReveal>
-
-          <div
-            role="tablist"
-            aria-label="On-board experience chapters"
-            className="mt-8 flex flex-wrap gap-2 border-b border-[#C5A24E]/25 pb-5"
-          >
-            {EXPERIENCE_SLIDES.map((slide, idx) => {
-              const selected = idx === activeIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveIndex(idx)}
-                  className={cn(
-                    "min-h-10 rounded-none px-4 py-2 text-xs font-medium uppercase tracking-wider transition-colors duration-150 cursor-pointer",
-                    selected
-                      ? "bg-[#C5A24E] text-[#051814]"
-                      : "border border-[#C5A24E]/30 text-[#D7E2DE] hover:border-[#C5A24E] hover:text-[#F0F0EF]"
-                  )}
-                >
-                  {slide.tag}
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSlide.id}
-              role="tabpanel"
-              aria-live="polite"
-              initial={{ opacity: 0.35, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0.35 }}
-              transition={{ duration: 0.28, ease: LUXURY_EASE }}
-              className="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+          <LuxuryReveal className="max-w-2xl">
+            <h2
+              id="experience-heading"
+              className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
             >
-              <div className="min-w-0 overflow-hidden rounded-none border border-[#C5A24E]/30 bg-[#092620] lg:col-span-7">
-                <img
-                  src={activeSlide.image}
-                  alt={activeSlide.alt}
-                  width={1024}
-                  height={683}
-                  className="nusex-photo-grade aspect-[16/10] w-full object-cover"
-                />
-              </div>
-
-              <div className="min-w-0 lg:col-span-5">
-                <p className="text-xs font-medium uppercase tracking-widest text-[#C5A24E]">
-                  {activeSlide.tag}
-                </p>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl">
-                  {activeSlide.title}
-                </h3>
-                <p className="mt-1 text-sm italic text-[#DFC378]">
-                  {activeSlide.subtitle}
-                </p>
-                <DoubleGoldDivider className="my-5 max-w-[200px]" />
-                <p className="text-base leading-relaxed text-[#D7E2DE]">
-                  {activeSlide.description}
-                </p>
-                <div className="mt-7">
-                  <a
-                    href="#inquiry"
-                    className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#C5A24E]/65 px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15"
-                  >
-                    Plan Your Journey
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              Life On Board the Train
+            </h2>
+            <DoubleGoldDivider className="mt-6 max-w-xs" />
+          </LuxuryReveal>
         </div>
+
+        <LuxuryReveal delay={0.1} className="nusex-marquee-wrap relative mt-12 w-full overflow-hidden">
+          <div className="nusex-marquee-track gap-6 pl-4 sm:gap-8 sm:pl-6 lg:pl-8">
+            {marqueeCards.map((slide, idx) => (
+              <article
+                key={`${slide.id}-${idx}`}
+                tabIndex={0}
+                className="group flex w-[290px] shrink-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620] transition-colors duration-300 hover:border-[#C5A24E] focus-visible:outline-2 focus-visible:outline-[#C5A24E] sm:w-[360px] lg:w-[400px]"
+              >
+                <div className="overflow-hidden bg-[#051814]">
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    width={1024}
+                    height={683}
+                    loading="lazy"
+                    className="nusex-photo-grade aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                  <h3 className="font-[family-name:var(--font-display)] text-xl font-normal text-[#F0F0EF] sm:text-2xl">
+                    {slide.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm italic text-[#DFC378]">
+                    {slide.subtitle}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </LuxuryReveal>
       </section>
     </>
   );

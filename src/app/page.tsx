@@ -11,7 +11,6 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { StandardsFaqSection } from "@/components/sections/StandardsFaqSection";
 import { InquirySection } from "@/components/sections/InquirySection";
 import { Footer } from "@/components/sections/Footer";
-import { FloatingWhatsApp } from "@/components/sections/FloatingWhatsApp";
 
 export default function HomePage() {
   const [selectedCabin, setSelectedCabin] = useState<string>("");
@@ -30,7 +29,6 @@ export default function HomePage() {
         <InquirySection preselectedCabin={selectedCabin} />
       </main>
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 }

@@ -67,27 +67,18 @@ export function GallerySection() {
       className="bg-[#092620] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <LuxuryReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <h2
-              id="gallery-heading"
-              className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
-            >
-              Moments That Make the Journey
-            </h2>
-            <p className="mt-3 text-base text-[#D7E2DE]">
-              A curated visual archive of authentic carriages, Batik Kawung
-              details, and Indonesian landscapes, graded in our dark, warm,
-              golden aesthetic.
-            </p>
-          </div>
-
-          <a
-            href="#inquiry"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-none border border-[#C5A24E]/60 px-5 py-2 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15"
+        <LuxuryReveal className="max-w-2xl">
+          <h2
+            id="gallery-heading"
+            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
           >
-            Plan Your Journey
-          </a>
+            Moments That Make the Journey
+          </h2>
+          <p className="mt-3 text-base text-[#D7E2DE]">
+            A curated visual archive of authentic carriages, Batik Kawung
+            details, and Indonesian landscapes, graded in our dark, warm,
+            golden aesthetic.
+          </p>
         </LuxuryReveal>
 
         <div

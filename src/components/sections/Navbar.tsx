@@ -8,18 +8,49 @@ import { LUXURY_EASE } from "@/components/motion/LuxuryMotion";
 import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
 import { cn } from "@/lib/utils";
 
+const drawerListVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.055,
+      delayChildren: 0.14,
+    },
+  },
+  exit: {
+    transition: {
+      staggerChildren: 0.025,
+      staggerDirection: -1,
+    },
+  },
+};
+
+const drawerItemVariants = {
+  hidden: { opacity: 0, y: -10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: LUXURY_EASE },
+  },
+  exit: {
+    opacity: 0,
+    y: -6,
+    transition: { duration: 0.22, ease: LUXURY_EASE },
+  },
+};
+
 /**
  * Architectural 3-zone luxury header:
  * - Transparent at top over the hero, smooth transition to emerald surface on scroll
- * - Left: Burger Menu trigger (opens full-height navigation drawer)
- * - Center: THE NUSANTARA EXPLORER official wordmark (KAI logo omitted for minimal purity)
+ * - Left: Burger Menu trigger (Louis Vuitton cascading drawer)
+ * - Center: Enlarged THE NUSANTARA EXPLORER official wordmark
  * - Right: Secondary gold "Plan Your Journey" CTA button
  */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const shouldRestoreFocusRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -32,12 +63,12 @@ export function Navbar() {
     if (!menuOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    firstLinkRef.current?.focus();
+    closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        shouldRestoreFocusRef.current = true;
         setMenuOpen(false);
-        toggleBtnRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -47,17 +78,17 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const closeMenu = () => {
+  const handleRequestClose = (restoreFocus = false) => {
+    shouldRestoreFocusRef.current = restoreFocus;
     setMenuOpen(false);
-    setTimeout(() => toggleBtnRef.current?.focus(), 0);
   };
 
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -8 }}
+        initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, ease: LUXURY_EASE }}
+        transition={{ duration: 0.85, ease: LUXURY_EASE }}
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-all duration-300",
           scrolled || menuOpen
@@ -65,7 +96,7 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent"
         )}
       >
-        <div className="mx-auto grid h-[74px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid h-[78px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
           {/* Left: Burger Menu Icon */}
           <div className="flex items-center justify-start">
             <button
@@ -88,7 +119,7 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Center: Centered Official Wordmark */}
+          {/* Center: Enlarged Centered Official Wordmark */}
           <a
             href="#top"
             aria-label="The Nusantara Explorer: Back to top"
@@ -97,9 +128,9 @@ export function Navbar() {
             <img
               src="/brand/wordmark-gold.png"
               alt="The Nusantara Explorer"
-              width={260}
-              height={20}
-              className="h-3 w-auto max-w-[155px] object-contain sm:h-4 sm:max-w-none"
+              width={320}
+              height={24}
+              className="h-3.5 w-auto max-w-[185px] object-contain sm:h-[20px] sm:max-w-none md:h-6"
             />
           </a>
 
@@ -121,24 +152,29 @@ export function Navbar() {
       </motion.header>
 
       {/* Architectural Left-Slide Luxury Navigation Drawer */}
-      <AnimatePresence>
+      <AnimatePresence
+        onExitComplete={() => {
+          if (shouldRestoreFocusRef.current) {
+            shouldRestoreFocusRef.current = false;
+            toggleBtnRef.current?.focus();
+          }
+        }}
+      >
         {menuOpen && (
           <motion.div
             key="nav-backdrop"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: LUXURY_EASE }}
-            onClick={closeMenu}
+            animate={{ opacity: 1, transition: { duration: 0.36, ease: LUXURY_EASE } }}
+            exit={{ opacity: 0, transition: { duration: 0.42, ease: LUXURY_EASE } }}
+            onClick={() => handleRequestClose(true)}
             className="fixed inset-0 z-50 bg-[#051814]/75 backdrop-blur-xs"
           >
             <motion.aside
               id="luxury-nav-drawer"
               aria-label="Site navigation"
               initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 0.36, ease: LUXURY_EASE }}
+              animate={{ x: 0, transition: { duration: 0.48, ease: LUXURY_EASE } }}
+              exit={{ x: "-100%", transition: { duration: 0.45, ease: LUXURY_EASE } }}
               onClick={(e) => e.stopPropagation()}
               className="flex h-dvh w-full max-w-sm flex-col justify-between rounded-none border-r border-[#C5A24E]/30 bg-[#092620] px-6 py-6 text-[#F0F0EF] sm:px-8"
             >
@@ -147,13 +183,14 @@ export function Navbar() {
                   <img
                     src="/brand/wordmark-gold.png"
                     alt="The Nusantara Explorer"
-                    width={220}
-                    height={17}
-                    className="h-3.5 w-auto object-contain"
+                    width={240}
+                    height={18}
+                    className="h-4 w-auto object-contain"
                   />
                   <button
+                    ref={closeBtnRef}
                     type="button"
-                    onClick={closeMenu}
+                    onClick={() => handleRequestClose(true)}
                     aria-label="Close navigation menu"
                     className="inline-flex size-10 items-center justify-center rounded-none border border-[#C5A24E]/35 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:text-[#DFC378] cursor-pointer"
                   >
@@ -161,24 +198,26 @@ export function Navbar() {
                   </button>
                 </div>
 
-                <nav className="mt-7">
-                  <ul className="divide-y divide-[#C5A24E]/12">
-                    {NAV_ITEMS.map((item, idx) => (
-                      <li key={item.href}>
+                <nav className="mt-8">
+                  <motion.ul
+                    variants={drawerListVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="divide-y divide-[#C5A24E]/12"
+                  >
+                    {NAV_ITEMS.map((item) => (
+                      <motion.li key={item.href} variants={drawerItemVariants}>
                         <a
-                          ref={idx === 0 ? firstLinkRef : undefined}
                           href={item.href}
-                          onClick={() => setMenuOpen(false)}
-                          className="group flex min-h-12 items-center justify-between py-2 text-sm uppercase tracking-[0.2em] text-[#F0F0EF] transition-colors duration-150 hover:text-[#DFC378]"
+                          onClick={() => handleRequestClose(false)}
+                          className="flex min-h-12 items-center py-2.5 text-sm uppercase tracking-[0.22em] text-[#F0F0EF] transition-colors duration-200 hover:translate-x-1.5 hover:text-[#DFC378]"
                         >
-                          <span>{item.label}</span>
-                          <span className="text-[11px] tabular-nums text-[#C5A24E]/65 transition-transform duration-200 group-hover:translate-x-1">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
+                          {item.label}
                         </a>
-                      </li>
+                      </motion.li>
                     ))}
-                  </ul>
+                  </motion.ul>
                 </nav>
               </div>
 
@@ -186,14 +225,11 @@ export function Navbar() {
                 <DoubleGoldDivider className="mb-5" />
                 <a
                   href="#inquiry"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => handleRequestClose(false)}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-none border border-[#C5A24E] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#DFC378] transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814]"
                 >
                   Plan Your Journey
                 </a>
-                <p className="mt-4 text-[11px] leading-relaxed text-[#9AB3AC]">
-                  Private rail sanctuary by PT Kereta Api Indonesia. Inquiries curated via bespoke concierge consultation.
-                </p>
               </div>
             </motion.aside>
           </motion.div>

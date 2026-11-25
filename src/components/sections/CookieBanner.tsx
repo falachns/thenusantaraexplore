@@ -33,7 +33,7 @@ export function CookieBanner() {
     <aside
       role="region"
       aria-label="Cookie preferences"
-      className="fixed bottom-[4.5rem] left-4 right-4 z-30 mx-auto max-w-xl rounded-none border border-[#C5A24E]/40 bg-[#051814]/95 p-4 text-xs text-[#D7E2DE] shadow-xl backdrop-blur-md sm:bottom-5 sm:left-6 sm:right-auto"
+      className="fixed bottom-4 left-4 right-4 z-30 mx-auto max-w-xl rounded-none border border-[#C5A24E]/40 bg-[#051814]/95 p-4 text-xs text-[#D7E2DE] shadow-xl backdrop-blur-md sm:bottom-5 sm:left-6 sm:right-auto"
     >
       <div className="flex items-start justify-between gap-3">
         <p className="leading-relaxed">

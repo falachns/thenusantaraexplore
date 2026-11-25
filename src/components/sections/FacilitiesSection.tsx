@@ -17,21 +17,13 @@ export function FacilitiesSection() {
       className="bg-[#F0F0EF] py-20 text-[#103B32] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <LuxuryReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <h2
-              id="facilities-heading"
-              className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
-            >
-              Every Space Within the Train
-            </h2>
-          </div>
-          <a
-            href="#inquiry"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-none bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
+        <LuxuryReveal className="max-w-xl">
+          <h2
+            id="facilities-heading"
+            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
           >
-            Plan Your Journey
-          </a>
+            Every Space Within the Train
+          </h2>
         </LuxuryReveal>
 
         <DoubleGoldDivider tone="green" className="my-10" />

@@ -135,9 +135,6 @@ export function HeroBatikAccents({ className }: { className?: string }) {
         <circle cx="84" cy="170" r="2.5" fill="#DFC378" fillOpacity="0.95" />
         <circle cx="0" cy="170" r="3" fill="#C5A24E" />
       </svg>
-
-      {/* Architectural 0px Batik Corner Framing Hairlines */}
-      <div className="pointer-events-none absolute inset-x-4 bottom-20 top-24 border-x border-[#C5A24E]/20 sm:inset-x-8" />
     </div>
   );
 }

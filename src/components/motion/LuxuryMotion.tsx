@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 /**
  * Editorial luxury easing curve inspired by Louis Vuitton flagship pacing:
- * brisk departure with an unhurried, weightless settle.
+ * deliberate, fluid departure with a long weightless settle.
  */
 export const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,8 +22,8 @@ export function LuxuryReveal({
   children,
   className,
   delay = 0,
-  y = 20,
-  duration = 0.72,
+  y = 24,
+  duration = 0.95,
   as = "div",
 }: LuxuryRevealProps) {
   const Component = motion[as];
