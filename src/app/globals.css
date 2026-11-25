@@ -54,14 +54,14 @@
   --relux-color-border-gold-strong: var(--nusex-prada-gold);
   --relux-color-border-paper: rgba(16, 59, 50, 0.14);
 
-  /* RelUX Spacing, Radius & Shadows */
-  --relux-radius-xs: 0.25rem;
-  --relux-radius-sm: 0.375rem;
-  --relux-radius-md: 0.5rem;
-  --relux-radius-lg: 0.625rem;
-  --relux-radius-xl: 0.75rem;
-  --relux-radius-2xl: 1rem;
-  --relux-radius-full: 9999px;
+  /* RelUX Spacing, Radius (0px sharp architectural editorial system) & Shadows */
+  --relux-radius-xs: 0px;
+  --relux-radius-sm: 0px;
+  --relux-radius-md: 0px;
+  --relux-radius-lg: 0px;
+  --relux-radius-xl: 0px;
+  --relux-radius-2xl: 0px;
+  --relux-radius-full: 0px;
 
   --relux-shadow-sm: 0 2px 6px rgba(5, 24, 20, 0.24);
   --relux-shadow-lg: 0 18px 42px -12px rgba(5, 24, 20, 0.55);
@@ -132,7 +132,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: rgba(197, 162, 78, 0.45);
-  border-radius: 9999px;
+  border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

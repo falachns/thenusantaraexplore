@@ -1,10 +1,13 @@
+"use client";
+
 import React from "react";
 import { FACILITIES } from "@/data/nusantara";
 import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
+import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { ReluxBadge } from "@/components/relux/Primitives";
 
 /**
- * Facilities & On-Board Spaces (Fixes Audit #11 + Key Visual: concise copy, fewer boxes)
+ * Facilities & On-Board Spaces (0px editorial architecture + staggered smooth scroll reveals)
  */
 export function FacilitiesSection() {
   return (
@@ -14,7 +17,7 @@ export function FacilitiesSection() {
       className="bg-[#F0F0EF] py-20 text-[#103B32] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <LuxuryReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
             <h2
               id="facilities-heading"
@@ -25,19 +28,23 @@ export function FacilitiesSection() {
           </div>
           <a
             href="#inquiry"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-none bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
           >
             Plan Your Journey
           </a>
-        </div>
+        </LuxuryReveal>
 
         <DoubleGoldDivider tone="green" className="my-10" />
 
-        {/* Clean editorial grid: photo + title + single key-benefit line (replaces boxed cards) */}
         <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {FACILITIES.map((facility) => (
-            <article key={facility.id} className="flex min-w-0 flex-col">
-              <div className="relative overflow-hidden rounded-2xl bg-[#092620]">
+          {FACILITIES.map((facility, idx) => (
+            <LuxuryReveal
+              key={facility.id}
+              as="article"
+              delay={(idx % 3) * 0.08}
+              className="flex min-w-0 flex-col"
+            >
+              <div className="relative overflow-hidden rounded-none border border-[#103B32]/15 bg-[#092620]">
                 <img
                   src={facility.image}
                   alt={facility.imageAlt}
@@ -64,7 +71,7 @@ export function FacilitiesSection() {
                   {facility.keyBenefit}
                 </p>
               </div>
-            </article>
+            </LuxuryReveal>
           ))}
         </div>
       </div>

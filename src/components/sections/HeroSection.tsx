@@ -2,154 +2,206 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowDownRight, Pause, Play } from "lucide-react";
-import { KawungEdgeBand, DoubleGoldDivider } from "@/components/brand/KawungPattern";
+import { Pause, Play } from "lucide-react";
+import { HERO_SLIDES } from "@/data/nusantara";
+import { DoubleGoldDivider, HeroBatikAccents, KawungEdgeBand } from "@/components/brand/KawungPattern";
+import { LUXURY_EASE } from "@/components/motion/LuxuryMotion";
+import { cn } from "@/lib/utils";
 
-const HERO_PILLARS = [
-  { label: "Java Corridors", detail: "Northern & Southern Scenic Routes" },
-  { label: "Three Private Tiers", detail: "Compact · Advance · Signature" },
-  { label: "VVIP Rail Sanctuary", detail: "Private Charters & Curated Voyages" },
-];
+const SLIDE_INTERVAL_MS = 5500;
 
 export function HeroSection() {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [paused, setPaused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches && videoRef.current) {
-      videoRef.current.pause();
-      setPaused(true);
+    if (mq.matches) {
+      setAutoPlay(false);
     }
   }, []);
 
-  const togglePlayback = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (vid.paused) {
-      void vid.play();
-      setPaused(false);
-    } else {
-      vid.pause();
-      setPaused(true);
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [autoPlay]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(delta) >= 48) {
+      setActiveIndex((prev) =>
+        delta > 0
+          ? (prev + 1) % HERO_SLIDES.length
+          : (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+      );
     }
+    touchStartX.current = null;
   };
 
   return (
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-[#092620]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-[#051814]"
     >
-      {/* Full-bleed Framer Campaign Hero Video, luminous & clear with targeted left scrim for text contrast */}
-      <div className="absolute inset-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/hero-corridor.webp"
-          aria-label="The Nusantara Explorer VVIP luxury train journey film"
-          className="h-full w-full object-cover object-center brightness-[1.06] contrast-[1.04]"
-        >
-          <source src="/videos/hero-web.mp4" type="video/mp4" />
-        </video>
-        {/* Targeted left-side scrim so the video stays bright across center & right */}
+      {/* 4-Slide Smooth Auto Carousel Background */}
+      <motion.div
+        initial={{ opacity: 0.45, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.05, ease: LUXURY_EASE }}
+        className="absolute inset-0"
+      >
+        {HERO_SLIDES.map((slide, idx) => {
+          const active = idx === activeIndex;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!active}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-1000 ease-out",
+                active ? "z-[1] opacity-100" : "z-0 opacity-0"
+              )}
+            >
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                width={1024}
+                height={683}
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchPriority={idx === 0 ? "high" : undefined}
+                className={cn(
+                  "h-full w-full object-cover object-center brightness-[1.02] contrast-[1.04] transition-transform duration-[6500ms] ease-out",
+                  active ? "scale-100" : "scale-[1.04]"
+                )}
+              />
+            </div>
+          );
+        })}
+
+        {/* Scrims calibrated for transparent header contrast & luminous center image */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#051814]/82 via-[#092620]/45 via-50% to-transparent"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#051814]/55 via-transparent via-35% to-[#051814]/88"
         />
-        {/* Subtle bottom-edge & top-nav scrim for clean legibility without darkening the scene */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#051814]/80 via-transparent via-35% to-[#051814]/45"
+          className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(5,24,20,0.48)_100%)]"
         />
-      </div>
 
-      {/* Spacer for fixed header */}
-      <div className="relative z-10 h-[72px] shrink-0" />
+        {/* InJourney-inspired Symmetrical Batik Kawung Edge Accents directly over the hero media */}
+        <HeroBatikAccents className="z-[3]" />
+      </motion.div>
 
-      {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <motion.div
-          initial={{ y: 10 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="max-w-2xl"
-        >
-          <div className="mb-5 inline-block max-w-full">
-            <img
-              src="/brand/wordmark-stacked-gold.png"
-              alt="The Nusantara Explorer"
-              width={420}
-              height={164}
-              className="h-auto w-48 max-w-full object-contain drop-shadow-sm sm:w-64 md:w-72"
-            />
-          </div>
+      {/* Top Spacer for fixed transparent navbar */}
+      <div className="relative z-10 h-[74px] shrink-0" />
 
-          <DoubleGoldDivider className="mb-6 max-w-xs sm:max-w-sm" />
-
+      {/* Minimal Editorial Lower-Center Hero Typography & Batik Divider */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-8 pt-16 sm:px-6 sm:pb-10 lg:px-8">
+        <div className="mx-auto max-w-4xl text-center">
           <h1
             id="hero-heading"
-            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-[1.12] tracking-tight text-[#F0F0EF] sm:text-5xl lg:text-6xl"
+            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-[1.14] tracking-tight text-[#F0F0EF] drop-shadow-[0_2px_18px_rgba(5,24,20,0.65)] sm:text-5xl lg:text-6xl"
           >
-            An Extraordinary Journey Through Indonesia
+            <motion.span
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.78, delay: 0.12, ease: LUXURY_EASE }}
+              className="block"
+            >
+              Reimagining Indonesia&apos;s Heritage
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.78, delay: 0.24, ease: LUXURY_EASE }}
+              className="mt-1 block text-[#DFC378]"
+            >
+              Memories That Last a Lifetime.
+            </motion.span>
           </h1>
 
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#F0F0EF]/95 sm:text-base">
-            Quiet luxury rooted in Nusantara heritage.{" "}
-            <span className="italic text-[#DFC378]">
-              An intimate VVIP sanctuary on rails, crafted by PT Kereta Api Indonesia.
+          {/* Batik Kawung Divider beneath title */}
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0.65 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.75, delay: 0.36, ease: LUXURY_EASE }}
+            className="mx-auto mt-6 max-w-xs sm:max-w-sm"
+          >
+            <DoubleGoldDivider />
+          </motion.div>
+        </div>
+
+        {/* Clean Architectural 0px Carousel Controls & Progress Bars */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.45, ease: LUXURY_EASE }}
+          className="mt-8 flex items-center justify-between gap-4 border-t border-[#C5A24E]/25 pt-4 sm:mt-10"
+        >
+          <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC378] tabular-nums">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(HERO_SLIDES.length).padStart(2, "0")}
+            <span className="ml-3 hidden text-[#F0F0EF]/80 sm:inline">
+              {HERO_SLIDES[activeIndex].label}
             </span>
-          </p>
+          </span>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href="#about"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#C5A24E] px-5 py-3 text-sm font-semibold tracking-wide text-[#051814] transition-colors duration-200 hover:bg-[#DFC378] sm:px-7"
-            >
-              Explore the Train
-              <ArrowDownRight className="size-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#cabins"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#C5A24E]/80 bg-[#051814]/45 px-5 py-3 text-sm font-medium tracking-wide text-[#F0F0EF] backdrop-blur-xs transition-colors duration-200 hover:border-[#C5A24E] hover:bg-[#103B32]/80 sm:px-7"
-            >
-              View Cabins
-            </a>
+          <div
+            role="tablist"
+            aria-label="Hero showcase slides"
+            className="flex flex-1 items-center justify-center gap-2 sm:max-w-xs"
+          >
+            {HERO_SLIDES.map((slide, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  aria-label={`Show slide ${idx + 1}: ${slide.label}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className="group flex h-8 flex-1 items-center rounded-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
+                >
+                  <span
+                    className={cn(
+                      "block h-[2px] w-full rounded-none transition-colors duration-300",
+                      isCurrent
+                        ? "bg-[#DFC378]"
+                        : "bg-[#F0F0EF]/30 group-hover:bg-[#C5A24E]/70"
+                    )}
+                  />
+                </button>
+              );
+            })}
           </div>
-        </motion.div>
 
-        {/* Clean borderless editorial summary bar */}
-        <div className="mt-10 flex flex-col justify-between gap-5 border-t border-[#C5A24E]/40 pt-6 sm:flex-row sm:items-end lg:mt-14">
-          <div className="grid flex-1 gap-5 sm:grid-cols-3">
-            {HERO_PILLARS.map((item) => (
-              <div key={item.label} className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#DFC378]">
-                  {item.label}
-                </p>
-                <p className="mt-1 text-sm text-[#F0F0EF]">{item.detail}</p>
-              </div>
-            ))}
-          </div>
           <button
             type="button"
-            onClick={togglePlayback}
-            aria-label={paused ? "Play background film" : "Pause background film"}
-            className="inline-flex size-10 shrink-0 items-center justify-center self-start rounded-full border border-[#C5A24E]/55 bg-[#051814]/60 text-[#DFC378] backdrop-blur-xs transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#103B32] sm:self-end cursor-pointer"
+            onClick={() => setAutoPlay((p) => !p)}
+            aria-label={autoPlay ? "Pause hero carousel" : "Play hero carousel"}
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-none border border-[#C5A24E]/45 bg-[#051814]/50 text-[#DFC378] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#103B32] cursor-pointer"
           >
-            {paused ? (
-              <Play className="size-4" aria-hidden="true" />
+            {autoPlay ? (
+              <Pause className="size-3.5" aria-hidden="true" />
             ) : (
-              <Pause className="size-4" aria-hidden="true" />
+              <Play className="size-3.5" aria-hidden="true" />
             )}
           </button>
-        </div>
+        </motion.div>
       </div>
 
-      <KawungEdgeBand edge="bottom" density="dense" height={58} className="relative z-10" />
+      <KawungEdgeBand edge="bottom" density="dense" height={54} className="relative z-10" />
     </section>
   );
 }

@@ -44,13 +44,13 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#C5A24E] px-6 py-2.5 text-sm font-semibold text-[#051814] transition-colors duration-150 hover:bg-[#DFC378]"
+            className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#C5A24E] px-6 py-2.5 text-sm font-semibold text-[#051814] transition-colors duration-150 hover:bg-[#DFC378]"
           >
             Return Home
           </Link>
           <Link
             href="/#inquiry"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#C5A24E]/60 px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#092620]"
+            className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#C5A24E]/60 px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#092620]"
           >
             Plan Your Journey
           </Link>

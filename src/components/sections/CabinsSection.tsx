@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, BedDouble, Bath, Users } from "lucide-react";
 import { CABIN_CLASSES, type CabinClass } from "@/data/nusantara";
 import { DoubleGoldDivider, KawungRosette } from "@/components/brand/KawungPattern";
+import { LUXURY_EASE, LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { ReluxBadge, ReluxButton } from "@/components/relux/Primitives";
 
 interface CabinsSectionProps {
@@ -33,7 +34,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
       className="bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-xl">
+        <LuxuryReveal className="max-w-xl">
           <h2
             id="cabins-heading"
             className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
@@ -46,7 +47,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
             </span>{" "}
             Three private sleeper tiers across Java.
           </p>
-        </div>
+        </LuxuryReveal>
 
         {/* 1. Cabin Cards (Compact -> Advance -> Signature) */}
         <div className="mt-12 grid gap-8 lg:grid-cols-3">
@@ -55,14 +56,14 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
             return (
               <motion.article
                 key={cabin.id}
-                initial={{ opacity: 0.92, y: 12 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: idx * 0.06, ease: "easeOut" }}
+                viewport={{ once: true, amount: 0.14 }}
+                transition={{ duration: 0.65, delay: idx * 0.08, ease: LUXURY_EASE }}
                 className={
                   isSignature
-                    ? "flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#C5A24E] bg-[#092620]"
-                    : "flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#C5A24E]/35 bg-[#092620]/85"
+                    ? "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E] bg-[#092620]"
+                    : "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620]/85"
                 }
               >
                 <div className="relative overflow-hidden bg-[#051814]">
@@ -133,7 +134,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                   <ul className="mt-4 space-y-1.5 text-xs text-[#C7D4cf]">
                     {cabin.specs.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2">
-                        <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#C5A24E]" aria-hidden="true" />
+                        <span className="mt-1.5 size-1 shrink-0 rounded-none bg-[#C5A24E]" aria-hidden="true" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -157,7 +158,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
         </div>
 
         {/* 2. Side-by-Side Comparison Table (Brief Page 6 Requirement) */}
-        <div className="mt-16 min-w-0 rounded-2xl border border-[#C5A24E]/35 bg-[#092620] p-6 sm:p-8">
+        <LuxuryReveal className="mt-16 min-w-0 rounded-none border border-[#C5A24E]/35 bg-[#092620] p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h3 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF]">
@@ -250,7 +251,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
               </tbody>
             </table>
           </div>
-        </div>
+        </LuxuryReveal>
       </div>
     </section>
   );

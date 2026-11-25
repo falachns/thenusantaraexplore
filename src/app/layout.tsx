@@ -75,7 +75,7 @@ export default function RootLayout({
       <body className="min-h-dvh antialiased">
         <a
           href="#main-content"
-          className="sr-only rounded-md bg-[#F0F0EF] px-4 py-2.5 text-sm font-medium text-[#103B32] shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+          className="sr-only rounded-none bg-[#F0F0EF] px-4 py-2.5 text-sm font-medium text-[#103B32] shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
         >
           Skip to main content
         </a>

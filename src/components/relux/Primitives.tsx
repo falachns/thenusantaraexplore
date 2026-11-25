@@ -21,7 +21,7 @@ export function ReluxButton({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 font-medium tracking-wide transition-colors duration-200 cursor-pointer touch-manipulation rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E] disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 font-medium tracking-wide transition-colors duration-200 cursor-pointer touch-manipulation rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E] disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
     gold: "bg-[#C5A24E] text-[#051814] hover:bg-[#DFC378] active:bg-[#a88739]",
@@ -67,7 +67,7 @@ export function ReluxBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium uppercase tracking-wider",
+        "inline-flex items-center gap-1.5 rounded-none border px-3 py-1 text-[11px] font-medium uppercase tracking-wider",
         tones[tone],
         className
       )}
@@ -131,4 +131,4 @@ export function ReluxField({
 }
 
 export const reluxInputClasses =
-  "w-full min-h-11 rounded-lg border border-[#C5A24E]/35 bg-[#092620]/85 px-3.5 py-2.5 text-sm text-[#F0F0EF] placeholder:text-[#8CA8A0] transition-colors duration-150 focus-visible:border-[#C5A24E] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#C5A24E] aria-[invalid=true]:border-[#F87171]";
+  "w-full min-h-11 rounded-none border border-[#C5A24E]/35 bg-[#092620]/85 px-3.5 py-2.5 text-sm text-[#F0F0EF] placeholder:text-[#8CA8A0] transition-colors duration-150 focus-visible:border-[#C5A24E] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#C5A24E] aria-[invalid=true]:border-[#F87171]";

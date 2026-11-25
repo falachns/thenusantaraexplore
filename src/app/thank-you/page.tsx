@@ -25,7 +25,7 @@ export default async function ThankYouPage({
       <KawungEdgeBand edge="top" density="dense" height={52} />
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-        <div className="flex size-14 items-center justify-center rounded-full border border-[#C5A24E] bg-[#092620] text-[#C5A24E]">
+        <div className="flex size-14 items-center justify-center rounded-none border border-[#C5A24E] bg-[#092620] text-[#C5A24E]">
           <CheckCircle2 className="size-7" aria-hidden="true" />
         </div>
 
@@ -55,7 +55,7 @@ export default async function ThankYouPage({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#C5A24E] px-6 py-2.5 text-sm font-semibold text-[#051814] transition-colors duration-150 hover:bg-[#DFC378]"
+            className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#C5A24E] px-6 py-2.5 text-sm font-semibold text-[#051814] transition-colors duration-150 hover:bg-[#DFC378]"
           >
             Back to Homepage
           </Link>

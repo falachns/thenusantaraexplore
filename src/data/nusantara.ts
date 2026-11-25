@@ -67,6 +67,40 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  label: string;
+  image: string;
+  alt: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "corridor",
+    label: "Golden Kawung Corridor",
+    image: "/images/hero-corridor.webp",
+    alt: "Warmly illuminated Batik Kawung and brass corridor inside The Nusantara Explorer VVIP train",
+  },
+  {
+    id: "lounge",
+    label: "The Piano Lounge Salon",
+    image: "/images/lounge-piano.webp",
+    alt: "Panoramic Lounge carriage with ivory swivel armchairs, private bar counter, and grand piano",
+  },
+  {
+    id: "dining",
+    label: "Grand Restaurant Service",
+    image: "/images/dining-meeting.webp",
+    alt: "Private dining setting aboard The Nusantara Explorer featuring Indonesian culinary presentation",
+  },
+  {
+    id: "suite",
+    label: "Signature Private Sanctuary",
+    image: "/images/cabin-entertainment.webp",
+    alt: "VVIP sleeper suite interior with carved brass details, Wayang motifs, and panoramic windows",
+  },
+];
+
 export const NAV_ITEMS: NavItem[] = [
   { label: "Our Story", href: "#about" },
   { label: "Journey", href: "#journey" },

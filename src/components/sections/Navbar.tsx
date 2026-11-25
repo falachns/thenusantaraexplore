@@ -1,14 +1,25 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/data/nusantara";
+import { LUXURY_EASE } from "@/components/motion/LuxuryMotion";
+import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
 import { cn } from "@/lib/utils";
 
+/**
+ * Architectural 3-zone luxury header:
+ * - Transparent at top over the hero, smooth transition to emerald surface on scroll
+ * - Left: Burger Menu trigger (opens full-height navigation drawer)
+ * - Center: THE NUSANTARA EXPLORER official wordmark (KAI logo omitted for minimal purity)
+ * - Right: Secondary gold "Plan Your Journey" CTA button
+ */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -18,133 +29,176 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth >= 1024) setMobileOpen(false);
-    };
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    firstLinkRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileOpen) {
-        setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
         toggleBtnRef.current?.focus();
       }
     };
-    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("resize", onResize);
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setTimeout(() => toggleBtnRef.current?.focus(), 0);
+  };
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
-        scrolled || mobileOpen
-          ? "border-b border-[#C5A24E]/25 bg-[#092620]/95 backdrop-blur-md"
-          : "border-b border-[#C5A24E]/15 bg-[#051814]/70 backdrop-blur-sm"
-      )}
-    >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        {/* Official KAI Logo + Official Wordmark */}
-        <a
-          href="#top"
-          aria-label="KAI The Nusantara Explorer: Back to top"
-          className="flex shrink-0 items-center gap-3 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
-        >
-          <img
-            src="/brand/kai-logo-white.png"
-            alt="KAI"
-            width={52}
-            height={23}
-            className="h-5 w-auto object-contain sm:h-6"
-          />
-          <span
-            aria-hidden="true"
-            className="hidden h-4 w-px bg-[#C5A24E]/45 sm:block"
-          />
-          <img
-            src="/brand/wordmark-gold.png"
-            alt="The Nusantara Explorer"
-            width={240}
-            height={18}
-            className="hidden h-3.5 w-auto object-contain sm:block lg:h-4"
-          />
-        </a>
+    <>
+      <motion.header
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: LUXURY_EASE }}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          scrolled || menuOpen
+            ? "border-b border-[#C5A24E]/25 bg-[#092620]/96 backdrop-blur-md shadow-[0_8px_30px_rgba(5,24,20,0.35)]"
+            : "border-b border-transparent bg-transparent"
+        )}
+      >
+        <div className="mx-auto grid h-[74px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+          {/* Left: Burger Menu Icon */}
+          <div className="flex items-center justify-start">
+            <button
+              ref={toggleBtnRef}
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="luxury-nav-drawer"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-none px-1.5 text-[#F0F0EF] transition-colors duration-200 hover:text-[#DFC378] focus-visible:outline-2 focus-visible:outline-[#C5A24E] cursor-pointer"
+            >
+              {menuOpen ? (
+                <X className="size-5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Menu className="size-5 shrink-0" aria-hidden="true" />
+              )}
+              <span className="hidden text-[11px] font-medium uppercase tracking-[0.22em] md:inline">
+                Menu
+              </span>
+            </button>
+          </div>
 
-        {/* Visible Desktop Navigation (Fixes Audit #9: no desktop hamburger!) */}
-        <nav aria-label="Primary navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-6">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="text-xs font-medium uppercase tracking-widest text-[#F0F0EF]/90 transition-colors duration-150 hover:text-[#DFC378] focus-visible:text-[#DFC378]"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Primary Header CTA: Exact Brief Wording "Plan Your Journey" */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* Center: Centered Official Wordmark */}
           <a
-            href="#inquiry"
-            className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg bg-[#C5A24E] px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#051814] transition-colors duration-150 hover:bg-[#DFC378] sm:px-5 sm:text-xs"
+            href="#top"
+            aria-label="The Nusantara Explorer: Back to top"
+            className="flex justify-center justify-self-center rounded-none py-1 focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
           >
-            Plan Your Journey
-          </a>
-
-          <button
-            ref={toggleBtnRef}
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-[#C5A24E]/35 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/10 lg:hidden cursor-pointer"
-          >
-            {mobileOpen ? (
-              <X className="size-5" aria-hidden="true" />
-            ) : (
-              <Menu className="size-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-[#C5A24E]/20 bg-[#092620] px-4 pb-6 pt-4 lg:hidden"
-        >
-          <div className="mb-4 flex items-center justify-between border-b border-[#C5A24E]/15 pb-3">
             <img
               src="/brand/wordmark-gold.png"
               alt="The Nusantara Explorer"
-              width={210}
-              height={16}
-              className="h-3.5 w-auto object-contain"
+              width={260}
+              height={20}
+              className="h-3 w-auto max-w-[155px] object-contain sm:h-4 sm:max-w-none"
             />
+          </a>
+
+          {/* Right: Secondary Gold Button "Plan Your Journey" */}
+          <div className="flex items-center justify-end">
+            <a
+              href="#inquiry"
+              className={cn(
+                "inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-none border border-[#C5A24E] px-2.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#DFC378] transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814] sm:px-5 sm:text-[11px] sm:tracking-[0.18em]",
+                scrolled
+                  ? "bg-transparent"
+                  : "bg-[#051814]/30 backdrop-blur-xs"
+              )}
+            >
+              Plan Your Journey
+            </a>
           </div>
-          <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
+        </div>
+      </motion.header>
+
+      {/* Architectural Left-Slide Luxury Navigation Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="nav-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: LUXURY_EASE }}
+            onClick={closeMenu}
+            className="fixed inset-0 z-50 bg-[#051814]/75 backdrop-blur-xs"
+          >
+            <motion.aside
+              id="luxury-nav-drawer"
+              aria-label="Site navigation"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.36, ease: LUXURY_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="flex h-dvh w-full max-w-sm flex-col justify-between rounded-none border-r border-[#C5A24E]/30 bg-[#092620] px-6 py-6 text-[#F0F0EF] sm:px-8"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[#C5A24E]/20 pb-5">
+                  <img
+                    src="/brand/wordmark-gold.png"
+                    alt="The Nusantara Explorer"
+                    width={220}
+                    height={17}
+                    className="h-3.5 w-auto object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={closeMenu}
+                    aria-label="Close navigation menu"
+                    className="inline-flex size-10 items-center justify-center rounded-none border border-[#C5A24E]/35 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:text-[#DFC378] cursor-pointer"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <nav className="mt-7">
+                  <ul className="divide-y divide-[#C5A24E]/12">
+                    {NAV_ITEMS.map((item, idx) => (
+                      <li key={item.href}>
+                        <a
+                          ref={idx === 0 ? firstLinkRef : undefined}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="group flex min-h-12 items-center justify-between py-2 text-sm uppercase tracking-[0.2em] text-[#F0F0EF] transition-colors duration-150 hover:text-[#DFC378]"
+                        >
+                          <span>{item.label}</span>
+                          <span className="text-[11px] tabular-nums text-[#C5A24E]/65 transition-transform duration-200 group-hover:translate-x-1">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+
+              <div className="pt-6">
+                <DoubleGoldDivider className="mb-5" />
                 <a
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#103B32] hover:text-[#DFC378]"
+                  href="#inquiry"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-none border border-[#C5A24E] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#DFC378] transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814]"
                 >
-                  {item.label}
+                  Plan Your Journey
                 </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </header>
+                <p className="mt-4 text-[11px] leading-relaxed text-[#9AB3AC]">
+                  Private rail sanctuary by PT Kereta Api Indonesia. Inquiries curated via bespoke concierge consultation.
+                </p>
+              </div>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

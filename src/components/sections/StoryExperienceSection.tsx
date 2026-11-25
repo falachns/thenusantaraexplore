@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { EXPERIENCE_SLIDES } from "@/data/nusantara";
 import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
+import { LUXURY_EASE, LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { cn } from "@/lib/utils";
 
 export function StoryExperienceSection() {
@@ -33,13 +34,7 @@ export function StoryExperienceSection() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <motion.div
-              initial={{ opacity: 0.92, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="min-w-0 lg:col-span-6"
-            >
+            <LuxuryReveal className="min-w-0 lg:col-span-6">
               <img
                 src="/brand/wordmark-green.png"
                 alt="The Nusantara Explorer"
@@ -63,27 +58,21 @@ export function StoryExperienceSection() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#cabins"
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
+                  className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
                 >
                   View Cabins
                 </a>
                 <a
                   href="#journey"
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#103B32]/35 px-6 py-2.5 text-sm font-medium text-[#103B32] transition-colors duration-150 hover:border-[#103B32] hover:bg-[#103B32]/8"
+                  className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#103B32]/35 px-6 py-2.5 text-sm font-medium text-[#103B32] transition-colors duration-150 hover:border-[#103B32] hover:bg-[#103B32]/8"
                 >
                   Explore Corridors
                 </a>
               </div>
-            </motion.div>
+            </LuxuryReveal>
 
-            <motion.div
-              initial={{ opacity: 0.92, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="min-w-0 lg:col-span-6"
-            >
-              <div className="overflow-hidden rounded-2xl bg-[#092620]">
+            <LuxuryReveal delay={0.1} className="min-w-0 lg:col-span-6">
+              <div className="overflow-hidden rounded-none border border-[#103B32]/20 bg-[#092620]">
                 <img
                   src="/images/cabin-signature.webp"
                   alt="Signature Class suite featuring Batik Kawung upholstery and glowing Wayang Gunungan headboard"
@@ -96,7 +85,7 @@ export function StoryExperienceSection() {
               <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#445E58]">
                 Balai Yasa Surabaya Gubeng · Custom Batik Kawung &amp; Brass Craft
               </p>
-            </motion.div>
+            </LuxuryReveal>
           </div>
         </div>
       </section>
@@ -108,7 +97,7 @@ export function StoryExperienceSection() {
         className="bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <LuxuryReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-xl">
               <h2
                 id="experience-heading"
@@ -127,7 +116,7 @@ export function StoryExperienceSection() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous onboard experience"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-[#C5A24E]/50 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15 cursor-pointer"
+                className="inline-flex size-11 items-center justify-center rounded-none border border-[#C5A24E]/50 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15 cursor-pointer"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
@@ -135,12 +124,12 @@ export function StoryExperienceSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next onboard experience"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-[#C5A24E]/50 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15 cursor-pointer"
+                className="inline-flex size-11 items-center justify-center rounded-none border border-[#C5A24E]/50 text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15 cursor-pointer"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </div>
-          </div>
+          </LuxuryReveal>
 
           <div
             role="tablist"
@@ -157,7 +146,7 @@ export function StoryExperienceSection() {
                   aria-selected={selected}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "min-h-10 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-wider transition-colors duration-150 cursor-pointer",
+                    "min-h-10 rounded-none px-4 py-2 text-xs font-medium uppercase tracking-wider transition-colors duration-150 cursor-pointer",
                     selected
                       ? "bg-[#C5A24E] text-[#051814]"
                       : "border border-[#C5A24E]/30 text-[#D7E2DE] hover:border-[#C5A24E] hover:text-[#F0F0EF]"
@@ -174,13 +163,13 @@ export function StoryExperienceSection() {
               key={activeSlide.id}
               role="tabpanel"
               aria-live="polite"
-              initial={{ opacity: 0.35 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0.35, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0.35 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
+              transition={{ duration: 0.28, ease: LUXURY_EASE }}
               className="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
-              <div className="min-w-0 overflow-hidden rounded-2xl bg-[#092620] lg:col-span-7">
+              <div className="min-w-0 overflow-hidden rounded-none border border-[#C5A24E]/30 bg-[#092620] lg:col-span-7">
                 <img
                   src={activeSlide.image}
                   alt={activeSlide.alt}
@@ -207,7 +196,7 @@ export function StoryExperienceSection() {
                 <div className="mt-7">
                   <a
                     href="#inquiry"
-                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#C5A24E]/65 px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15"
+                    className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#C5A24E]/65 px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15"
                   >
                     Plan Your Journey
                   </a>

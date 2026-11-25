@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { BRAND_PILLARS, FAQ_ITEMS } from "@/data/nusantara";
 import { DoubleGoldDivider, KawungRosette } from "@/components/brand/KawungPattern";
+import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,7 +19,7 @@ export function StandardsFaqSection() {
         aria-labelledby="standards-heading"
         className="border-t border-[#C5A24E]/25 bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <LuxuryReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2
               id="standards-heading"
@@ -55,7 +56,7 @@ export function StandardsFaqSection() {
               </div>
             ))}
           </div>
-        </div>
+        </LuxuryReveal>
       </section>
 
       {/* Paper Mode (#F0F0EF) FAQ Section */}
@@ -64,7 +65,7 @@ export function StandardsFaqSection() {
         aria-labelledby="faq-heading"
         className="bg-[#F0F0EF] py-20 text-[#103B32] sm:py-24 lg:py-28"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <LuxuryReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="min-w-0 lg:col-span-5">
               <h2
@@ -81,7 +82,7 @@ export function StandardsFaqSection() {
               <div className="mt-7">
                 <a
                   href="#inquiry"
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
+                  className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
                 >
                   Talk to Our Team
                 </a>
@@ -105,7 +106,7 @@ export function StandardsFaqSection() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "flex size-8 shrink-0 items-center justify-center rounded-full border border-[#103B32]/25 text-[#103B32] transition-colors duration-150",
+                            "flex size-8 shrink-0 items-center justify-center rounded-none border border-[#103B32]/25 text-[#103B32] transition-colors duration-150",
                             isOpen && "border-[#103B32] bg-[#103B32] text-[#F0F0EF]"
                           )}
                         >
@@ -129,7 +130,7 @@ export function StandardsFaqSection() {
               })}
             </div>
           </div>
-        </div>
+        </LuxuryReveal>
       </section>
     </>
   );

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GALLERY_ITEMS, type GalleryItem } from "@/data/nusantara";
+import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<"All" | GalleryItem["category"]> = [
@@ -66,7 +67,7 @@ export function GallerySection() {
       className="bg-[#092620] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <LuxuryReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2
               id="gallery-heading"
@@ -83,11 +84,11 @@ export function GallerySection() {
 
           <a
             href="#inquiry"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-[#C5A24E]/60 px-5 py-2 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-none border border-[#C5A24E]/60 px-5 py-2 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#C5A24E]/15"
           >
             Plan Your Journey
           </a>
-        </div>
+        </LuxuryReveal>
 
         <div
           role="tablist"
@@ -104,7 +105,7 @@ export function GallerySection() {
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
                 className={cn(
-                  "min-h-10 rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors duration-150 cursor-pointer",
+                  "min-h-10 rounded-none px-4 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors duration-150 cursor-pointer",
                   active
                     ? "bg-[#C5A24E] text-[#051814]"
                     : "border border-[#C5A24E]/30 text-[#D7E2DE] hover:border-[#C5A24E] hover:text-[#F0F0EF]"
@@ -126,7 +127,7 @@ export function GallerySection() {
                 setLightboxItem(item);
               }}
               aria-label={`View larger image: ${item.title}`}
-              className="group relative min-w-0 overflow-hidden rounded-2xl border border-[#C5A24E]/25 bg-[#051814] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
+              className="group relative min-w-0 overflow-hidden rounded-none border border-[#C5A24E]/25 bg-[#051814] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
             >
               <img
                 src={item.image}
@@ -149,7 +150,7 @@ export function GallerySection() {
                     {item.title}
                   </p>
                 </div>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#C5A24E]/45 bg-[#092620]/80 text-[#DFC378]">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-none border border-[#C5A24E]/45 bg-[#092620]/80 text-[#DFC378]">
                   <Expand className="size-3.5" aria-hidden="true" />
                 </span>
               </div>
@@ -175,7 +176,7 @@ export function GallerySection() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#C5A24E]/40 bg-[#092620]"
+              className="relative w-full max-w-4xl overflow-hidden rounded-none border border-[#C5A24E]/40 bg-[#092620]"
             >
               <div className="flex items-center justify-between gap-3 border-b border-[#C5A24E]/20 px-5 py-3.5">
                 <div className="min-w-0">
@@ -200,7 +201,7 @@ export function GallerySection() {
                             filtered[(idx - 1 + filtered.length) % filtered.length]
                           );
                         }}
-                        className="inline-flex size-10 items-center justify-center rounded-lg border border-[#C5A24E]/35 text-[#F0F0EF] hover:border-[#C5A24E] cursor-pointer"
+                        className="inline-flex size-10 items-center justify-center rounded-none border border-[#C5A24E]/35 text-[#F0F0EF] hover:border-[#C5A24E] cursor-pointer"
                       >
                         <ChevronLeft className="size-4" aria-hidden="true" />
                       </button>
@@ -213,7 +214,7 @@ export function GallerySection() {
                           );
                           setLightboxItem(filtered[(idx + 1) % filtered.length]);
                         }}
-                        className="inline-flex size-10 items-center justify-center rounded-lg border border-[#C5A24E]/35 text-[#F0F0EF] hover:border-[#C5A24E] cursor-pointer"
+                        className="inline-flex size-10 items-center justify-center rounded-none border border-[#C5A24E]/35 text-[#F0F0EF] hover:border-[#C5A24E] cursor-pointer"
                       >
                         <ChevronRight className="size-4" aria-hidden="true" />
                       </button>
@@ -224,7 +225,7 @@ export function GallerySection() {
                     type="button"
                     aria-label="Close gallery preview"
                     onClick={closeLightbox}
-                    className="inline-flex size-10 items-center justify-center rounded-lg border border-[#C5A24E]/35 text-[#F0F0EF] hover:border-[#C5A24E] cursor-pointer"
+                    className="inline-flex size-10 items-center justify-center rounded-none border border-[#C5A24E]/35 text-[#F0F0EF] hover:border-[#C5A24E] cursor-pointer"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>

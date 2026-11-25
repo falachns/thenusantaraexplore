@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, Shield } from "lucide-react";
 import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
+import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import {
   ReluxButton,
   ReluxField,
@@ -153,7 +154,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
       className="border-t border-[#C5A24E]/30 bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <LuxuryReveal className="mx-auto max-w-2xl text-center">
           <img
             src="/brand/wordmark-gold.png"
             alt="The Nusantara Explorer"
@@ -172,9 +173,9 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
             Share your travel plan below. Our Business concierge will follow up
             with tailored availability and quotation.
           </p>
-        </div>
+        </LuxuryReveal>
 
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10">
+        <LuxuryReveal delay={0.1} className="mx-auto mt-12 max-w-4xl rounded-none border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10">
           <form onSubmit={handleSubmit} noValidate className="space-y-8">
               {/* Focusable Error Summary */}
               {errorEntries.length > 0 && (
@@ -183,7 +184,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                   role="alert"
                   tabIndex={-1}
                   aria-labelledby="form-error-summary-title"
-                  className="rounded-xl border border-[#F87171]/60 bg-[#450A0A]/60 p-4 text-sm text-[#FEE2E2]"
+                  className="rounded-none border border-[#F87171]/60 bg-[#450A0A]/60 p-4 text-sm text-[#FEE2E2]"
                 >
                   <p id="form-error-summary-title" className="font-semibold">
                     Please review the following fields before sending your inquiry:
@@ -507,7 +508,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
               </div>
 
               {/* Mandatory Privacy Consent (UU PDP No. 27/2022 compliance) */}
-              <div className="rounded-xl border border-[#C5A24E]/30 bg-[#051814]/65 p-4">
+              <div className="rounded-none border border-[#C5A24E]/30 bg-[#051814]/65 p-4">
                 <label
                   htmlFor="field-consent"
                   className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#D7E2DE]"
@@ -529,7 +530,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                         });
                       }
                     }}
-                    className="mt-0.5 size-5 shrink-0 cursor-pointer rounded border-[#C5A24E]/60 bg-[#092620] accent-[#C5A24E]"
+                    className="mt-0.5 size-5 shrink-0 cursor-pointer rounded-none border-[#C5A24E]/60 bg-[#092620] accent-[#C5A24E]"
                   />
                   <span>
                     I agree to be contacted by the KAI The Nusantara Explorer
@@ -578,7 +579,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                 </ReluxButton>
               </div>
             </form>
-        </div>
+        </LuxuryReveal>
       </div>
     </section>
   );
