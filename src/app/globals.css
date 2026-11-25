@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/*
+ * KAI RelUX Design System: Custom Brand Preset for The Nusantara Explorer
+ * Adopts RelUX semantic token naming (--relux-*) mapped to Key Visual Guideline
+ * (Hijau Kawung #103B32, Hijau Malam #092620, Emas Prada #C5A24E, Kertas #F0F0EF).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Official Key Visual Guideline Tokens */
+  --nusex-kawung-green: #103b32;
+  --nusex-night-green: #092620;
+  --nusex-deep-forest: #051814;
+  --nusex-prada-gold: #c5a24e;
+  --nusex-prada-gold-light: #dfc378;
+  --nusex-prada-gold-dim: #9c7d34;
+  --nusex-paper: #f0f0ef;
+  --nusex-paper-warm: #e7e5df;
+  --nusex-slate-green: #445e58;
+  --nusex-white: #ffffff;
+
+  /* RelUX Brand Scale: Hijau Kawung & Emas Prada */
+  --relux-color-brand-50: #eff5f3;
+  --relux-color-brand-100: #d5e5e0;
+  --relux-color-brand-200: #aecbc2;
+  --relux-color-brand-300: #7da99c;
+  --relux-color-brand-400: #445e58;
+  --relux-color-brand-500: #103b32;
+  --relux-color-brand-600: #0d322a;
+  --relux-color-brand-700: #092620;
+  --relux-color-brand-800: #071e19;
+  --relux-color-brand-900: #051814;
+
+  /* RelUX Brand Secondary: Emas Prada */
+  --relux-color-brand-secondary-400: #dfc378;
+  --relux-color-brand-secondary-500: #c5a24e;
+  --relux-color-brand-secondary-600: #a88739;
+
+  /* RelUX Semantic Surface, Text & Border Tokens */
+  --relux-color-bg-primary: var(--nusex-kawung-green);
+  --relux-color-bg-secondary: var(--nusex-night-green);
+  --relux-color-bg-tertiary: var(--nusex-deep-forest);
+  --relux-color-bg-paper: var(--nusex-paper);
+  --relux-color-bg-paper-alt: var(--nusex-paper-warm);
+
+  --relux-color-text-primary: var(--nusex-paper);
+  --relux-color-text-secondary: #c7d4cf;
+  --relux-color-text-gold: var(--nusex-prada-gold);
+  --relux-color-text-on-paper: var(--nusex-kawung-green);
+  --relux-color-text-on-paper-muted: var(--nusex-slate-green);
+
+  --relux-color-border-gold: rgba(197, 162, 78, 0.35);
+  --relux-color-border-gold-strong: var(--nusex-prada-gold);
+  --relux-color-border-paper: rgba(16, 59, 50, 0.14);
+
+  /* RelUX Spacing, Radius & Shadows */
+  --relux-radius-xs: 0.25rem;
+  --relux-radius-sm: 0.375rem;
+  --relux-radius-md: 0.5rem;
+  --relux-radius-lg: 0.625rem;
+  --relux-radius-xl: 0.75rem;
+  --relux-radius-2xl: 1rem;
+  --relux-radius-full: 9999px;
+
+  --relux-shadow-sm: 0 2px 6px rgba(5, 24, 20, 0.24);
+  --relux-shadow-lg: 0 18px 42px -12px rgba(5, 24, 20, 0.55);
+
+  --relux-font-family-display: var(--font-display), Georgia, serif;
+  --relux-font-family-body: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 5.25rem;
+    font-family: var(--relux-font-family-body);
+    background-color: var(--nusex-night-green);
+    color: var(--nusex-paper);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(197, 162, 78, 0.2);
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--nusex-night-green);
+    color: var(--nusex-paper);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--nusex-prada-gold);
+    color: var(--nusex-deep-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nusex-prada-gold);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Anchor offset for sticky navbar */
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+}
+
+/* Custom subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nusex-deep-forest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 162, 78, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nusex-prada-gold);
+}
+
+/* Key Visual Guideline: Dark, warm, golden photography grade */
+.nusex-photo-grade {
+  filter: brightness(0.92) contrast(1.06) saturate(0.94) sepia(0.08);
+}
+
+/* Key Visual Guideline: Double Gold Line Divider */
+.nusex-double-gold-rule {
+  position: relative;
+  height: 6px;
+  border-top: 1px solid var(--nusex-prada-gold);
+  border-bottom: 1px solid var(--nusex-prada-gold);
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

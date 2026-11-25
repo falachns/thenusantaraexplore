@@ -1,0 +1,71 @@
+import type { Metadata, Viewport } from "next";
+import { Bodoni_Moda, Poppins } from "next/font/google";
+import { MotionProvider } from "@/components/providers/MotionProvider";
+import "./globals.css";
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "The Nusantara Explorer | Luxury Cultural Rail by KAI",
+  description:
+    "Quiet luxury rooted in Nusantara culture. Discover PT Kereta Api Indonesia's premier tourist train featuring Compact, Advance, and Signature suites across Java's scenic corridors.",
+  keywords: [
+    "The Nusantara Explorer",
+    "KAI Luxury Train",
+    "PT Kereta Api Indonesia",
+    "Luxury Rail Indonesia",
+    "Batik Kawung Train",
+    "Signature Class",
+  ],
+  openGraph: {
+    title: "The Nusantara Explorer | Luxury Cultural Rail by KAI",
+    description:
+      "Quiet luxury rooted in Nusantara culture. Explore our private suites, Grand Restaurant, Piano Lounge, and curated rail journeys across Indonesia.",
+    type: "website",
+    locale: "en_ID",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#103B32",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${bodoniModa.variable} ${poppins.variable}`}
+    >
+      <body className="min-h-dvh antialiased">
+        <a
+          href="#main-content"
+          className="sr-only rounded-md bg-[#F0F0EF] px-4 py-2.5 text-sm font-medium text-[#103B32] shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+        >
+          Skip to main content
+        </a>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
+    </html>
+  );
+}
