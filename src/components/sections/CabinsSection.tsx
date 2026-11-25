@@ -33,7 +33,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
       className="bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="max-w-xl">
           <h2
             id="cabins-heading"
             className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
@@ -41,11 +41,10 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
             Three Ways to Experience Comfort
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#D7E2DE]">
-            Discover three thoughtfully crafted sleeper tiers:{" "}
             <span className="font-medium text-[#DFC378]">
-              Compact, Advance, and Signature
-            </span>
-            . Each tier balances privacy, cultural artistry, and onboard amenity.
+              Compact, Advance, and Signature.
+            </span>{" "}
+            Three private sleeper tiers across Java.
           </p>
         </div>
 

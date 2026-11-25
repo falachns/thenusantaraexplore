@@ -4,10 +4,7 @@ import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
 import { ReluxBadge } from "@/components/relux/Primitives";
 
 /**
- * Facilities & On-Board Spaces (Fixes Audit #11):
- * - No longer duplicates Compact/Advance/Signature cabins
- * - One card per facility with Name, Short Description, and Key Benefit line (Brief Page 7)
- * - Uses Paper Mode (#F0F0EF) for visual pacing
+ * Facilities & On-Board Spaces (Fixes Audit #11 + Key Visual: concise copy, fewer boxes)
  */
 export function FacilitiesSection() {
   return (
@@ -18,17 +15,13 @@ export function FacilitiesSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+          <div className="max-w-xl">
             <h2
               id="facilities-heading"
               className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
             >
               Every Space Within the Train
             </h2>
-            <p className="mt-3 text-base text-[#445E58]">
-              Thoughtfully arranged carriages connecting private rest, fine
-              gastronomy, live piano evenings, and modern onboard engineering.
-            </p>
           </div>
           <a
             href="#inquiry"
@@ -40,13 +33,11 @@ export function FacilitiesSection() {
 
         <DoubleGoldDivider tone="green" className="my-10" />
 
-        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        {/* Clean editorial grid: photo + title + single key-benefit line (replaces boxed cards) */}
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {FACILITIES.map((facility) => (
-            <article
-              key={facility.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-[#103B32]/15 bg-white"
-            >
-              <div className="relative overflow-hidden bg-[#092620]">
+            <article key={facility.id} className="flex min-w-0 flex-col">
+              <div className="relative overflow-hidden rounded-2xl bg-[#092620]">
                 <img
                   src={facility.image}
                   alt={facility.imageAlt}
@@ -62,28 +53,16 @@ export function FacilitiesSection() {
                 )}
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="pt-4">
                 <p className="text-[11px] font-medium uppercase tracking-widest text-[#9C7D34]">
                   {facility.subtitle}
                 </p>
-                <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-xl font-normal text-[#103B32]">
+                <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-normal text-[#103B32]">
                   {facility.name}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#445E58]">
-                  {facility.description}
+                <p className="mt-2 text-sm leading-relaxed text-[#445E58]">
+                  {facility.keyBenefit}
                 </p>
-
-                {/* Key Benefit line required by Brief Page 7 */}
-                <div className="mt-auto pt-5">
-                  <div className="border-t border-[#103B32]/12 pt-3.5">
-                    <p className="text-xs font-medium text-[#103B32]">
-                      <span className="mr-1.5 text-[#9C7D34]" aria-hidden="true">
-                        ✦
-                      </span>
-                      {facility.keyBenefit}
-                    </p>
-                  </div>
-                </div>
               </div>
             </article>
           ))}

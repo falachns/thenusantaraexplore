@@ -1,21 +1,22 @@
 import React from "react";
+import Link from "next/link";
 import { KawungEdgeBand } from "@/components/brand/KawungPattern";
 
 /**
- * Clean Footer (Fixes Audit #7 & #8):
- * - Removes all Framer template leftovers ("Experiences, Retreat, Office, Promo", "Contat Us" typo, duplicate FAQ, competing newsletter, dokumen@kai.id)
- * - Uses Key Visual bottom Kawung edge band + double gold line
- * - Presents official KAI white logo + official wordmark + Brief-aligned contact placeholders [TBD]
+ * Clean Footer:
+ * - Real PT KAI Corporate Headquarters + Customer Service 121 / cs@kai.id (Checklist #19)
+ * - Dedicated /privacy-policy and /terms routes (Checklist #15, #16)
+ * - Key Visual bottom Kawung edge band
  */
 export function Footer() {
   return (
     <footer
       id="footer"
-      className="border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
+      className="border-t border-[#C5A24E]/30 bg-[#051814] pb-16 text-[#D7E2DE] sm:pb-0"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand Column */}
+          {/* Brand & Real Contact Column */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4">
               <img
@@ -25,10 +26,7 @@ export function Footer() {
                 height={28}
                 className="h-7 w-auto object-contain"
               />
-              <span
-                aria-hidden="true"
-                className="h-6 w-px bg-[#C5A24E]/45"
-              />
+              <span aria-hidden="true" className="h-6 w-px bg-[#C5A24E]/45" />
               <img
                 src="/brand/wordmark-gold.png"
                 alt="The Nusantara Explorer"
@@ -41,25 +39,26 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#9AB3AC]">
               Kemewahan yang tenang, berakar pada budaya Nusantara.{" "}
               <span className="italic text-[#C7D4cf]">
-                PT Kereta Api Indonesia’s luxury tourist train for curated
-                open trips and private charters across Java.
+                PT Kereta Api Indonesia’s luxury tourist train across Java.
               </span>
             </p>
 
-            <div className="mt-6 space-y-1.5 text-xs text-[#9AB3AC]">
+            <address className="mt-6 space-y-1.5 text-xs not-italic text-[#9AB3AC]">
+              <p className="font-medium text-[#D7E2DE]">
+                PT Kereta Api Indonesia (Persero)
+              </p>
+              <p>Jl. Perintis Kemerdekaan No. 1, Bandung 40117, Indonesia</p>
               <p>
-                <span className="text-[#C5A24E]">Concierge Desk:</span>{" "}
-                Dedicated NusEx Sales Team [PIC TBD]
+                <span className="text-[#C5A24E]">Contact Center:</span> 121 ·{" "}
+                <a href="mailto:cs@kai.id" className="hover:text-[#DFC378]">
+                  cs@kai.id
+                </a>
               </p>
               <p>
-                <span className="text-[#C5A24E]">Email:</span>{" "}
-                [Official NusEx Email TBD]
+                <span className="text-[#C5A24E]">NusEx Sales Desk:</span>{" "}
+                [Dedicated PIC &amp; WhatsApp TBD]
               </p>
-              <p>
-                <span className="text-[#C5A24E]">WhatsApp &amp; Hours:</span>{" "}
-                [Concierge WhatsApp &amp; Business Hours TBC]
-              </p>
-            </div>
+            </address>
           </div>
 
           {/* Navigation Column 1: Explore */}
@@ -120,12 +119,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Navigation Column 3: Social & Legal */}
+          {/* Navigation Column 3: Legal & Official */}
           <div className="sm:col-span-4 lg:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
-              Connect
+              Legal
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link href="/privacy-policy" className="hover:text-[#DFC378]">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-[#DFC378]">
+                  Terms &amp; Guidelines
+                </Link>
+              </li>
               <li>
                 <a
                   href="https://www.kai.id"
@@ -134,17 +143,6 @@ export function Footer() {
                   className="hover:text-[#DFC378]"
                 >
                   KAI Official Portal
-                </a>
-              </li>
-              <li>
-                <span className="text-[#9AB3AC]">Instagram [TBD]</span>
-              </li>
-              <li>
-                <span className="text-[#9AB3AC]">YouTube [TBD]</span>
-              </li>
-              <li>
-                <a href="#inquiry" className="hover:text-[#DFC378]">
-                  Contact Us
                 </a>
               </li>
             </ul>
@@ -156,18 +154,17 @@ export function Footer() {
             © 2026 PT Kereta Api Indonesia (Persero) · The Nusantara Explorer
           </p>
           <div className="flex flex-wrap gap-6">
-            <a href="#inquiry" className="hover:text-[#DFC378]">
-              Privacy Policy (UU PDP)
-            </a>
-            <a href="#faq" className="hover:text-[#DFC378]">
-              Voyage Guidelines
-            </a>
+            <Link href="/privacy-policy" className="hover:text-[#DFC378]">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#DFC378]">
+              Terms &amp; Guidelines
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Key Visual Bottom Edge Band */}
-      <KawungEdgeBand edge="bottom" density="dense" height={56} />
+      <KawungEdgeBand edge="bottom" density="dense" height={58} />
     </footer>
   );
 }

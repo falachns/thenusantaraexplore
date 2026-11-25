@@ -55,15 +55,9 @@ export function StoryExperienceSection() {
               </h2>
               <DoubleGoldDivider tone="green" className="my-6 max-w-xs" />
               <p className="text-base leading-relaxed text-[#445E58] sm:text-lg">
-                The Nusantara Explorer invites you to experience the breathtaking
-                beauty of Indonesia through refined comfort, warm hospitality,
-                and unforgettable moments along the journey, without ever
-                checking in and out of hotels.
-              </p>
-              <p className="mt-4 text-sm italic leading-relaxed text-[#445E58]">
-                Hand-crafted by PT KAI engineers at Balai Yasa Surabaya Gubeng,
-                every carriage harmonizes Javanese Batik Kawung geometry,
-                Wayang Gunungan metalwork, and contemporary sleeper serenity.
+                Crafted by PT KAI engineers at Balai Yasa Surabaya Gubeng, The
+                Nusantara Explorer unites Batik Kawung heritage with effortless
+                rail travel across Indonesia.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -89,25 +83,19 @@ export function StoryExperienceSection() {
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="min-w-0 lg:col-span-6"
             >
-              <div className="relative overflow-hidden rounded-2xl border border-[#103B32]/15 bg-[#092620]">
+              <div className="overflow-hidden rounded-2xl bg-[#092620]">
                 <img
-                  src="/images/cabin-signature.png"
+                  src="/images/cabin-signature.webp"
                   alt="Signature Class suite featuring Batik Kawung upholstery and glowing Wayang Gunungan headboard"
-                  width={1024}
-                  height={768}
+                  width={769}
+                  height={1024}
                   loading="lazy"
                   className="nusex-photo-grade aspect-[4/3] w-full object-cover"
                 />
-                <div className="border-t border-[#C5A24E]/35 bg-[#092620] px-6 py-4 text-[#F0F0EF]">
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#C5A24E]">
-                    Balai Yasa Surabaya Gubeng Craftsmanship
-                  </p>
-                  <p className="mt-1 text-sm text-[#D7E2DE]">
-                    Custom Batik Kawung textiles, carved teak dining accents, and
-                    brass filigree forged in Indonesia.
-                  </p>
-                </div>
               </div>
+              <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#445E58]">
+                Balai Yasa Surabaya Gubeng · Custom Batik Kawung &amp; Brass Craft
+              </p>
             </motion.div>
           </div>
         </div>
@@ -121,18 +109,13 @@ export function StoryExperienceSection() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
+            <div className="max-w-xl">
               <h2
                 id="experience-heading"
                 className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
               >
                 Life On Board the Train
               </h2>
-              <p className="mt-3 text-base text-[#D7E2DE]">
-                From the golden corridor to the live Clavinova piano lounge and
-                Grand Restaurant, every carriage tells a chapter of Indonesian
-                artistry.
-              </p>
             </div>
 
             <div className="flex items-center gap-3">
@@ -197,7 +180,7 @@ export function StoryExperienceSection() {
               transition={{ duration: 0.22, ease: "easeOut" }}
               className="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
-              <div className="min-w-0 overflow-hidden rounded-2xl border border-[#C5A24E]/35 bg-[#092620] lg:col-span-7">
+              <div className="min-w-0 overflow-hidden rounded-2xl bg-[#092620] lg:col-span-7">
                 <img
                   src={activeSlide.image}
                   alt={activeSlide.alt}

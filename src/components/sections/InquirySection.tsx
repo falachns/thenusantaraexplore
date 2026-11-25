@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Loader2, Shield } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Loader2, Shield } from "lucide-react";
 import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
 import {
   ReluxButton,
@@ -55,10 +57,10 @@ const INITIAL_FORM: FormState = {
  * - Focusable error summary + inline validation + Thank-you acknowledgement view
  */
 export function InquirySection({ preselectedCabin }: InquirySectionProps) {
+  const router = useRouter();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [todayIso, setTodayIso] = useState<string>("");
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
@@ -69,7 +71,6 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
   useEffect(() => {
     if (preselectedCabin) {
       setForm((prev) => ({ ...prev, preferredCabin: preselectedCabin }));
-      setSubmittedRef(null);
     }
   }, [preselectedCabin]);
 
@@ -133,9 +134,14 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
       const code = `NUSEX-${new Date().getFullYear()}-${String(
         Math.floor(1000 + Math.random() * 9000)
       )}`;
-      setSubmitting(false);
-      setSubmittedRef(code);
-    }, 650);
+      const q = new URLSearchParams({
+        ref: code,
+        name: form.name.trim(),
+        via: form.preferredContact || "WhatsApp",
+      });
+      if (form.preferredCabin) q.set("cabin", form.preferredCabin);
+      router.push(`/thank-you?${q.toString()}`);
+    }, 550);
   };
 
   const errorEntries = Object.entries(errors) as Array<[keyof FormState, string]>;
@@ -147,7 +153,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
       className="border-t border-[#C5A24E]/30 bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <img
             src="/brand/wordmark-gold.png"
             alt="The Nusantara Explorer"
@@ -163,66 +169,13 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
           </h2>
           <DoubleGoldDivider className="mx-auto my-6 max-w-xs" />
           <p className="text-base text-[#D7E2DE]">
-            Share your travel plan below. Our Business concierge will review
-            your preferences, prepare a bespoke quotation, and reach out via
-            your preferred contact channel.
+            Share your travel plan below. Our Business concierge will follow up
+            with tailored availability and quotation.
           </p>
         </div>
 
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10">
-          {submittedRef ? (
-            /* Thank-you acknowledgement view per Brief Page 9 */
-            <div
-              role="status"
-              aria-live="polite"
-              className="py-6 text-center sm:py-8"
-            >
-              <div className="mx-auto flex size-14 items-center justify-center rounded-full border border-[#C5A24E] bg-[#103B32] text-[#C5A24E]">
-                <CheckCircle2 className="size-7" aria-hidden="true" />
-              </div>
-              <p className="mt-5 text-xs font-medium uppercase tracking-widest text-[#C5A24E]">
-                Inquiry Recorded · Reference {submittedRef}
-              </p>
-              <h3 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-normal text-[#F0F0EF]">
-                Thank You, {form.name}
-              </h3>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#D7E2DE]">
-                We have received your travel plan
-                {form.preferredCabin ? ` for ${form.preferredCabin}` : ""}. An
-                acknowledgement is prepared for{" "}
-                <span className="font-medium text-[#F0F0EF]">{form.email}</span>
-                , and our Business team will follow up via{" "}
-                <span className="font-medium text-[#DFC378]">
-                  {form.preferredContact}
-                </span>
-                .
-              </p>
-
-              <div className="mx-auto mt-8 max-w-xl rounded-xl border border-[#C5A24E]/25 bg-[#051814]/70 p-5 text-left text-xs text-[#C7D4cf]">
-                <p className="font-semibold uppercase tracking-wider text-[#C5A24E]">
-                  What Happens Next
-                </p>
-                <ol className="mt-3 space-y-2">
-                  <li>1. Business team reviews your preferred route, dates, and suite tier.</li>
-                  <li>2. You receive a personal response via {form.preferredContact} with tailored availability &amp; quotation.</li>
-                  <li>3. Reservation &amp; payment are finalized directly with our Business concierge.</li>
-                </ol>
-              </div>
-
-              <div className="mt-8">
-                <ReluxButton
-                  variant="outline-gold"
-                  onClick={() => {
-                    setForm(INITIAL_FORM);
-                    setSubmittedRef(null);
-                  }}
-                >
-                  Submit Another Inquiry
-                </ReluxButton>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-8">
+          <form onSubmit={handleSubmit} noValidate className="space-y-8">
               {/* Focusable Error Summary */}
               {errorEntries.length > 0 && (
                 <div
@@ -583,12 +536,12 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                     team and consent to the processing of my personal data for
                     travel inquiry follow-up in accordance with Indonesia’s
                     Personal Data Protection Law (UU No. 27/2022) and the{" "}
-                    <a
-                      href="#footer"
+                    <Link
+                      href="/privacy-policy"
                       className="underline decoration-[#C5A24E]/70 underline-offset-2 hover:text-[#DFC378]"
                     >
-                      Privacy Policy [TBC]
-                    </a>
+                      Privacy Policy
+                    </Link>
                     . <span className="text-[#DFC378]">*</span>
                   </span>
                 </label>
@@ -626,7 +579,6 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                 </ReluxButton>
               </div>
             </form>
-          )}
         </div>
       </div>
     </section>
