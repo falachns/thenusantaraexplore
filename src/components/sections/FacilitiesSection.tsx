@@ -7,13 +7,14 @@ import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { ReluxBadge } from "@/components/relux/Primitives";
 
 /**
- * Facilities Asymmetric Bento Showcase:
- * - Left: 2x2 grid of 4 onboard spaces
- * - Right: 1 large featured portrait showcase (without eyebrow text above Private Sleeper Cabins)
+ * Facilities Showcase (InJourney Dewan Komisaris Layout Inspiration):
+ * - Top: 1 full-width featured landscape showcase card
+ * - Bottom: 4 portrait cards across in a 4-column row
+ * - Card titles strictly in Poppins without subtitles
  */
 export function FacilitiesSection() {
-  const leftFour = FACILITIES.slice(0, 4);
-  const featuredRight = FACILITIES[4];
+  const bottomFour = FACILITIES.slice(0, 4);
+  const featuredTop = FACILITIES[4];
 
   return (
     <section
@@ -38,75 +39,68 @@ export function FacilitiesSection() {
 
         <DoubleGoldDivider tone="green" className="my-10" />
 
-        {/* Asymmetric 4 Left Boxes + 1 Large Right Feature */}
-        <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-          {/* 4 Boxes Left (2x2) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
-            {leftFour.map((facility, idx) => (
-              <LuxuryReveal
-                key={facility.id}
-                as="article"
-                delay={(idx % 2) * 0.08}
-                className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-none border border-[#103B32]/15 bg-[#092620]"
-              >
-                <img
-                  src={facility.image}
-                  alt={facility.imageAlt}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  className="nusex-photo-grade h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/92 via-[#051814]/25 via-48% to-transparent"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-normal text-[#F0F0EF] sm:text-xl">
-                    {facility.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#D7E2DE]">
-                    {facility.keyBenefit}
-                  </p>
-                </div>
-              </LuxuryReveal>
-            ))}
-          </div>
-
-          {/* 1 Large Showcase Box Right */}
-          {featuredRight && (
+        <div className="space-y-4 lg:space-y-5">
+          {/* 1 Full-Width Featured Card on Top */}
+          {featuredTop && (
             <LuxuryReveal
               as="article"
-              delay={0.14}
-              className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-none border border-[#C5A24E]/45 bg-[#092620] lg:col-span-5 lg:aspect-auto lg:h-full"
+              delay={0.05}
+              className="group relative aspect-[16/10] w-full overflow-hidden rounded-none border border-[#C5A24E]/45 bg-[#092620] sm:aspect-[2/1] lg:aspect-[2/1]"
             >
               <img
-                src={featuredRight.image}
-                alt={featuredRight.imageAlt}
+                src={featuredTop.image}
+                alt={featuredTop.imageAlt}
                 width={1024}
                 height={684}
                 loading="lazy"
-                className="nusex-photo-grade h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                className="nusex-photo-grade h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              {featuredRight.tbc && (
-                <div className="absolute right-4 top-4 z-10">
+              {featuredTop.tbc && (
+                <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
                   <ReluxBadge tone="tbc">Specs TBC</ReluxBadge>
                 </div>
               )}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/92 via-[#051814]/25 via-45% to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/90 via-[#051814]/20 via-40% to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-                <h3 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl">
-                  {featuredRight.name}
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-8">
+                <h3 className="font-[family-name:var(--font-sans)] text-xl font-medium tracking-tight text-[#F0F0EF] sm:text-2xl lg:text-3xl">
+                  {featuredTop.name}
                 </h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#D7E2DE]">
-                  {featuredRight.keyBenefit}
-                </p>
               </div>
             </LuxuryReveal>
           )}
+
+          {/* 4 Portrait Cards Row Underneath */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {bottomFour.map((facility, idx) => (
+              <LuxuryReveal
+                key={facility.id}
+                as="article"
+                delay={0.08 + idx * 0.06}
+                className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-none border border-[#103B32]/15 bg-[#092620]"
+              >
+                <img
+                  src={facility.image}
+                  alt={facility.imageAlt}
+                  width={768}
+                  height={1024}
+                  loading="lazy"
+                  className="nusex-photo-grade h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/90 via-[#051814]/20 via-40% to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <h3 className="font-[family-name:var(--font-sans)] text-base font-medium tracking-tight text-[#F0F0EF] sm:text-lg">
+                    {facility.name}
+                  </h3>
+                </div>
+              </LuxuryReveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

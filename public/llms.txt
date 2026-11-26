@@ -1,27 +1,28 @@
 # The Nusantara Explorer
 
-> The Nusantara Explorer is a flagship ultra-luxury tourist train operated by PT Kereta Api Indonesia (Persero) in collaboration with Danantara Indonesia. A rolling cultural sanctuary offering bespoke curated voyages and private charters across Indonesia.
+> The Nusantara Explorer is a flagship ultra-luxury tourist train operated by PT Kereta Api Indonesia (Persero) in collaboration with Danantara Indonesia, offering bespoke curated voyages and private charters across Indonesia.
 
-## Canonical Website
-- Primary URL: https://thenusantaraexplorer.vercel.app/
-- Brand: The Nusantara Explorer
-- Operators: PT Kereta Api Indonesia (Persero) & Danantara Indonesia
-- Positioning: Ultra-luxury cultural rail sanctuary & private charter residence
+The Nusantara Explorer is a quiet-luxury rolling cultural sanctuary handcrafted at Balai Yasa Surabaya Gubeng. Bookings are handled exclusively via bespoke concierge consultation rather than open retail ticketing.
 
-## Onboard Accommodations (Private Sleeper Cabins)
-- **Compact Class**: Intimate private sanctuary for solo travelers or traveling pairs with en-suite bath and personal workstation.
-- **Advance Class**: Expanded private suite with dedicated reading lounge, king-single bed, and bespoke concierge hospitality.
-- **Signature Class**: Flagship master presidential carriage suite with expansive salon lounge, double bed, marble en-suite bath, and panoramic salon view.
+## Website Sections
 
-## Curated Experiences & Scenic Routes
-Curated multi-day journeys connecting Indonesia's historic royal cities, volcanic spines, misty mountain viaducts, and tropical coastal waters.
+- [Home & Overview](https://thenusantaraexplorer.vercel.app/): Main showcase introducing The Nusantara Explorer VVIP rail sanctuary.
+- [Our Story](https://thenusantaraexplorer.vercel.app/#about): Cultural heritage, Batik Kawung motif craft, and Balai Yasa Gubeng artistry.
+- [Curated Experience & Routes](https://thenusantaraexplorer.vercel.app/#journey): Five curated scenic corridors across Indonesia paired with the campaign film.
+- [Private Sleeper Cabins](https://thenusantaraexplorer.vercel.app/#cabins): Interactive overview and comparison of Compact Class, Advance Class, and Signature Class.
+- [Onboard Facilities](https://thenusantaraexplorer.vercel.app/#facilities): Grand Restaurant, The Lounge & Piano Bar, Marble Washrooms, Smoke-Free Galley, and Private Sleeper Cabins.
+- [Visual Chronicles Gallery](https://thenusantaraexplorer.vercel.app/#gallery): Visual archive of carriages, Batik Kawung interiors, and Indonesian landscapes.
+- [FAQ & Standards](https://thenusantaraexplorer.vercel.app/#faq): Bespoke concierge guidance on reservations, luggage, pricing approach, and family voyages.
+- [Plan Your Journey](https://thenusantaraexplorer.vercel.app/#inquiry): Concierge consultation inquiry form for private charters and curated voyages.
 
-## Onboard Carriages & Amenities
-- Fine Dining Carriage: Multi-course Indonesian culinary heritage crafted by master chefs.
-- Panoramic Observation Lounge: Floor-to-ceiling vistas and acoustic stillness.
-- Artisan Bar & Live Suite: Live grand piano performances, Indonesian single-origin coffee, and bespoke herbal elixirs.
-- Wellness Sanctuary: Traditional reflexology and aromatherapy treatments.
+## Cabin Tiers
 
-## Inquiries & Bespoke Reservations
-- Inquiries: Bespoke concierge consultation via online inquiry form or private charter desk.
-- Contact: concierge@thenusantaraexplorer.id
+- [Compact Class](https://thenusantaraexplorer.vercel.app/#cabins): Private sleeper cabin for 1-2 guests with panoramic window, batik wall paneling, and luxury shared washrooms.
+- [Advance Class](https://thenusantaraexplorer.vercel.app/#cabins): Proportioned double sleeper suite for 2 guests with brass sconces and curated lounge access.
+- [Signature Class](https://thenusantaraexplorer.vercel.app/#cabins): Flagship private suite with Wayang Gunungan brass headboard, sofa lounge, widescreen display, and private marble en-suite bath.
+
+## Legal & Policies
+
+- [Privacy Policy](https://thenusantaraexplorer.vercel.app/privacy-policy): Data protection notice compliant with Indonesia's Personal Data Protection Law (UU No. 27/2022).
+- [Terms of Service](https://thenusantaraexplorer.vercel.app/terms): Inquiry, charter, and concierge service guidelines.
+- [XML Sitemap](https://thenusantaraexplorer.vercel.app/sitemap.xml): Machine-readable index of canonical website pages.

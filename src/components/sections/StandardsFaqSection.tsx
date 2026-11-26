@@ -27,10 +27,10 @@ export function StandardsFaqSection() {
               className="text-3xl font-light leading-[1.12] tracking-tight text-[#103B32] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
             >
               <span className="font-[family-name:var(--font-sans)] font-light">
-                Good to Know,{" "}
+                Essential Inquiries,{" "}
               </span>
               <span className="font-[family-name:var(--font-display)] font-normal">
-                Before You Go
+                Before You Embark
               </span>
             </h2>
             <DoubleGoldDivider tone="green" className="my-6 max-w-xs" />

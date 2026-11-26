@@ -315,8 +315,8 @@ export const FACILITIES: FacilityItem[] = [
     name: "Grand Restaurant",
     subtitle: "Fine Dining Carriage",
     keyBenefit: "Freshly prepared multi-course Nusantara dining with panoramic windows.",
-    image: "/images/dining-meeting.webp",
-    imageAlt: "Grand Restaurant carriage table set with golden placemats and Indonesian delicacies",
+    image: "/images/dining-restaurant.webp",
+    imageAlt: "Grand Restaurant carriage featuring marble dining table, brass partitions, and traditional wayang wall motifs",
   },
   {
     id: "lounge",

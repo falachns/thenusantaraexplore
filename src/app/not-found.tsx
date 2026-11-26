@@ -23,25 +23,24 @@ export default function NotFound() {
         />
 
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl md:text-5xl">
-          An Uncharted Passage
+          This Carriage Is Not on the Track
         </h1>
         <DoubleGoldDivider className="my-6 w-full max-w-xs" />
-        <p className="max-w-xl text-sm leading-relaxed text-[#D7E2DE] sm:text-base">
-          You have wandered beyond our scheduled passage. Allow our concierge to
-          guide you back to the sanctuary of our main concourse to explore our
-          private suites, dining carriages, and curated corridors across Indonesia.
+        <p className="max-w-md text-sm leading-relaxed text-[#D7E2DE] sm:max-w-lg sm:text-base">
+          You have wandered beyond our scheduled passage. Return to our main
+          concourse to explore our suites and curated corridors.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#C5A24E] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#051814] transition-all duration-300 hover:bg-[#DFC378] hover:shadow-[0_0_24px_rgba(197,162,78,0.3)] active:bg-[#B3903C]"
+            className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-none bg-[#C5A24E] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#051814] transition-colors duration-200 hover:bg-[#DFC378]"
           >
-            Return to Sanctuary
+            Return Home
           </Link>
           <Link
-            href="/#plan-journey"
-            className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#C5A24E]/60 px-7 py-3 text-xs font-medium uppercase tracking-wider text-[#F0F0EF] transition-all duration-300 hover:border-[#C5A24E] hover:bg-[#C5A24E]/10 hover:text-white"
+            href="/#inquiry"
+            className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-none border border-[#C5A24E] bg-[#051814]/30 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#DFC378] backdrop-blur-xs transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814]"
           >
             Plan Your Journey
           </Link>

@@ -53,10 +53,10 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
               className="text-3xl font-light leading-[1.12] tracking-tight text-[#F0F0EF] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
             >
               <span className="font-[family-name:var(--font-sans)] font-light">
-                Three Ways to Experience{" "}
+                Three Private Suites,{" "}
               </span>
               <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
-                Comfort
+                One Rolling Residence
               </span>
             </h2>
           </div>

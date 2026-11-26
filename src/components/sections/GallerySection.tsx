@@ -73,10 +73,10 @@ export function GallerySection() {
             className="text-3xl font-light leading-[1.12] tracking-tight text-[#F0F0EF] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
           >
             <span className="font-[family-name:var(--font-sans)] font-light">
-              Moments That Make{" "}
+              Visual Chronicles of{" "}
             </span>
             <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
-              the Journey
+              Nusantara Heritage
             </span>
           </h2>
         </LuxuryReveal>
