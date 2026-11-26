@@ -206,19 +206,17 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                 {iconSpecs.map((spec) => {
                   const Icon = spec.icon;
                   return (
-                    <div key={spec.label} className="flex min-w-0 items-start gap-2.5">
-                      <Icon
-                        className="mt-0.5 size-4 shrink-0 text-[#C5A24E]"
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0">
-                        <dt className="text-[11px] uppercase tracking-wider text-[#9AB3AC]">
-                          {spec.label}
-                        </dt>
-                        <dd className="mt-0.5 text-sm font-medium text-[#F0F0EF]">
-                          {spec.value}
-                        </dd>
-                      </div>
+                    <div key={spec.label} className="min-w-0">
+                      <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#9AB3AC]">
+                        <Icon
+                          className="size-3.5 shrink-0 text-[#C5A24E]"
+                          aria-hidden="true"
+                        />
+                        <span>{spec.label}</span>
+                      </dt>
+                      <dd className="mt-1 text-sm font-medium text-[#F0F0EF]">
+                        {spec.value}
+                      </dd>
                     </div>
                   );
                 })}
