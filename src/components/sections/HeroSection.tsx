@@ -111,7 +111,7 @@ export function HeroSection() {
         <div className="max-w-4xl">
           <h1
             id="hero-heading"
-            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-[1.14] tracking-tight text-[#F0F0EF] drop-shadow-[0_2px_18px_rgba(5,24,20,0.65)] sm:text-5xl lg:text-6xl"
+            className="text-3xl leading-[1.15] tracking-tight text-[#F0F0EF] drop-shadow-[0_2px_18px_rgba(5,24,20,0.65)] sm:text-5xl lg:text-6xl"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -119,15 +119,25 @@ export function HeroSection() {
               transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
               className="block"
             >
-              Reimagining Indonesia&apos;s Heritage
+              <span className="font-[family-name:var(--font-sans)] font-light">
+                Reimagining{" "}
+              </span>
+              <span className="font-[family-name:var(--font-display)] font-normal">
+                Indonesia&rsquo;s Heritage
+              </span>
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.95, delay: 0.36, ease: LUXURY_EASE }}
-              className="mt-1 block text-[#DFC378]"
+              className="mt-1.5 block"
             >
-              Memories That Last a Lifetime.
+              <span className="font-[family-name:var(--font-sans)] font-light text-[#F0F0EF]/95">
+                Memories That{" "}
+              </span>
+              <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+                Last a Lifetime.
+              </span>
             </motion.span>
           </h1>
 

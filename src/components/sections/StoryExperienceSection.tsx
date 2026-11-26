@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import React, { useEffect, useRef } from "react";
 import { EXPERIENCE_SLIDES } from "@/data/nusantara";
 import { DoubleGoldDivider, KawungCornerFrame } from "@/components/brand/KawungPattern";
 import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
@@ -9,32 +8,18 @@ import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 /**
  * Unified Cultural Sanctuary + Life On Board Section (Louis Vuitton "Maison Creations" cadence):
  * 1. Framed architectural Paper-mode section with adapted Kawung Batik corner brackets
- * 2. Centered Title + 4x2 Portrait Grid (8 cards, title integrated cleanly inside image)
- * 3. Full-bleed, full-viewport (100dvh) campaign motion video directly underneath
+ * 2. Centered 2-font Title + 4x2 Portrait Grid (8 cards, title directly inside image frame)
+ * 3. Full-bleed, full-viewport pure campaign motion video directly underneath
  */
 export function StoryExperienceSection() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches && videoRef.current) {
       videoRef.current.pause();
-      setPaused(true);
     }
   }, []);
-
-  const togglePlayback = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (vid.paused) {
-      void vid.play();
-      setPaused(false);
-    } else {
-      vid.pause();
-      setPaused(true);
-    }
-  };
 
   return (
     <>
@@ -48,7 +33,7 @@ export function StoryExperienceSection() {
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <KawungCornerFrame>
-            <LuxuryReveal className="mx-auto max-w-2xl text-center">
+            <LuxuryReveal className="mx-auto max-w-3xl text-center">
               <img
                 src="/brand/wordmark-green.png"
                 alt="The Nusantara Explorer"
@@ -58,18 +43,23 @@ export function StoryExperienceSection() {
               />
               <h2
                 id="about-heading"
-                className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
+                className="text-3xl leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
               >
-                A Floating Cultural Sanctuary Across Java
+                <span className="font-[family-name:var(--font-sans)] font-light">
+                  A Floating{" "}
+                </span>
+                <span className="font-[family-name:var(--font-display)] font-normal">
+                  Cultural Sanctuary
+                </span>
+                <span className="font-[family-name:var(--font-sans)] font-light">
+                  {" "}
+                  Across Java
+                </span>
               </h2>
-              <DoubleGoldDivider tone="green" className="mx-auto my-5 max-w-xs" />
-              <p className="text-sm leading-relaxed text-[#445E58] sm:text-base">
-                Life on board The Nusantara Explorer, hand-crafted at Balai Yasa
-                Surabaya Gubeng.
-              </p>
+              <DoubleGoldDivider tone="green" className="mx-auto mt-6 max-w-xs" />
             </LuxuryReveal>
 
-            {/* Louis Vuitton-inspired 4x2 Selection Grid (Title inside Image Frame) */}
+            {/* Louis Vuitton-inspired 4x2 Selection Grid (Title cleanly inside Image Frame, no gold line above title) */}
             <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:mt-12 lg:gap-5">
               {EXPERIENCE_SLIDES.map((item, idx) => (
                 <LuxuryReveal
@@ -88,13 +78,9 @@ export function StoryExperienceSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/90 via-[#051814]/20 via-42% to-transparent transition-opacity duration-300 group-hover:from-[#051814]/95"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/88 via-[#051814]/18 via-40% to-transparent transition-opacity duration-300 group-hover:from-[#051814]/95"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 lg:p-5">
-                    <span
-                      aria-hidden="true"
-                      className="mb-2 block h-px w-6 bg-[#C5A24E] transition-[width] duration-500 ease-out group-hover:w-10"
-                    />
                     <h3 className="font-[family-name:var(--font-display)] text-base font-normal leading-snug text-[#F0F0EF] sm:text-lg lg:text-xl">
                       {item.title}
                     </h3>
@@ -106,7 +92,7 @@ export function StoryExperienceSection() {
         </div>
       </section>
 
-      {/* Full-Screen Editorial Campaign Video Directly Below Gallery (LV Campaign Film Pattern) */}
+      {/* Clean Pure Full-Screen Editorial Campaign Video Directly Below Gallery */}
       <section
         aria-label="The Nusantara Explorer Campaign Film"
         className="relative h-[78dvh] min-h-[480px] w-full overflow-hidden bg-[#051814] sm:h-[85dvh] lg:h-dvh"
@@ -124,35 +110,6 @@ export function StoryExperienceSection() {
         >
           <source src="/videos/hero-web.mp4" type="video/mp4" />
         </video>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/80 via-transparent via-35% to-[#051814]/25"
-        />
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl items-end justify-between gap-4 px-4 pb-6 sm:px-6 sm:pb-10 lg:px-8">
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#DFC378]">
-              Life In Motion · Java Heritage Spine
-            </p>
-            <p className="mt-1 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl">
-              Crafted for Unhurried Passage
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={togglePlayback}
-            aria-label={paused ? "Play campaign film" : "Pause campaign film"}
-            className="pointer-events-auto inline-flex size-10 shrink-0 items-center justify-center rounded-none border border-[#C5A24E]/65 bg-[#051814]/70 text-[#DFC378] backdrop-blur-xs transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#103B32] cursor-pointer"
-          >
-            {paused ? (
-              <Play className="size-4" aria-hidden="true" />
-            ) : (
-              <Pause className="size-4" aria-hidden="true" />
-            )}
-          </button>
-        </div>
       </section>
     </>
   );

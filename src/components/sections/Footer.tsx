@@ -2,10 +2,56 @@ import React from "react";
 import Link from "next/link";
 import { KawungEdgeBand } from "@/components/brand/KawungPattern";
 
+function FooterUnderlineLink({
+  href,
+  children,
+  external,
+  nextLink,
+}: {
+  href: string;
+  children: React.ReactNode;
+  external?: boolean;
+  nextLink?: boolean;
+}) {
+  const inner = (
+    <span className="relative inline-block py-0.5">
+      {children}
+      <span
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#DFC378] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+      />
+    </span>
+  );
+
+  const classes =
+    "group inline-flex items-center transition-colors duration-200 hover:text-[#DFC378] focus-visible:text-[#DFC378]";
+
+  if (nextLink) {
+    return (
+      <Link href={href} className={classes}>
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      {...(external
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : undefined)}
+      className={classes}
+    >
+      {inner}
+    </a>
+  );
+}
+
 /**
  * Clean Footer:
  * - Real PT KAI Corporate Headquarters + Customer Service 121 / cs@kai.id (Checklist #19)
  * - Dedicated /privacy-policy and /terms routes (Checklist #15, #16)
+ * - LV-style left-to-right smooth underline hover on all menu links
  * - Key Visual bottom Kawung edge band
  */
 export function Footer() {
@@ -50,9 +96,9 @@ export function Footer() {
               <p>Jl. Perintis Kemerdekaan No. 1, Bandung 40117, Indonesia</p>
               <p>
                 <span className="text-[#C5A24E]">Contact Center:</span> 121 ·{" "}
-                <a href="mailto:cs@kai.id" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="mailto:cs@kai.id">
                   cs@kai.id
-                </a>
+                </FooterUnderlineLink>
               </p>
               <p>
                 <span className="text-[#C5A24E]">NusEx Sales Desk:</span>{" "}
@@ -68,24 +114,22 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <a href="#about" className="hover:text-[#DFC378]">
-                  Our Story
-                </a>
+                <FooterUnderlineLink href="#about">Our Story</FooterUnderlineLink>
               </li>
               <li>
-                <a href="#journey" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#journey">
                   Journey &amp; Routes
-                </a>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <a href="#cabins" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#cabins">
                   Classes &amp; Cabins
-                </a>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <a href="#facilities" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#facilities">
                   Facilities
-                </a>
+                </FooterUnderlineLink>
               </li>
             </ul>
           </div>
@@ -97,24 +141,24 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <a href="#experience" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#experience">
                   On-Board Experience
-                </a>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#gallery">
                   Photo Gallery
-                </a>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <a href="#faq" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#faq">
                   Frequently Asked Questions
-                </a>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <a href="#inquiry" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="#inquiry">
                   Plan Your Journey
-                </a>
+                </FooterUnderlineLink>
               </li>
             </ul>
           </div>
@@ -126,24 +170,19 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/privacy-policy" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="/privacy-policy" nextLink>
                   Privacy Policy
-                </Link>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-[#DFC378]">
+                <FooterUnderlineLink href="/terms" nextLink>
                   Terms &amp; Guidelines
-                </Link>
+                </FooterUnderlineLink>
               </li>
               <li>
-                <a
-                  href="https://www.kai.id"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#DFC378]"
-                >
+                <FooterUnderlineLink href="https://www.kai.id" external>
                   KAI Official Portal
-                </a>
+                </FooterUnderlineLink>
               </li>
             </ul>
           </div>
@@ -154,12 +193,12 @@ export function Footer() {
             © 2026 PT Kereta Api Indonesia (Persero) · The Nusantara Explorer
           </p>
           <div className="flex flex-wrap gap-6">
-            <Link href="/privacy-policy" className="hover:text-[#DFC378]">
+            <FooterUnderlineLink href="/privacy-policy" nextLink>
               Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-[#DFC378]">
+            </FooterUnderlineLink>
+            <FooterUnderlineLink href="/terms" nextLink>
               Terms &amp; Guidelines
-            </Link>
+            </FooterUnderlineLink>
           </div>
         </div>
       </div>

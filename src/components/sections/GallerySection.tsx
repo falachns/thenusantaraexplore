@@ -70,9 +70,14 @@ export function GallerySection() {
         <LuxuryReveal className="max-w-2xl">
           <h2
             id="gallery-heading"
-            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+            className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
           >
-            Moments That Make the Journey
+            <span className="font-[family-name:var(--font-sans)] font-light">
+              Moments That Make{" "}
+            </span>
+            <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+              the Journey
+            </span>
           </h2>
           <p className="mt-3 text-base text-[#D7E2DE]">
             A curated visual archive of authentic carriages, Batik Kawung

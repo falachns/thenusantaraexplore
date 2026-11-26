@@ -24,9 +24,14 @@ export function StandardsFaqSection() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2
               id="standards-heading"
-              className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl"
+              className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl"
             >
-              Crafted for Inaugural Voyages
+              <span className="font-[family-name:var(--font-sans)] font-light">
+                Crafted for{" "}
+              </span>
+              <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+                Inaugural Voyages
+              </span>
             </h2>
             <p className="text-xs italic text-[#C7D4cf]">
               PT Kereta Api Indonesia · Guest testimonials published after launch
@@ -74,9 +79,14 @@ export function StandardsFaqSection() {
             <div className="min-w-0 lg:col-span-5">
               <h2
                 id="faq-heading"
-                className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
+                className="text-3xl leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
               >
-                Good to Know, Before You Go
+                <span className="font-[family-name:var(--font-sans)] font-light">
+                  Good to Know,{" "}
+                </span>
+                <span className="font-[family-name:var(--font-display)] font-normal">
+                  Before You Go
+                </span>
               </h2>
               <DoubleGoldDivider tone="green" className="my-6 max-w-xs" />
               <p className="text-base leading-relaxed text-[#445E58]">

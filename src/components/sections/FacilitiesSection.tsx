@@ -20,9 +20,14 @@ export function FacilitiesSection() {
         <LuxuryReveal className="max-w-xl">
           <h2
             id="facilities-heading"
-            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
+            className="text-3xl leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
           >
-            Every Space Within the Train
+            <span className="font-[family-name:var(--font-sans)] font-light">
+              Every Space{" "}
+            </span>
+            <span className="font-[family-name:var(--font-display)] font-normal">
+              Within the Train
+            </span>
           </h2>
         </LuxuryReveal>
 

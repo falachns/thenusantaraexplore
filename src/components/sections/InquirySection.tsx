@@ -164,9 +164,14 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
           />
           <h2
             id="inquiry-heading"
-            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+            className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
           >
-            Plan Your Journey
+            <span className="font-[family-name:var(--font-sans)] font-light">
+              Plan Your{" "}
+            </span>
+            <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+              Journey
+            </span>
           </h2>
           <DoubleGoldDivider className="mx-auto my-6 max-w-xs" />
           <p className="text-base text-[#D7E2DE]">

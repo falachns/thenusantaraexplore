@@ -37,9 +37,14 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
         <LuxuryReveal className="max-w-xl">
           <h2
             id="cabins-heading"
-            className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+            className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
           >
-            Three Ways to Experience Comfort
+            <span className="font-[family-name:var(--font-sans)] font-light">
+              Three Ways to Experience{" "}
+            </span>
+            <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+              Comfort
+            </span>
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#D7E2DE]">
             <span className="font-medium text-[#DFC378]">
