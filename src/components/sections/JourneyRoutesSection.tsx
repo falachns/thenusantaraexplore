@@ -22,7 +22,7 @@ export function JourneyRoutesSection() {
     <section
       id="journey"
       aria-labelledby="journey-heading"
-      className="border-t border-[#C5A24E]/25 bg-[#092620] py-28 text-[#F0F0EF] sm:py-36 lg:py-44"
+      className="border-t border-[#C5A24E]/25 bg-[#092620] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Clean Standalone Section Title */}
