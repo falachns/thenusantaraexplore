@@ -13,7 +13,6 @@ const CATEGORIES: Array<"All" | GalleryItem["category"]> = [
   "Dining",
   "Lounge",
   "Interior",
-  "Nusantara",
 ];
 
 export function GallerySection() {
