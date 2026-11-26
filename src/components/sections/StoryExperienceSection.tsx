@@ -56,7 +56,7 @@ export function StoryExperienceSection() {
             <LuxuryReveal className="mx-auto max-w-3xl text-center">
               <h2
                 id="about-heading"
-                className="text-3xl leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
+                className="text-3xl font-light leading-[1.12] tracking-tight text-[#103B32] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
               >
                 <span className="font-[family-name:var(--font-sans)] font-light">
                   A Floating{" "}

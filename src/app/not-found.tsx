@@ -15,42 +15,33 @@ export default function NotFound() {
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
         <img
-          src="/brand/kai-logo-white.png"
-          alt="KAI"
-          width={64}
-          height={28}
-          className="mb-6 h-6 w-auto object-contain"
-        />
-        <img
           src="/brand/wordmark-gold.png"
           alt="The Nusantara Explorer"
-          width={320}
-          height={24}
-          className="mb-8 h-4 w-auto object-contain sm:h-5"
+          width={340}
+          height={26}
+          className="mb-8 h-5 w-auto object-contain sm:h-6"
         />
 
-        <p className="text-xs font-medium uppercase tracking-[0.25em] text-[#C5A24E]">
-          Error 404
-        </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-normal text-[#F0F0EF] sm:text-5xl">
-          This Carriage Is Not on the Track
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl md:text-5xl">
+          An Uncharted Passage
         </h1>
         <DoubleGoldDivider className="my-6 w-full max-w-xs" />
-        <p className="text-sm leading-relaxed text-[#D7E2DE] sm:text-base">
-          The page you requested has moved or does not exist. Return to our main
-          station to explore our cabins and corridors.
+        <p className="max-w-xl text-sm leading-relaxed text-[#D7E2DE] sm:text-base">
+          You have wandered beyond our scheduled passage. Allow our concierge to
+          guide you back to the sanctuary of our main concourse to explore our
+          private suites, dining carriages, and curated corridors across Indonesia.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#C5A24E] px-6 py-2.5 text-sm font-semibold text-[#051814] transition-colors duration-150 hover:bg-[#DFC378]"
+            className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#C5A24E] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#051814] transition-all duration-300 hover:bg-[#DFC378] hover:shadow-[0_0_24px_rgba(197,162,78,0.3)] active:bg-[#B3903C]"
           >
-            Return Home
+            Return to Sanctuary
           </Link>
           <Link
-            href="/#inquiry"
-            className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#C5A24E]/60 px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#092620]"
+            href="/#plan-journey"
+            className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#C5A24E]/60 px-7 py-3 text-xs font-medium uppercase tracking-wider text-[#F0F0EF] transition-all duration-300 hover:border-[#C5A24E] hover:bg-[#C5A24E]/10 hover:text-white"
           >
             Plan Your Journey
           </Link>

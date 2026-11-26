@@ -3,8 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { Loader2, Shield } from "lucide-react";
-import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
+import { DoubleGoldDivider, KawungSingleUnit } from "@/components/brand/KawungPattern";
 import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import {
   ReluxButton,
@@ -161,7 +162,9 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      setTimeout(() => errorSummaryRef.current?.focus(), 0);
+      const firstField = Object.keys(nextErrors)[0];
+      const el = document.getElementById(`field-${firstField}`);
+      el?.focus();
       return;
     }
 
@@ -179,7 +182,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
       });
       if (form.preferredCabin) q.set("cabin", form.preferredCabin);
       router.push(`/thank-you?${q.toString()}`);
-    }, 550);
+    }, 1800);
   };
 
   const errorEntries = Object.entries(errors) as Array<[keyof FormState, string]>;
@@ -201,7 +204,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
           />
           <h2
             id="inquiry-heading"
-            className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+            className="text-3xl font-light leading-[1.12] tracking-tight text-[#F0F0EF] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
           >
             <span className="font-[family-name:var(--font-sans)] font-light">
               Plan Your{" "}
@@ -219,35 +222,57 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
 
         <LuxuryReveal
           delay={0.1}
-          className="mx-auto mt-12 max-w-4xl rounded-none border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10"
+          className="relative mx-auto mt-12 max-w-4xl overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10"
         >
-          <form onSubmit={handleSubmit} noValidate className="space-y-6">
-            {/* Focusable Error Summary */}
-            {errorEntries.length > 0 && (
-              <div
-                ref={errorSummaryRef}
-                role="alert"
-                tabIndex={-1}
-                aria-labelledby="form-error-summary-title"
-                className="rounded-none border border-[#F87171]/60 bg-[#450A0A]/60 p-4 text-sm text-[#FEE2E2]"
+          {/* Smooth Submission Overlay Animation */}
+          <AnimatePresence>
+            {submitting && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#092620]/98 p-6 text-center backdrop-blur-sm"
               >
-                <p id="form-error-summary-title" className="font-semibold">
-                  Please review the following fields before sending your inquiry:
-                </p>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
-                  {errorEntries.map(([field, msg]) => (
-                    <li key={field}>
-                      <a
-                        href={`#field-${field}`}
-                        className="underline hover:text-white"
-                      >
-                        {msg}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className="relative mb-5">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                    className="size-16 rounded-full border border-[#C5A24E]/25 border-t-[#C5A24E]"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <KawungSingleUnit size={24} />
+                  </div>
+                </div>
+                <motion.h3
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1, duration: 0.4 }}
+                  className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl"
+                >
+                  Transmitting Your Inquiry
+                </motion.h3>
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.4 }}
+                  className="mt-2 text-xs uppercase tracking-[0.2em] text-[#C5A24E]"
+                >
+                  Direct Concierge Desk · Preparing Your Personal Dossier
+                </motion.p>
+                <div className="mt-6 h-0.5 w-48 overflow-hidden bg-[#103B32]">
+                  <motion.div
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "100%" }}
+                    transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+                    className="h-full w-24 bg-gradient-to-r from-transparent via-[#C5A24E] to-transparent"
+                  />
+                </div>
+              </motion.div>
             )}
+          </AnimatePresence>
+
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
 
             <div className="grid gap-5 sm:grid-cols-2">
               <ReluxField id="field-name" label="Full Name" required error={errors.name}>

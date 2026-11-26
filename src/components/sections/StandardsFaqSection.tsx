@@ -24,7 +24,7 @@ export function StandardsFaqSection() {
           <div className="min-w-0 lg:col-span-5">
             <h2
               id="faq-heading"
-              className="text-3xl leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
+              className="text-3xl font-light leading-[1.12] tracking-tight text-[#103B32] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
             >
               <span className="font-[family-name:var(--font-sans)] font-light">
                 Good to Know,{" "}

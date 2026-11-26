@@ -50,7 +50,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
           <div className="max-w-xl">
             <h2
               id="cabins-heading"
-              className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+              className="text-3xl font-light leading-[1.12] tracking-tight text-[#F0F0EF] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"
             >
               <span className="font-[family-name:var(--font-sans)] font-light">
                 Three Ways to Experience{" "}

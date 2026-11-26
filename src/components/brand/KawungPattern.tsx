@@ -43,7 +43,7 @@ export function KawungRosette({
  * Single Kawung motif unit SVG used at larger architectural scale on Hero edges.
  * Guideline Section 04: 4 diagonal oval petals + 4 inner dots + 1 center hub dot.
  */
-function KawungSingleUnit({
+export function KawungSingleUnit({
   size = 112,
   className,
 }: {
