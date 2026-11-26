@@ -195,13 +195,6 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <LuxuryReveal className="mx-auto max-w-2xl text-center">
-          <img
-            src="/brand/wordmark-gold.png"
-            alt="The Nusantara Explorer"
-            width={340}
-            height={26}
-            className="mx-auto mb-5 h-5 w-auto object-contain"
-          />
           <h2
             id="inquiry-heading"
             className="text-3xl font-light leading-[1.12] tracking-tight text-[#F0F0EF] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]"

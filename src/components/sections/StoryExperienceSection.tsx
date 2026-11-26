@@ -47,7 +47,7 @@ export function StoryExperienceSection() {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="bg-[#F0F0EF] py-16 text-[#103B32] sm:py-20 lg:py-24"
+        className="bg-[#F9F4EC] py-16 text-[#103B32] sm:py-20 lg:py-24"
       >
         <span id="experience" className="sr-only" />
 

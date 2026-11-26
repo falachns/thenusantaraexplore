@@ -17,7 +17,7 @@ export function StandardsFaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="bg-[#F0F0EF] py-20 text-[#103B32] sm:py-24 lg:py-28"
+      className="bg-[#F9F4EC] py-20 text-[#103B32] sm:py-24 lg:py-28"
     >
       <LuxuryReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
