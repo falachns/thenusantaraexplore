@@ -79,7 +79,7 @@ export function StoryExperienceSection() {
                   key={item.id}
                   as="article"
                   delay={(idx % 4) * 0.08}
-                  className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-none border border-[#103B32]/15 bg-[#092620]"
+                  className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-none bg-[#092620]"
                 >
                   <img
                     src={item.image}

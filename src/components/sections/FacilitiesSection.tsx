@@ -21,7 +21,7 @@ export function FacilitiesSection() {
     <section
       id="facilities"
       aria-labelledby="facilities-heading"
-      className="bg-[#F0F0EF] py-20 text-[#103B32] sm:py-24 lg:py-28"
+      className="bg-[#F9F4EC] py-20 text-[#103B32] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <LuxuryReveal className="mx-auto max-w-4xl text-center">
@@ -46,7 +46,7 @@ export function FacilitiesSection() {
             <LuxuryReveal
               as="article"
               delay={0.05}
-              className="group relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#092620] sm:aspect-auto sm:h-[260px] lg:h-[340px]"
+              className="group relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#092620] sm:aspect-auto sm:h-[310px] lg:h-[400px]"
             >
               <img
                 src={featuredTop.image}
