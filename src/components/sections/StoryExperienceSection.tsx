@@ -7,9 +7,9 @@ import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 
 /**
  * Unified Cultural Sanctuary + Life On Board Section (Louis Vuitton "Maison Creations" cadence):
- * 1. Framed architectural Paper-mode section with adapted Kawung Batik corner brackets
- * 2. Centered 2-font Title + 4x2 Portrait Grid (8 cards, title directly inside image frame)
- * 3. Full-bleed, full-viewport pure campaign motion video directly underneath
+ * 1. Framed architectural Paper-mode section with adapted Kawung Batik corner brackets (no logo above title)
+ * 2. Centered 2-font Title + 4x2 Portrait Grid (8 cards, Poppins card titles inside image frame)
+ * 3. Pure full-screen campaign motion video directly underneath
  */
 export function StoryExperienceSection() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -34,13 +34,6 @@ export function StoryExperienceSection() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <KawungCornerFrame>
             <LuxuryReveal className="mx-auto max-w-3xl text-center">
-              <img
-                src="/brand/wordmark-green.png"
-                alt="The Nusantara Explorer"
-                width={360}
-                height={27}
-                className="mx-auto mb-5 h-5 w-auto max-w-full object-contain sm:h-6"
-              />
               <h2
                 id="about-heading"
                 className="text-3xl leading-tight text-[#103B32] sm:text-4xl lg:text-5xl"
@@ -53,13 +46,13 @@ export function StoryExperienceSection() {
                 </span>
                 <span className="font-[family-name:var(--font-sans)] font-light">
                   {" "}
-                  Across Java
+                  Across Indonesia
                 </span>
               </h2>
               <DoubleGoldDivider tone="green" className="mx-auto mt-6 max-w-xs" />
             </LuxuryReveal>
 
-            {/* Louis Vuitton-inspired 4x2 Selection Grid (Title cleanly inside Image Frame, no gold line above title) */}
+            {/* Louis Vuitton-inspired 4x2 Selection Grid (Poppins Title inside Image Frame) */}
             <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:mt-12 lg:gap-5">
               {EXPERIENCE_SLIDES.map((item, idx) => (
                 <LuxuryReveal
@@ -81,7 +74,7 @@ export function StoryExperienceSection() {
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/88 via-[#051814]/18 via-40% to-transparent transition-opacity duration-300 group-hover:from-[#051814]/95"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 lg:p-5">
-                    <h3 className="font-[family-name:var(--font-display)] text-base font-normal leading-snug text-[#F0F0EF] sm:text-lg lg:text-xl">
+                    <h3 className="font-[family-name:var(--font-sans)] text-sm font-medium leading-snug tracking-wide text-[#F0F0EF] sm:text-base">
                       {item.title}
                     </h3>
                   </div>

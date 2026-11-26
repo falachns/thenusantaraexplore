@@ -9,9 +9,9 @@ import { LUXURY_EASE, LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { cn } from "@/lib/utils";
 
 /**
- * Journey & Corridors Section:
- * Architectural horizontal layout flowing left-to-right:
- * Title + Corridor Tabs -> Route Title -> Horizontal Stop Spine (1 -> N)
+ * Curated Experience / Corridor Routes Section:
+ * Horizontal flow left-to-right:
+ * Title ("Curated Experience") + Corridor Tabs -> Route Title -> Horizontal Stop Spine
  */
 export function JourneyRoutesSection() {
   const [selectedId, setSelectedId] = useState(ROUTE_CORRIDORS[0].id);
@@ -36,11 +36,7 @@ export function JourneyRoutesSection() {
                 Curated{" "}
               </span>
               <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
-                Journeys
-              </span>
-              <span className="font-[family-name:var(--font-sans)] font-light">
-                {" "}
-                &amp; Java Corridors
+                Experience
               </span>
             </h2>
           </div>
@@ -84,19 +80,16 @@ export function JourneyRoutesSection() {
             className="mt-10 rounded-none border border-[#C5A24E]/30 bg-[#103B32]/50 p-6 sm:p-8 lg:p-10"
           >
             <div className="flex flex-col justify-between gap-2 md:flex-row md:items-baseline">
-              <div>
-                <h3 className="text-2xl leading-tight text-[#F0F0EF] sm:text-3xl">
-                  <span className="font-[family-name:var(--font-sans)] font-light">
-                    {corridor.id === "southern" ? "Java Southern " : "Java Northern "}
-                  </span>
-                  <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
-                    {corridor.id === "southern"
-                      ? "Cultural Corridor"
-                      : "Heritage Corridor"}
-                  </span>
-                </h3>
-                <p className="mt-1.5 text-sm text-[#D7E2DE]">{corridor.subtitle}</p>
-              </div>
+              <h3 className="text-2xl leading-tight text-[#F0F0EF] sm:text-3xl">
+                <span className="font-[family-name:var(--font-sans)] font-light">
+                  {corridor.id === "southern" ? "Southern " : "Northern "}
+                </span>
+                <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+                  {corridor.id === "southern"
+                    ? "Cultural Corridor"
+                    : "Heritage Corridor"}
+                </span>
+              </h3>
 
               <span className="text-xs uppercase tracking-[0.2em] text-[#C5A24E]">
                 {corridor.stops.length} Destinations

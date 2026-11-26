@@ -1,24 +1,29 @@
 "use client";
 
-import React from "react";
-import { motion } from "motion/react";
-import { ArrowRight, BedDouble, Bath, Users } from "lucide-react";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, Bath, BedDouble, Tv, Users } from "lucide-react";
 import { CABIN_CLASSES, type CabinClass } from "@/data/nusantara";
 import { DoubleGoldDivider, KawungRosette } from "@/components/brand/KawungPattern";
 import { LUXURY_EASE, LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { ReluxBadge, ReluxButton } from "@/components/relux/Primitives";
+import { cn } from "@/lib/utils";
 
 interface CabinsSectionProps {
   onSelectCabin: (cabinName: string) => void;
 }
 
 /**
- * Classes & Cabins Section (Fixes Audit #1, #10, #13):
- * - Enforces Brief order: Compact -> Advance -> Signature
- * - Differentiates each tier honestly (no identical "170 m² / King Size / Bath Tub")
- * - Includes per-cabin "Enquire About This Cabin" CTA + At-a-Glance Comparison Table
+ * Interactive Framer Cabin Showcase + To-The-Point Icon Specs:
+ * - Desktop/Tablet: Smooth Framer expanding split gallery (Compact -> Advance -> Signature)
+ * - Mobile: Interactive tab selector with animated layout transition
+ * - Concise icon-driven specifications without repetitive marketing copy
  */
 export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
+  const [activeId, setActiveId] = useState<CabinClass["id"]>("signature");
+  const activeCabin =
+    CABIN_CLASSES.find((c) => c.id === activeId) ?? CABIN_CLASSES[2];
+
   const handleEnquire = (cabin: CabinClass) => {
     onSelectCabin(cabin.name);
     const target = document.getElementById("inquiry");
@@ -27,6 +32,13 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
     }
   };
 
+  const iconSpecs = [
+    { icon: Users, label: "Capacity", value: activeCabin.specs.capacity },
+    { icon: BedDouble, label: "Sleeping", value: activeCabin.specs.bedConfig },
+    { icon: Bath, label: "Washroom", value: activeCabin.specs.bathroom },
+    { icon: Tv, label: "Suite Feature", value: activeCabin.specs.entertainment },
+  ];
+
   return (
     <section
       id="cabins"
@@ -34,226 +46,282 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
       className="bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <LuxuryReveal className="max-w-xl">
-          <h2
-            id="cabins-heading"
-            className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+        <LuxuryReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <h2
+              id="cabins-heading"
+              className="text-3xl leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
+            >
+              <span className="font-[family-name:var(--font-sans)] font-light">
+                Three Ways to Experience{" "}
+              </span>
+              <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
+                Comfort
+              </span>
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#D7E2DE]">
+              <span className="font-medium text-[#DFC378]">
+                Compact, Advance, and Signature.
+              </span>{" "}
+              Three private sleeper tiers across Indonesia.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Select cabin class"
+            className="inline-flex max-w-full flex-wrap border border-[#C5A24E]/35 bg-[#092620] p-1"
           >
-            <span className="font-[family-name:var(--font-sans)] font-light">
-              Three Ways to Experience{" "}
-            </span>
-            <span className="font-[family-name:var(--font-display)] font-normal text-[#DFC378]">
-              Comfort
-            </span>
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#D7E2DE]">
-            <span className="font-medium text-[#DFC378]">
-              Compact, Advance, and Signature.
-            </span>{" "}
-            Three private sleeper tiers across Java.
-          </p>
+            {CABIN_CLASSES.map((c) => {
+              const selected = c.id === activeId;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveId(c.id)}
+                  className={cn(
+                    "relative min-h-10 px-4 py-2 text-xs font-medium uppercase tracking-wider transition-colors duration-200 cursor-pointer",
+                    selected
+                      ? "text-[#051814]"
+                      : "text-[#D7E2DE] hover:text-[#DFC378]"
+                  )}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="cabin-tab-pill"
+                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      className="absolute inset-0 bg-[#C5A24E]"
+                    />
+                  )}
+                  <span className="relative z-10">{c.officialLabel}</span>
+                </button>
+              );
+            })}
+          </div>
         </LuxuryReveal>
 
-        {/* 1. Cabin Cards (Compact -> Advance -> Signature, responsive tablet 2-col + flagship span) */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {CABIN_CLASSES.map((cabin, idx) => {
-            const isSignature = cabin.id === "signature";
+        {/* Desktop & Tablet: Framer Interactive Expanding Split Gallery */}
+        <LuxuryReveal delay={0.1} className="mt-10 hidden md:flex md:h-[440px] lg:h-[500px] gap-3">
+          {CABIN_CLASSES.map((cabin) => {
+            const isActive = cabin.id === activeId;
             return (
               <motion.article
                 key={cabin.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.9, delay: idx * 0.1, ease: LUXURY_EASE }}
-                className={
-                  isSignature
-                    ? "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E] bg-[#092620] md:col-span-2 lg:col-span-1"
-                    : "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620]/85"
-                }
+                layout
+                onClick={() => setActiveId(cabin.id)}
+                onMouseEnter={() => setActiveId(cabin.id)}
+                transition={{ layout: { duration: 0.55, ease: LUXURY_EASE } }}
+                className={cn(
+                  "group relative flex min-w-0 cursor-pointer overflow-hidden rounded-none border transition-colors duration-300",
+                  isActive
+                    ? "flex-[2.6] border-[#C5A24E]"
+                    : "flex-[1] border-[#C5A24E]/30 hover:border-[#C5A24E]/75"
+                )}
               >
-                <div className="relative overflow-hidden bg-[#051814]">
-                  <img
-                    src={cabin.image}
-                    alt={cabin.imageAlt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    className={
-                      isSignature
-                        ? "nusex-photo-grade aspect-[4/3] w-full object-cover md:aspect-[16/9] lg:aspect-[4/3]"
-                        : "nusex-photo-grade aspect-[4/3] w-full object-cover"
-                    }
-                  />
-                  {isSignature && (
-                    <div className="absolute right-3 top-3">
-                      <ReluxBadge tone="gold">Flagship Suite</ReluxBadge>
-                    </div>
+                <img
+                  src={cabin.image}
+                  alt={cabin.imageAlt}
+                  width={1024}
+                  height={768}
+                  loading="lazy"
+                  className={cn(
+                    "nusex-photo-grade h-full w-full object-cover transition-transform duration-700 ease-out",
+                    isActive ? "scale-100" : "scale-[1.05] opacity-75 group-hover:opacity-95"
                   )}
-                </div>
+                />
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/92 via-[#051814]/25 via-45% to-[#051814]/20"
+                />
+
+                {cabin.id === "signature" && (
+                  <div className="absolute right-4 top-4 z-10">
+                    <ReluxBadge tone="gold">Flagship</ReluxBadge>
+                  </div>
+                )}
+
+                <div className="absolute inset-x-0 bottom-0 z-10 p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium uppercase tracking-[0.22em] text-[#C5A24E]">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC378]">
                       {cabin.officialLabel} CLASS
                     </span>
-                    <KawungRosette size={16} color="#C5A24E" />
+                    <KawungRosette size={14} color="#C5A24E" />
                   </div>
-
-                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF]">
+                  <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] lg:text-3xl">
                     {cabin.name}
                   </h3>
-                  <p className="mt-1 text-xs italic text-[#DFC378]">
-                    {cabin.tagline}
-                  </p>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[#D7E2DE]">
-                    {cabin.description}
-                  </p>
-
-                  <dl className="mt-6 space-y-2.5 border-y border-[#C5A24E]/20 py-4 text-xs">
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="flex items-center gap-2 text-[#9AB3AC]">
-                        <Users className="size-3.5 text-[#C5A24E]" aria-hidden="true" />
-                        Capacity
-                      </dt>
-                      <dd className="text-right font-medium tabular-nums text-[#F0F0EF]">
-                        {cabin.specs.capacity}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="flex items-center gap-2 text-[#9AB3AC]">
-                        <BedDouble className="size-3.5 text-[#C5A24E]" aria-hidden="true" />
-                        Sleeping
-                      </dt>
-                      <dd className="text-right font-medium text-[#F0F0EF]">
-                        {cabin.specs.bedConfig}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <dt className="flex items-center gap-2 text-[#9AB3AC]">
-                        <Bath className="size-3.5 text-[#C5A24E]" aria-hidden="true" />
-                        Washroom
-                      </dt>
-                      <dd className="text-right font-medium text-[#F0F0EF]">
-                        {cabin.specs.bathroom}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <ul className="mt-4 space-y-1.5 text-xs text-[#C7D4cf]">
-                    {cabin.specs.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2">
-                        <span className="mt-1.5 size-1 shrink-0 rounded-none bg-[#C5A24E]" aria-hidden="true" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto pt-6">
-                    <ReluxButton
-                      variant={isSignature ? "gold" : "outline-gold"}
-                      size="md"
-                      onClick={() => handleEnquire(cabin)}
-                      className="w-full justify-between"
+                  {isActive && (
+                    <motion.p
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      className="mt-1.5 max-w-lg text-sm italic text-[#D7E2DE]"
                     >
-                      <span>Enquire About This Cabin</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </ReluxButton>
-                  </div>
+                      {cabin.tagline}
+                    </motion.p>
+                  )}
                 </div>
               </motion.article>
             );
           })}
+        </LuxuryReveal>
+
+        {/* Mobile Interactive Framer Card View */}
+        <div className="mt-8 md:hidden">
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={activeCabin.id}
+              initial={{ opacity: 0.3, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0.3 }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+              className="relative overflow-hidden border border-[#C5A24E] bg-[#092620]"
+            >
+              <img
+                src={activeCabin.image}
+                alt={activeCabin.imageAlt}
+                width={800}
+                height={600}
+                className="nusex-photo-grade aspect-[4/3] w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/90 via-transparent to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC378]">
+                  {activeCabin.officialLabel} CLASS
+                </span>
+                <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[#F0F0EF]">
+                  {activeCabin.name}
+                </h3>
+              </div>
+            </motion.article>
+          </AnimatePresence>
         </div>
 
-        {/* 2. Side-by-Side Comparison Table (Brief Page 6 Requirement) */}
-        <LuxuryReveal className="mt-16 min-w-0 rounded-none border border-[#C5A24E]/35 bg-[#092620] p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <h3 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF]">
-                Cabin Comparison at a Glance
-              </h3>
-              <p className="mt-1 text-xs text-[#C7D4cf]">
-                Specifications marked [TBC] await final Business release sheet
-                confirmation.
-              </p>
+        {/* Active Cabin Concise Icon Specs Bar + Single Direct Enquire Action */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`specs-${activeCabin.id}`}
+            initial={{ opacity: 0.4, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0.4 }}
+            transition={{ duration: 0.3, ease: LUXURY_EASE }}
+            className="mt-5 border border-[#C5A24E]/35 bg-[#092620]/90 p-5 sm:p-6"
+          >
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <dl className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+                {iconSpecs.map((spec) => {
+                  const Icon = spec.icon;
+                  return (
+                    <div key={spec.label} className="flex min-w-0 items-start gap-2.5">
+                      <Icon
+                        className="mt-0.5 size-4 shrink-0 text-[#C5A24E]"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <dt className="text-[11px] uppercase tracking-wider text-[#9AB3AC]">
+                          {spec.label}
+                        </dt>
+                        <dd className="mt-0.5 text-sm font-medium text-[#F0F0EF]">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
+              </dl>
+
+              <ReluxButton
+                variant="gold"
+                size="md"
+                onClick={() => handleEnquire(activeCabin)}
+                className="w-full shrink-0 justify-between lg:w-auto lg:min-w-[230px]"
+              >
+                <span>Enquire About This Cabin</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </ReluxButton>
             </div>
-            <ReluxBadge tone="tbc">Compact → Advance → Signature</ReluxBadge>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Compact Comparison Matrix */}
+        <LuxuryReveal className="mt-10 min-w-0 border border-[#C5A24E]/30 bg-[#092620]/70 p-5 sm:p-7">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <h3 className="font-[family-name:var(--font-display)] text-xl font-normal text-[#F0F0EF] sm:text-2xl">
+              Comparison at a Glance
+            </h3>
+            <span className="text-[11px] italic text-[#C7D4cf]">
+              Compact → Advance → Signature · Specs [TBC] await Business confirmation
+            </span>
           </div>
 
-          <DoubleGoldDivider className="my-6" />
+          <DoubleGoldDivider className="my-5" />
 
-          {/* Better-layout cue for horizontally scrollable table on mobile */}
           <p className="mb-2 text-[11px] italic text-[#DFC378] sm:hidden">
-            Swipe horizontally to compare all three cabin classes →
+            Swipe horizontally to compare →
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#C5A24E]/35 text-xs uppercase tracking-wider text-[#C5A24E]">
-                  <th scope="col" className="py-3.5 pr-4 font-semibold">
-                    Specification
+                <tr className="border-b border-[#C5A24E]/30 text-xs uppercase tracking-wider text-[#C5A24E]">
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Feature
                   </th>
-                  <th scope="col" className="px-4 py-3.5 font-semibold">
-                    Compact Class
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Compact
                   </th>
-                  <th scope="col" className="px-4 py-3.5 font-semibold">
-                    Advance Class
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Advance
                   </th>
-                  <th scope="col" className="pl-4 py-3.5 font-semibold text-[#DFC378]">
-                    Signature Class
+                  <th scope="col" className="pl-4 py-3 font-semibold text-[#DFC378]">
+                    Signature
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#C5A24E]/15 text-[#D7E2DE]">
                 <tr>
-                  <th scope="row" className="py-3.5 pr-4 font-medium text-[#F0F0EF]">
-                    Capacity per Cabin
+                  <th scope="row" className="py-3 pr-4 font-medium text-[#F0F0EF]">
+                    Capacity
                   </th>
                   {CABIN_CLASSES.map((c) => (
-                    <td key={c.id} className="px-4 py-3.5 tabular-nums first:pl-0">
+                    <td key={c.id} className="px-4 py-3 tabular-nums">
                       {c.specs.capacity}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row" className="py-3.5 pr-4 font-medium text-[#F0F0EF]">
-                    Bed Configuration
+                  <th scope="row" className="py-3 pr-4 font-medium text-[#F0F0EF]">
+                    Sleeping
                   </th>
                   {CABIN_CLASSES.map((c) => (
-                    <td key={c.id} className="px-4 py-3.5">
+                    <td key={c.id} className="px-4 py-3">
                       {c.specs.bedConfig}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row" className="py-3.5 pr-4 font-medium text-[#F0F0EF]">
-                    Bathroom Access
+                  <th scope="row" className="py-3 pr-4 font-medium text-[#F0F0EF]">
+                    Washroom
                   </th>
                   {CABIN_CLASSES.map((c) => (
-                    <td key={c.id} className="px-4 py-3.5">
+                    <td key={c.id} className="px-4 py-3">
                       {c.specs.bathroom}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row" className="py-3.5 pr-4 font-medium text-[#F0F0EF]">
-                    Cabin Dimensions
+                  <th scope="row" className="py-3 pr-4 font-medium text-[#F0F0EF]">
+                    Dimensions
                   </th>
                   {CABIN_CLASSES.map((c) => (
-                    <td key={c.id} className="px-4 py-3.5 tabular-nums italic text-[#9AB3AC]">
+                    <td key={c.id} className="px-4 py-3 tabular-nums italic text-[#9AB3AC]">
                       {c.specs.cabinSize}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row" className="py-3.5 pr-4 font-medium text-[#F0F0EF]">
-                    Entertainment &amp; Lounge
-                  </th>
-                  {CABIN_CLASSES.map((c) => (
-                    <td key={c.id} className="px-4 py-3.5">
-                      {c.specs.entertainment}
                     </td>
                   ))}
                 </tr>

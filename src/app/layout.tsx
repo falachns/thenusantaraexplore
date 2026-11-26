@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | The Nusantara Explorer",
   },
   description:
-    "Quiet luxury rooted in Nusantara heritage. Discover PT Kereta Api Indonesia's flagship VVIP tourist train featuring Compact, Advance, and Signature cabins across Java.",
+    "Quiet luxury rooted in Nusantara heritage. Discover PT Kereta Api Indonesia's flagship VVIP tourist train featuring Compact, Advance, and Signature cabins across Indonesia.",
   keywords: [
     "The Nusantara Explorer",
     "KAI Luxury Train",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Nusantara Explorer | VVIP Cultural Rail by KAI",
     description:
-      "Quiet luxury rooted in Nusantara heritage. Explore Compact, Advance, and Signature suites and plan your private rail voyage across Java.",
+      "Quiet luxury rooted in Nusantara heritage. Explore Compact, Advance, and Signature suites and plan your private rail voyage across Indonesia.",
     type: "website",
     locale: "en_ID",
     url: "https://thenusantaraexplorer.vercel.app",

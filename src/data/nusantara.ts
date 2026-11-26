@@ -148,7 +148,7 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
     title: "Artisan Sleeper Sanctuaries",
     subtitle: "Wayang Gunungan & Batik Kawung detail",
     description:
-      "Tailored upholstery and blackout blinds meet Javanese brass metalwork and custom batik textiles.",
+      "Tailored upholstery and blackout blinds meet Indonesian brass metalwork and custom batik textiles.",
     image: "/images/cabin-signature.webp",
     alt: "Signature Class sleeper suite aboard The Nusantara Explorer featuring Wayang Gunungan brass headboard and Batik Kawung bedding",
   },
@@ -168,19 +168,19 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
     title: "Private Executive & Diplomatic Table",
     subtitle: "Bespoke dining & high tea salon",
     description:
-      "Designed for state charters, executive briefings, and private celebrations framed by Java's landscapes.",
+      "Designed for state charters, executive briefings, and private celebrations framed by Indonesia's landscapes.",
     image: "/images/dining-meeting.webp",
     alt: "Private executive dining table set with traditional Indonesian delicacies, glassware, and floral centerpiece",
   },
   {
     id: "panorama",
     tag: "PANORAMIC DINING",
-    title: "Java Landscape Windows",
+    title: "Indonesian Landscape Windows",
     subtitle: "Uninterrupted scenic rail vistas",
     description:
       "Wide brass-framed dining windows trace volcanoes, emerald rice terraces, and coastal plains in quiet comfort.",
     image: "/images/dining-window.webp",
-    alt: "Scenic window vista inside The Nusantara Explorer Grand Restaurant overlooking Java countryside",
+    alt: "Scenic window vista inside The Nusantara Explorer Grand Restaurant overlooking Indonesian countryside",
   },
   {
     id: "bar",
@@ -188,7 +188,7 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
     title: "Crafted Evening Refreshments",
     subtitle: "Velvet seating & private bar service",
     description:
-      "Hand-ribbed brass bar counters and bespoke non-alcoholic botanicals served through twilight across Java.",
+      "Hand-ribbed brass bar counters and bespoke non-alcoholic botanicals served through twilight across Indonesia.",
     image: "/images/lounge-bar.webp",
     alt: "Marble bar counter with velvet stools beside panoramic train windows inside The Lounge",
   },
@@ -197,8 +197,8 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
 export const ROUTE_CORRIDORS: RouteCorridor[] = [
   {
     id: "southern",
-    name: "Java Southern Cultural Corridor",
-    subtitle: "Highlands, royal heritage cities & misty mountain viaducts",
+    name: "Southern Cultural Corridor",
+    subtitle: "",
     format: "Charter & Curated Open Trip",
     duration: "Schedule confirmed per release [TBC]",
     stops: [
@@ -206,7 +206,7 @@ export const ROUTE_CORRIDORS: RouteCorridor[] = [
       { city: "Bandung", note: "Priangan highlands" },
       { city: "Yogyakarta", note: "Royal heritage" },
       { city: "Solo Balapan", note: "Batik heartland" },
-      { city: "Surabaya (Gubeng)", note: "East Java terminus" },
+      { city: "Surabaya (Gubeng)", note: "Eastern terminus" },
     ],
     included: [
       "Private sleeper cabin across the voyage",
@@ -219,15 +219,15 @@ export const ROUTE_CORRIDORS: RouteCorridor[] = [
   },
   {
     id: "northern",
-    name: "Java Northern Heritage Corridor",
-    subtitle: "Coastal plains, historic port towns & Java's northern spine",
+    name: "Northern Heritage Corridor",
+    subtitle: "",
     format: "Private Charter & State Voyages",
     duration: "Custom multi-day itinerary [TBC]",
     stops: [
       { city: "Jakarta (Gambir)", note: "Capital embarkation" },
       { city: "Cirebon", note: "Batik crossroads" },
       { city: "Semarang (Tawang)", note: "Heritage port" },
-      { city: "Surabaya (Pasar Turi)", note: "East Java gateway" },
+      { city: "Surabaya (Pasar Turi)", note: "Eastern gateway" },
     ],
     included: [
       "Tailored charter timings & stopovers",
@@ -236,7 +236,7 @@ export const ROUTE_CORRIDORS: RouteCorridor[] = [
       "Ground coordination upon request",
     ],
     image: "/images/dining-window.webp",
-    imageAlt: "View through the Grand Restaurant panoramic windows along Java's railway corridor",
+    imageAlt: "View through the Grand Restaurant panoramic windows along Indonesia's railway corridor",
   },
 ];
 
@@ -311,18 +311,10 @@ export const CABIN_CLASSES: CabinClass[] = [
 
 export const FACILITIES: FacilityItem[] = [
   {
-    id: "cabins",
-    name: "Private Sleeper Cabins",
-    subtitle: "Compact · Advance · Signature",
-    keyBenefit: "Acoustic privacy and Indonesian textile craft across overnight corridors.",
-    image: "/images/cabin-entertainment.webp",
-    imageAlt: "Private sleeper suite interior with widescreen display, double bed, and Wayang motif paneling",
-  },
-  {
     id: "dining",
     name: "Grand Restaurant",
     subtitle: "Fine Dining Carriage",
-    keyBenefit: "Freshly prepared multi-course Nusantara dining served with panoramic views.",
+    keyBenefit: "Freshly prepared multi-course Nusantara dining with panoramic windows.",
     image: "/images/dining-meeting.webp",
     imageAlt: "Grand Restaurant carriage table set with golden placemats and Indonesian delicacies",
   },
@@ -330,7 +322,7 @@ export const FACILITIES: FacilityItem[] = [
     id: "lounge",
     name: "The Lounge & Piano Bar",
     subtitle: "Salon & Entertainment",
-    keyBenefit: "Swivel salon chairs, bar service, and live Clavinova piano evenings.",
+    keyBenefit: "Swivel salon chairs, private bar service, and live Clavinova piano evenings.",
     image: "/images/lounge-bar.webp",
     imageAlt: "The Lounge bar counter and velvet barstools beside panoramic train windows",
   },
@@ -351,12 +343,13 @@ export const FACILITIES: FacilityItem[] = [
     imageAlt: "Clean stainless steel culinary galley inside The Nusantara Explorer",
   },
   {
-    id: "connectivity",
-    name: "Entertainment & Wi-Fi",
-    subtitle: "Upgraded Systems [TBC]",
-    keyBenefit: "Suite widescreen displays and upgraded onboard connectivity.",
-    image: "/images/lounge-clavinova.webp",
-    imageAlt: "Close-up of the Yamaha Clavinova piano inside The Nusantara Explorer Lounge",
+    id: "cabins",
+    name: "Private Sleeper Cabins",
+    subtitle: "",
+    keyBenefit:
+      "Acoustic sanctuary with Indonesian textile craft, widescreen displays, and upgraded onboard Wi-Fi [TBC].",
+    image: "/images/cabin-entertainment.webp",
+    imageAlt: "Private sleeper suite interior with widescreen display, double bed, and Wayang motif paneling",
     tbc: true,
   },
 ];
@@ -416,14 +409,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Grand Restaurant in Motion",
     category: "Dining",
     image: "/images/dining-window.webp",
-    alt: "Grand Restaurant dining carriage with Java countryside passing outside the windows",
+    alt: "Grand Restaurant dining carriage with Indonesian countryside passing outside the windows",
   },
   {
     id: "g9",
     title: "Compact Class Sanctuary",
     category: "Cabins",
     image: "/images/cabin-compact.webp",
-    alt: "Compact Class cabin with cushioned daybed and Javanese batik wall art",
+    alt: "Compact Class cabin with cushioned daybed and Indonesian batik wall art",
   },
   {
     id: "g10",
@@ -467,7 +460,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "routes",
     question: "What routes and schedules are available?",
     answer:
-      "Voyages traverse Java's Northern and Southern rail corridors linking Jakarta, Bandung, Cirebon, Semarang, Yogyakarta, Solo, and Surabaya. Exact dates and durations [TBC] are confirmed upon inquiry.",
+      "Voyages traverse Indonesia's Northern and Southern rail corridors linking Jakarta, Bandung, Cirebon, Semarang, Yogyakarta, Solo, and Surabaya. Exact dates and durations [TBC] are confirmed upon inquiry.",
   },
   {
     id: "classes",
