@@ -49,8 +49,8 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
           </p>
         </LuxuryReveal>
 
-        {/* 1. Cabin Cards (Compact -> Advance -> Signature) */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
+        {/* 1. Cabin Cards (Compact -> Advance -> Signature, responsive tablet 2-col + flagship span) */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {CABIN_CLASSES.map((cabin, idx) => {
             const isSignature = cabin.id === "signature";
             return (
@@ -62,7 +62,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                 transition={{ duration: 0.9, delay: idx * 0.1, ease: LUXURY_EASE }}
                 className={
                   isSignature
-                    ? "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E] bg-[#092620]"
+                    ? "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E] bg-[#092620] md:col-span-2 lg:col-span-1"
                     : "flex min-w-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620]/85"
                 }
               >
@@ -73,7 +73,11 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                     width={800}
                     height={600}
                     loading="lazy"
-                    className="nusex-photo-grade aspect-[4/3] w-full object-cover"
+                    className={
+                      isSignature
+                        ? "nusex-photo-grade aspect-[4/3] w-full object-cover md:aspect-[16/9] lg:aspect-[4/3]"
+                        : "nusex-photo-grade aspect-[4/3] w-full object-cover"
+                    }
                   />
                   {isSignature && (
                     <div className="absolute right-3 top-3">

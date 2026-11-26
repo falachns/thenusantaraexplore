@@ -90,7 +90,7 @@ export function Navbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.85, ease: LUXURY_EASE }}
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-300",
           scrolled || menuOpen
             ? "border-b border-[#C5A24E]/25 bg-[#092620]/96 backdrop-blur-md shadow-[0_8px_30px_rgba(5,24,20,0.35)]"
             : "border-b border-transparent bg-transparent"
@@ -134,12 +134,12 @@ export function Navbar() {
             />
           </a>
 
-          {/* Right: Secondary Gold Button "Plan Your Journey" */}
+          {/* Right: Secondary Gold Button "Plan Your Journey" (hidden on mobile < sm) */}
           <div className="flex items-center justify-end">
             <a
               href="#inquiry"
               className={cn(
-                "inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-none border border-[#C5A24E] px-2.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#DFC378] transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814] sm:px-5 sm:text-[11px] sm:tracking-[0.18em]",
+                "hidden min-h-10 items-center justify-center whitespace-nowrap rounded-none border border-[#C5A24E] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#DFC378] transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814] sm:inline-flex md:px-5 md:tracking-[0.18em]",
                 scrolled
                   ? "bg-transparent"
                   : "bg-[#051814]/30 backdrop-blur-xs"
@@ -171,6 +171,8 @@ export function Navbar() {
           >
             <motion.aside
               id="luxury-nav-drawer"
+              role="dialog"
+              aria-modal="true"
               aria-label="Site navigation"
               initial={{ x: "-100%" }}
               animate={{ x: 0, transition: { duration: 0.48, ease: LUXURY_EASE } }}
@@ -211,9 +213,15 @@ export function Navbar() {
                         <a
                           href={item.href}
                           onClick={() => handleRequestClose(false)}
-                          className="flex min-h-12 items-center py-2.5 text-sm uppercase tracking-[0.22em] text-[#F0F0EF] transition-colors duration-200 hover:translate-x-1.5 hover:text-[#DFC378]"
+                          className="group flex min-h-12 items-center py-2.5 text-sm uppercase tracking-[0.22em] text-[#F0F0EF] transition-colors duration-200 hover:text-[#DFC378]"
                         >
-                          {item.label}
+                          <span className="relative py-1">
+                            {item.label}
+                            <span
+                              aria-hidden="true"
+                              className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#DFC378] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                            />
+                          </span>
                         </a>
                       </motion.li>
                     ))}

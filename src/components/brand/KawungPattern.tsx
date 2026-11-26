@@ -40,9 +40,44 @@ export function KawungRosette({
 }
 
 /**
- * Hero Image Batik Kawung Filigree Overlay:
- * Inspired by InJourney's edge-hugging batik ornaments combined with KAI's Kawung petals,
- * framed cleanly along the left and right outer margins of the hero slide imagery.
+ * Single Kawung motif unit SVG used at larger architectural scale on Hero edges.
+ * Guideline Section 04: 4 diagonal oval petals + 4 inner dots + 1 center hub dot.
+ */
+function KawungSingleUnit({
+  size = 112,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <g stroke="#DFC378" strokeWidth="1.25" fill="#DFC378" fillOpacity="0.06">
+        <ellipse cx="60" cy="32" rx="11.5" ry="22" transform="rotate(-45 60 60)" />
+        <ellipse cx="60" cy="32" rx="11.5" ry="22" transform="rotate(45 60 60)" />
+        <ellipse cx="60" cy="32" rx="11.5" ry="22" transform="rotate(135 60 60)" />
+        <ellipse cx="60" cy="32" rx="11.5" ry="22" transform="rotate(225 60 60)" />
+      </g>
+      <circle cx="40" cy="40" r="2.2" fill="#DFC378" fillOpacity="0.88" />
+      <circle cx="80" cy="40" r="2.2" fill="#DFC378" fillOpacity="0.88" />
+      <circle cx="40" cy="80" r="2.2" fill="#DFC378" fillOpacity="0.88" />
+      <circle cx="80" cy="80" r="2.2" fill="#DFC378" fillOpacity="0.88" />
+      <circle cx="60" cy="60" r="3.8" fill="#C5A24E" fillOpacity="0.95" />
+    </svg>
+  );
+}
+
+/**
+ * Hero Image Official "Satu Unit" Kawung Accent:
+ * Uses the guideline's single Kawung unit (4 diagonal oval petals + inner dots + hub dot)
+ * positioned strictly along the outer margins away from headline text and centered navbar wordmark.
  */
 export function HeroBatikAccents({ className }: { className?: string }) {
   return (
@@ -50,91 +85,18 @@ export function HeroBatikAccents({ className }: { className?: string }) {
       aria-hidden="true"
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
     >
-      {/* Left Edge Kawung Batik Wing */}
-      <svg
-        width="136"
-        height="340"
-        viewBox="0 0 136 340"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute left-0 top-1/2 hidden -translate-y-1/2 opacity-65 sm:block md:opacity-75"
-      >
-        {/* Sculpted Half-Kawung Petals (InJourney-inspired calligraphic batik arc + KAI gold dots) */}
-        <g stroke="#DFC378" strokeWidth="1.2">
-          <path
-            d="M0 44 C48 44 76 74 76 116 C36 116 0 88 0 44 Z"
-            fill="#F0F0EF"
-            fillOpacity="0.06"
-          />
-          <path
-            d="M0 170 C48 170 76 140 76 98 C36 98 0 126 0 170 Z"
-            fill="#DFC378"
-            fillOpacity="0.08"
-          />
-          <path
-            d="M0 170 C48 170 76 200 76 242 C36 242 0 214 0 170 Z"
-            fill="#F0F0EF"
-            fillOpacity="0.06"
-          />
-          <path
-            d="M0 296 C48 296 76 266 76 224 C36 224 0 252 0 296 Z"
-            fill="#DFC378"
-            fillOpacity="0.08"
-          />
-          {/* Extending interlocking outer petal */}
-          <path d="M44 170 C74 140 104 140 124 170 C104 200 74 200 44 170 Z" />
-          <path d="M18 107 C44 107 62 124 62 148" strokeOpacity="0.5" />
-          <path d="M18 233 C44 233 62 216 62 192" strokeOpacity="0.5" />
-        </g>
-        <circle cx="38" cy="80" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="38" cy="134" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="38" cy="206" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="38" cy="260" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="84" cy="170" r="2.5" fill="#DFC378" fillOpacity="0.95" />
-        <circle cx="0" cy="170" r="3" fill="#C5A24E" />
-      </svg>
+      {/* Mobile subtle single Kawung unit anchored cleanly at top-right margin below header */}
+      <div className="absolute right-4 top-24 opacity-60 sm:hidden">
+        <KawungSingleUnit size={58} />
+      </div>
 
-      {/* Right Edge Symmetrical Kawung Batik Wing */}
-      <svg
-        width="136"
-        height="340"
-        viewBox="0 0 136 340"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute right-0 top-1/2 hidden -translate-y-1/2 -scale-x-100 opacity-65 sm:block md:opacity-75"
-      >
-        <g stroke="#DFC378" strokeWidth="1.2">
-          <path
-            d="M0 44 C48 44 76 74 76 116 C36 116 0 88 0 44 Z"
-            fill="#F0F0EF"
-            fillOpacity="0.06"
-          />
-          <path
-            d="M0 170 C48 170 76 140 76 98 C36 98 0 126 0 170 Z"
-            fill="#DFC378"
-            fillOpacity="0.08"
-          />
-          <path
-            d="M0 170 C48 170 76 200 76 242 C36 242 0 214 0 170 Z"
-            fill="#F0F0EF"
-            fillOpacity="0.06"
-          />
-          <path
-            d="M0 296 C48 296 76 266 76 224 C36 224 0 252 0 296 Z"
-            fill="#DFC378"
-            fillOpacity="0.08"
-          />
-          <path d="M44 170 C74 140 104 140 124 170 C104 200 74 200 44 170 Z" />
-          <path d="M18 107 C44 107 62 124 62 148" strokeOpacity="0.5" />
-          <path d="M18 233 C44 233 62 216 62 192" strokeOpacity="0.5" />
-        </g>
-        <circle cx="38" cy="80" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="38" cy="134" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="38" cy="206" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="38" cy="260" r="2" fill="#DFC378" fillOpacity="0.85" />
-        <circle cx="84" cy="170" r="2.5" fill="#DFC378" fillOpacity="0.95" />
-        <circle cx="0" cy="170" r="3" fill="#C5A24E" />
-      </svg>
+      {/* Tablet & Desktop symmetrical single-unit Kawung accents anchored at outer left/right edges */}
+      <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 opacity-55 sm:block md:left-6 md:opacity-65 lg:left-8">
+        <KawungSingleUnit size={96} className="lg:size-[120px]" />
+      </div>
+      <div className="absolute right-4 top-1/2 hidden -translate-y-1/2 opacity-55 sm:block md:right-6 md:opacity-65 lg:right-8">
+        <KawungSingleUnit size={96} className="lg:size-[120px]" />
+      </div>
     </div>
   );
 }

@@ -94,32 +94,36 @@ export function StoryExperienceSection() {
 
         <LuxuryReveal delay={0.1} className="nusex-marquee-wrap relative mt-12 w-full overflow-hidden">
           <div className="nusex-marquee-track gap-6 pl-4 sm:gap-8 sm:pl-6 lg:pl-8">
-            {marqueeCards.map((slide, idx) => (
-              <article
-                key={`${slide.id}-${idx}`}
-                tabIndex={0}
-                className="group flex w-[290px] shrink-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620] transition-colors duration-300 hover:border-[#C5A24E] focus-visible:outline-2 focus-visible:outline-[#C5A24E] sm:w-[360px] lg:w-[400px]"
-              >
-                <div className="overflow-hidden bg-[#051814]">
-                  <img
-                    src={slide.image}
-                    alt={slide.alt}
-                    width={1024}
-                    height={683}
-                    loading="lazy"
-                    className="nusex-photo-grade aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
-                  <h3 className="font-[family-name:var(--font-display)] text-xl font-normal text-[#F0F0EF] sm:text-2xl">
-                    {slide.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm italic text-[#DFC378]">
-                    {slide.subtitle}
-                  </p>
-                </div>
-              </article>
-            ))}
+            {marqueeCards.map((slide, idx) => {
+              const isClone = idx >= EXPERIENCE_SLIDES.length;
+              return (
+                <article
+                  key={`${slide.id}-${idx}`}
+                  aria-hidden={isClone || undefined}
+                  tabIndex={isClone ? -1 : 0}
+                  className="group flex w-[280px] shrink-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620] transition-colors duration-300 hover:border-[#C5A24E] focus-visible:outline-2 focus-visible:outline-[#C5A24E] sm:w-[340px] md:w-[360px] lg:w-[400px]"
+                >
+                  <div className="overflow-hidden bg-[#051814]">
+                    <img
+                      src={slide.image}
+                      alt={isClone ? "" : slide.alt}
+                      width={1024}
+                      height={683}
+                      loading={isClone ? "lazy" : "eager"}
+                      className="nusex-photo-grade aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                    <h3 className="font-[family-name:var(--font-display)] text-xl font-normal text-[#F0F0EF] sm:text-2xl">
+                      {slide.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm italic text-[#DFC378]">
+                      {slide.subtitle}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </LuxuryReveal>
       </section>

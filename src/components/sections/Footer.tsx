@@ -15,9 +15,9 @@ export function Footer() {
       className="border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-10 sm:grid-cols-12 lg:gap-12">
           {/* Brand & Real Contact Column */}
-          <div className="lg:col-span-5">
+          <div className="sm:col-span-12 lg:col-span-5">
             <div className="flex items-center gap-4">
               <img
                 src="/brand/kai-logo-white.png"

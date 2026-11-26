@@ -12,6 +12,7 @@ const SLIDE_INTERVAL_MS = 5500;
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -22,12 +23,12 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [activeIndex, reducedMotion]);
+  }, [activeIndex, reducedMotion, isPaused]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -148,7 +149,15 @@ export function HeroSection() {
           transition={{ duration: 0.85, delay: 0.62, ease: LUXURY_EASE }}
           role="tablist"
           aria-label="Hero showcase slides"
-          className="mt-8 grid grid-cols-4 gap-3 sm:mt-10 sm:gap-5"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setIsPaused(false);
+            }
+          }}
+          className="mt-8 grid grid-cols-4 gap-2.5 sm:mt-10 sm:gap-5"
         >
           {HERO_SLIDES.map((slide, idx) => {
             const isCurrent = idx === activeIndex;
@@ -161,10 +170,10 @@ export function HeroSection() {
                 aria-selected={isCurrent}
                 aria-label={`Show slide ${idx + 1}: ${slide.label}`}
                 onClick={() => setActiveIndex(idx)}
-                className="group flex flex-col gap-2 py-2 text-left rounded-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
+                className="group flex min-h-10 flex-col justify-center gap-2 py-2 text-left rounded-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A24E]"
               >
                 <span className="block h-[2px] w-full overflow-hidden rounded-none bg-[#F0F0EF]/28">
-                  {isCurrent && !reducedMotion ? (
+                  {isCurrent && !reducedMotion && !isPaused ? (
                     <motion.span
                       key={`progress-${activeIndex}`}
                       initial={{ scaleX: 0 }}

@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus } from "lucide-react";
 import { BRAND_PILLARS, FAQ_ITEMS } from "@/data/nusantara";
 import { DoubleGoldDivider, KawungRosette } from "@/components/brand/KawungPattern";
-import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
+import { LUXURY_EASE, LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import { cn } from "@/lib/utils";
 
 /**
- * Heritage Standards + FAQ Section (Fixes Audit #2 & #3 + Key Visual: editorial lines instead of 5 boxes)
+ * Heritage Standards + Smooth Accordion FAQ Section (boxless +/- icons & responsive tablet grid)
  */
 export function StandardsFaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
@@ -34,12 +35,15 @@ export function StandardsFaqSection() {
 
           <DoubleGoldDivider className="my-8" />
 
-          {/* Clean typographic columns separated by subtle gold hairlines (no box clutter) */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-[#C5A24E]/25">
+          {/* Clean typographic columns separated by subtle gold hairlines on desktop, balanced on tablet/mobile */}
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[#C5A24E]/25">
             {BRAND_PILLARS.map((pillar, i) => (
               <div
                 key={pillar.id}
-                className={cn("min-w-0", i > 0 && "lg:pl-6")}
+                className={cn(
+                  "min-w-0 border-b border-[#C5A24E]/15 pb-4 sm:border-b-0 sm:pb-0",
+                  i > 0 && "lg:pl-6"
+                )}
               >
                 <div className="flex items-center gap-2">
                   <KawungRosette size={14} color="#C5A24E" />
@@ -93,38 +97,58 @@ export function StandardsFaqSection() {
               {FAQ_ITEMS.map((item) => {
                 const isOpen = openId === item.id;
                 return (
-                  <div key={item.id} className="py-2">
+                  <div key={item.id} className="py-1.5">
                     <h3>
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={`faq-panel-${item.id}`}
                         onClick={() => setOpenId(isOpen ? null : item.id)}
-                        className="flex min-h-12 w-full items-center justify-between gap-4 py-3 text-left text-base font-medium text-[#103B32] transition-colors duration-150 hover:text-[#9C7D34] cursor-pointer sm:text-lg"
+                        className="flex min-h-12 w-full items-center justify-between gap-4 py-3.5 text-left text-base font-medium text-[#103B32] transition-colors duration-150 hover:text-[#9C7D34] cursor-pointer sm:text-lg"
                       >
                         <span>{item.question}</span>
                         <span
                           aria-hidden="true"
-                          className={cn(
-                            "flex size-8 shrink-0 items-center justify-center rounded-none border border-[#103B32]/25 text-[#103B32] transition-colors duration-150",
-                            isOpen && "border-[#103B32] bg-[#103B32] text-[#F0F0EF]"
-                          )}
+                          className="shrink-0 pl-2 text-[#103B32] transition-transform duration-300"
                         >
                           {isOpen ? (
-                            <Minus className="size-4" />
+                            <Minus className="size-4 stroke-[1.75]" />
                           ) : (
-                            <Plus className="size-4" />
+                            <Plus className="size-4 stroke-[1.75]" />
                           )}
                         </span>
                       </button>
                     </h3>
-                    <div
-                      id={`faq-panel-${item.id}`}
-                      hidden={!isOpen}
-                      className="pb-4 pr-10 text-sm leading-relaxed text-[#445E58] sm:text-base"
-                    >
-                      {item.answer}
-                    </div>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={`faq-panel-${item.id}`}
+                          key="content"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{
+                            height: "auto",
+                            opacity: 1,
+                            transition: {
+                              height: { duration: 0.42, ease: LUXURY_EASE },
+                              opacity: { duration: 0.3, delay: 0.08, ease: LUXURY_EASE },
+                            },
+                          }}
+                          exit={{
+                            height: 0,
+                            opacity: 0,
+                            transition: {
+                              height: { duration: 0.34, ease: LUXURY_EASE },
+                              opacity: { duration: 0.2, ease: LUXURY_EASE },
+                            },
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pb-4 pr-8 text-sm leading-relaxed text-[#445E58] sm:text-base">
+                            {item.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
