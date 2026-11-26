@@ -62,12 +62,7 @@ export function FacilitiesSection() {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/92 via-[#051814]/25 via-48% to-transparent"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                  {facility.subtitle && (
-                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#DFC378]">
-                      {facility.subtitle}
-                    </p>
-                  )}
-                  <h3 className="mt-1 font-[family-name:var(--font-display)] text-lg font-normal text-[#F0F0EF] sm:text-xl">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-normal text-[#F0F0EF] sm:text-xl">
                     {facility.name}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#D7E2DE]">
@@ -103,11 +98,6 @@ export function FacilitiesSection() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/92 via-[#051814]/25 via-45% to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-                {featuredRight.subtitle && (
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#DFC378]">
-                    {featuredRight.subtitle}
-                  </p>
-                )}
                 <h3 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl">
                   {featuredRight.name}
                 </h3>

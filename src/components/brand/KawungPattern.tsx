@@ -90,12 +90,12 @@ export function HeroBatikAccents({ className }: { className?: string }) {
         <KawungSingleUnit size={58} />
       </div>
 
-      {/* Tablet & Desktop symmetrical single-unit Kawung accents anchored at outer left/right edges */}
-      <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 opacity-55 sm:block md:left-6 md:opacity-65 lg:left-8">
-        <KawungSingleUnit size={96} className="lg:size-[120px]" />
+      {/* Tablet & Desktop asymmetric single-unit Kawung accents (larger on right margin) */}
+      <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 opacity-50 sm:block md:left-6 md:opacity-60 lg:left-8">
+        <KawungSingleUnit size={88} className="lg:size-[104px]" />
       </div>
-      <div className="absolute right-4 top-1/2 hidden -translate-y-1/2 opacity-55 sm:block md:right-6 md:opacity-65 lg:right-8">
-        <KawungSingleUnit size={96} className="lg:size-[120px]" />
+      <div className="absolute right-4 top-1/2 hidden -translate-y-1/2 opacity-65 sm:block md:right-6 md:opacity-75 lg:right-8">
+        <KawungSingleUnit size={136} className="lg:size-[172px]" />
       </div>
     </div>
   );

@@ -59,12 +59,6 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                 Comfort
               </span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#D7E2DE]">
-              <span className="font-medium text-[#DFC378]">
-                Compact, Advance, and Signature.
-              </span>{" "}
-              Three private sleeper tiers across Indonesia.
-            </p>
           </div>
 
           <div
@@ -145,14 +139,11 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
 
                 <div className="absolute inset-x-0 bottom-0 z-10 p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC378]">
-                      {cabin.officialLabel} CLASS
-                    </span>
+                    <h3 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] lg:text-3xl">
+                      {cabin.name}
+                    </h3>
                     <KawungRosette size={14} color="#C5A24E" />
                   </div>
-                  <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] lg:text-3xl">
-                    {cabin.name}
-                  </h3>
                   {isActive && (
                     <motion.p
                       initial={{ opacity: 0, y: 6 }}
@@ -192,10 +183,7 @@ export function CabinsSection({ onSelectCabin }: CabinsSectionProps) {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/90 via-transparent to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC378]">
-                  {activeCabin.officialLabel} CLASS
-                </span>
-                <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[#F0F0EF]">
+                <h3 className="font-[family-name:var(--font-display)] text-2xl text-[#F0F0EF]">
                   {activeCabin.name}
                 </h3>
               </div>

@@ -79,11 +79,6 @@ export function GallerySection() {
               the Journey
             </span>
           </h2>
-          <p className="mt-3 text-base text-[#D7E2DE]">
-            A curated visual archive of authentic carriages, Batik Kawung
-            details, and Indonesian landscapes, graded in our dark, warm,
-            golden aesthetic.
-          </p>
         </LuxuryReveal>
 
         <div
