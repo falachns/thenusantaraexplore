@@ -1,30 +1,60 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { EXPERIENCE_SLIDES } from "@/data/nusantara";
-import { DoubleGoldDivider } from "@/components/brand/KawungPattern";
+import { DoubleGoldDivider, KawungCornerFrame } from "@/components/brand/KawungPattern";
 import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 
+/**
+ * Unified Cultural Sanctuary + Life On Board Section (Louis Vuitton "Maison Creations" cadence):
+ * 1. Framed architectural Paper-mode section with adapted Kawung Batik corner brackets
+ * 2. Centered Title + 4x2 Portrait Grid (8 cards, title integrated cleanly inside image)
+ * 3. Full-bleed, full-viewport (100dvh) campaign motion video directly underneath
+ */
 export function StoryExperienceSection() {
-  const marqueeCards = [...EXPERIENCE_SLIDES, ...EXPERIENCE_SLIDES];
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches && videoRef.current) {
+      videoRef.current.pause();
+      setPaused(true);
+    }
+  }, []);
+
+  const togglePlayback = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      void vid.play();
+      setPaused(false);
+    } else {
+      vid.pause();
+      setPaused(true);
+    }
+  };
 
   return (
     <>
-      {/* Paper Mode (#F0F0EF) Editorial Story Section */}
+      {/* Unified Story & 4x2 Gallery Selection Section */}
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="bg-[#F0F0EF] py-20 text-[#103B32] sm:py-24 lg:py-28"
+        className="bg-[#F0F0EF] py-16 text-[#103B32] sm:py-20 lg:py-24"
       >
+        <span id="experience" className="sr-only" />
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <LuxuryReveal className="min-w-0 lg:col-span-6">
+          <KawungCornerFrame>
+            <LuxuryReveal className="mx-auto max-w-2xl text-center">
               <img
                 src="/brand/wordmark-green.png"
                 alt="The Nusantara Explorer"
                 width={360}
                 height={27}
-                className="mb-6 h-5 w-auto max-w-full object-contain sm:h-6"
+                className="mx-auto mb-5 h-5 w-auto max-w-full object-contain sm:h-6"
               />
               <h2
                 id="about-heading"
@@ -32,100 +62,97 @@ export function StoryExperienceSection() {
               >
                 A Floating Cultural Sanctuary Across Java
               </h2>
-              <DoubleGoldDivider tone="green" className="my-6 max-w-xs" />
-              <p className="text-base leading-relaxed text-[#445E58] sm:text-lg">
-                Crafted by PT KAI engineers at Balai Yasa Surabaya Gubeng, The
-                Nusantara Explorer unites Batik Kawung heritage with effortless
-                rail travel across Indonesia.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#cabins"
-                  className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#103B32] px-6 py-2.5 text-sm font-medium text-[#F0F0EF] transition-colors duration-150 hover:bg-[#092620]"
-                >
-                  View Cabins
-                </a>
-                <a
-                  href="#journey"
-                  className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#103B32]/35 px-6 py-2.5 text-sm font-medium text-[#103B32] transition-colors duration-150 hover:border-[#103B32] hover:bg-[#103B32]/8"
-                >
-                  Explore Corridors
-                </a>
-              </div>
-            </LuxuryReveal>
-
-            <LuxuryReveal delay={0.12} className="min-w-0 lg:col-span-6">
-              <div className="overflow-hidden rounded-none border border-[#103B32]/20 bg-[#092620]">
-                <img
-                  src="/images/cabin-signature.webp"
-                  alt="Signature Class suite featuring Batik Kawung upholstery and glowing Wayang Gunungan headboard"
-                  width={769}
-                  height={1024}
-                  loading="lazy"
-                  className="nusex-photo-grade aspect-[4/3] w-full object-cover"
-                />
-              </div>
-              <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#445E58]">
-                Balai Yasa Surabaya Gubeng · Custom Batik Kawung &amp; Brass Craft
+              <DoubleGoldDivider tone="green" className="mx-auto my-5 max-w-xs" />
+              <p className="text-sm leading-relaxed text-[#445E58] sm:text-base">
+                Life on board The Nusantara Explorer, hand-crafted at Balai Yasa
+                Surabaya Gubeng.
               </p>
             </LuxuryReveal>
-          </div>
+
+            {/* Louis Vuitton-inspired 4x2 Selection Grid (Title inside Image Frame) */}
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:mt-12 lg:gap-5">
+              {EXPERIENCE_SLIDES.map((item, idx) => (
+                <LuxuryReveal
+                  key={item.id}
+                  as="article"
+                  delay={(idx % 4) * 0.08}
+                  className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-none border border-[#103B32]/15 bg-[#092620]"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width={800}
+                    height={1066}
+                    loading={idx < 4 ? "eager" : "lazy"}
+                    className="nusex-photo-grade h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/90 via-[#051814]/20 via-42% to-transparent transition-opacity duration-300 group-hover:from-[#051814]/95"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 lg:p-5">
+                    <span
+                      aria-hidden="true"
+                      className="mb-2 block h-px w-6 bg-[#C5A24E] transition-[width] duration-500 ease-out group-hover:w-10"
+                    />
+                    <h3 className="font-[family-name:var(--font-display)] text-base font-normal leading-snug text-[#F0F0EF] sm:text-lg lg:text-xl">
+                      {item.title}
+                    </h3>
+                  </div>
+                </LuxuryReveal>
+              ))}
+            </div>
+          </KawungCornerFrame>
         </div>
       </section>
 
-      {/* On-Board Experience Continuous Left-Gliding Card Marquee (pause + zoom on hover) */}
+      {/* Full-Screen Editorial Campaign Video Directly Below Gallery (LV Campaign Film Pattern) */}
       <section
-        id="experience"
-        aria-labelledby="experience-heading"
-        className="overflow-hidden bg-[#103B32] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
+        aria-label="The Nusantara Explorer Campaign Film"
+        className="relative h-[78dvh] min-h-[480px] w-full overflow-hidden bg-[#051814] sm:h-[85dvh] lg:h-dvh"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <LuxuryReveal className="max-w-2xl">
-            <h2
-              id="experience-heading"
-              className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-[#F0F0EF] sm:text-4xl lg:text-5xl"
-            >
-              Life On Board the Train
-            </h2>
-            <DoubleGoldDivider className="mt-6 max-w-xs" />
-          </LuxuryReveal>
-        </div>
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/lounge-piano.webp"
+          aria-label="The Nusantara Explorer luxury train journey campaign film"
+          className="h-full w-full object-cover object-center brightness-[1.05] contrast-[1.04]"
+        >
+          <source src="/videos/hero-web.mp4" type="video/mp4" />
+        </video>
 
-        <LuxuryReveal delay={0.1} className="nusex-marquee-wrap relative mt-12 w-full overflow-hidden">
-          <div className="nusex-marquee-track gap-6 pl-4 sm:gap-8 sm:pl-6 lg:pl-8">
-            {marqueeCards.map((slide, idx) => {
-              const isClone = idx >= EXPERIENCE_SLIDES.length;
-              return (
-                <article
-                  key={`${slide.id}-${idx}`}
-                  aria-hidden={isClone || undefined}
-                  tabIndex={isClone ? -1 : 0}
-                  className="group flex w-[280px] shrink-0 flex-col overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620] transition-colors duration-300 hover:border-[#C5A24E] focus-visible:outline-2 focus-visible:outline-[#C5A24E] sm:w-[340px] md:w-[360px] lg:w-[400px]"
-                >
-                  <div className="overflow-hidden bg-[#051814]">
-                    <img
-                      src={slide.image}
-                      alt={isClone ? "" : slide.alt}
-                      width={1024}
-                      height={683}
-                      loading={isClone ? "lazy" : "eager"}
-                      className="nusex-photo-grade aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
-                    <h3 className="font-[family-name:var(--font-display)] text-xl font-normal text-[#F0F0EF] sm:text-2xl">
-                      {slide.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm italic text-[#DFC378]">
-                      {slide.subtitle}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051814]/80 via-transparent via-35% to-[#051814]/25"
+        />
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl items-end justify-between gap-4 px-4 pb-6 sm:px-6 sm:pb-10 lg:px-8">
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#DFC378]">
+              Life In Motion · Java Heritage Spine
+            </p>
+            <p className="mt-1 font-[family-name:var(--font-display)] text-2xl font-normal text-[#F0F0EF] sm:text-3xl">
+              Crafted for Unhurried Passage
+            </p>
           </div>
-        </LuxuryReveal>
+
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={paused ? "Play campaign film" : "Pause campaign film"}
+            className="pointer-events-auto inline-flex size-10 shrink-0 items-center justify-center rounded-none border border-[#C5A24E]/65 bg-[#051814]/70 text-[#DFC378] backdrop-blur-xs transition-colors duration-150 hover:border-[#C5A24E] hover:bg-[#103B32] cursor-pointer"
+          >
+            {paused ? (
+              <Play className="size-4" aria-hidden="true" />
+            ) : (
+              <Pause className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </section>
     </>
   );

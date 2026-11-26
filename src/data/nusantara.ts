@@ -172,6 +172,26 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
     image: "/images/dining-meeting.webp",
     alt: "Private executive dining table set with traditional Indonesian delicacies, glassware, and floral centerpiece",
   },
+  {
+    id: "panorama",
+    tag: "PANORAMIC DINING",
+    title: "Java Landscape Windows",
+    subtitle: "Uninterrupted scenic rail vistas",
+    description:
+      "Wide brass-framed dining windows trace volcanoes, emerald rice terraces, and coastal plains in quiet comfort.",
+    image: "/images/dining-window.webp",
+    alt: "Scenic window vista inside The Nusantara Explorer Grand Restaurant overlooking Java countryside",
+  },
+  {
+    id: "bar",
+    tag: "LOUNGE BAR",
+    title: "Crafted Evening Refreshments",
+    subtitle: "Velvet seating & private bar service",
+    description:
+      "Hand-ribbed brass bar counters and bespoke non-alcoholic botanicals served through twilight across Java.",
+    image: "/images/lounge-bar.webp",
+    alt: "Marble bar counter with velvet stools beside panoramic train windows inside The Lounge",
+  },
 ];
 
 export const ROUTE_CORRIDORS: RouteCorridor[] = [

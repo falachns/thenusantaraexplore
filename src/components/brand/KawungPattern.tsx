@@ -102,6 +102,65 @@ export function HeroBatikAccents({ className }: { className?: string }) {
 }
 
 /**
+ * Corner Batik Kawung Ornament built from the same single-unit Kawung geometry,
+ * used on the 4 corners of an architectural 0px frame.
+ */
+function KawungCornerOrnament({ className }: { className?: string }) {
+  return (
+    <svg
+      width="44"
+      height="44"
+      viewBox="0 0 44 44"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={cn("pointer-events-none shrink-0", className)}
+    >
+      {/* Crisp 0px architectural corner bracket */}
+      <path d="M1 43 V1 H43" stroke="#C5A24E" strokeWidth="1.25" />
+      {/* Adapted Single-Unit Kawung Rosette nestled inside corner */}
+      <g stroke="#103B32" strokeWidth="1.2" fill="#C5A24E" fillOpacity="0.16">
+        <ellipse cx="20" cy="11.5" rx="3.5" ry="6.2" transform="rotate(-45 20 20)" />
+        <ellipse cx="20" cy="11.5" rx="3.5" ry="6.2" transform="rotate(45 20 20)" />
+        <ellipse cx="20" cy="11.5" rx="3.5" ry="6.2" transform="rotate(135 20 20)" />
+        <ellipse cx="20" cy="11.5" rx="3.5" ry="6.2" transform="rotate(225 20 20)" />
+      </g>
+      <circle cx="14.5" cy="14.5" r="1.15" fill="#103B32" />
+      <circle cx="25.5" cy="14.5" r="1.15" fill="#103B32" />
+      <circle cx="14.5" cy="25.5" r="1.15" fill="#103B32" />
+      <circle cx="25.5" cy="25.5" r="1.15" fill="#103B32" />
+      <circle cx="20" cy="20" r="2.1" fill="#C5A24E" />
+    </svg>
+  );
+}
+
+/**
+ * Subtle 0px Batik Corner Frame for architectural editorial sections.
+ */
+export function KawungCornerFrame({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative border border-[#C5A24E]/35 px-4 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16",
+        className
+      )}
+    >
+      <KawungCornerOrnament className="absolute -left-px -top-px" />
+      <KawungCornerOrnament className="absolute -right-px -top-px rotate-90" />
+      <KawungCornerOrnament className="absolute -bottom-px -right-px rotate-180" />
+      <KawungCornerOrnament className="absolute -bottom-px -left-px -rotate-90" />
+      {children}
+    </div>
+  );
+}
+
+/**
  * Key Visual Guideline Divider: Double gold line with optional Kawung rosette.
  */
 export function DoubleGoldDivider({

@@ -153,33 +153,7 @@
 }
 
 /* Respect reduced motion everywhere */
-@keyframes nusex-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.nusex-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: nusex-marquee 42s linear infinite;
-}
-
-.nusex-marquee-wrap:hover .nusex-marquee-track,
-.nusex-marquee-wrap:focus-within .nusex-marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .nusex-marquee-wrap {
-    overflow-x: auto;
-  }
-  .nusex-marquee-track {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
