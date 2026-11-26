@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp, Compass, Mail, MapPin, Phone } from "lucide-react";
@@ -60,13 +60,18 @@ function FooterUnderlineLink({
  * - Smooth Back-to-Top arrow icon button fixed at bottom-right
  */
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 420);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const el = footerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowBackToTop(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const scrollToTop = () => {
@@ -76,6 +81,7 @@ export function Footer() {
   return (
     <>
       <footer
+        ref={footerRef}
         id="footer"
         className="border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
       >
@@ -234,7 +240,7 @@ export function Footer() {
               bottom: "max(1.25rem, env(safe-area-inset-bottom))",
               right: "max(1.25rem, env(safe-area-inset-right))",
             }}
-            className="fixed z-30 inline-flex size-11 items-center justify-center rounded-none border border-[#C5A24E] bg-[#092620]/95 text-[#DFC378] shadow-lg backdrop-blur-md transition-colors duration-200 hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E] cursor-pointer"
+            className="fixed z-30 inline-flex size-11 items-center justify-center rounded-none bg-[#103B32] text-[#DFC378] shadow-lg backdrop-blur-md transition-[background-color,color] duration-200 hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E] cursor-pointer"
           >
             <ArrowUp className="size-4" aria-hidden="true" />
           </motion.button>
