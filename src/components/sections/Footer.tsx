@@ -3,9 +3,27 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUp, Compass, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { KawungEdgeBand } from "@/components/brand/KawungPattern";
 import { LUXURY_EASE } from "@/components/motion/LuxuryMotion";
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  );
+}
 
 function FooterUnderlineLink({
   href,
@@ -52,12 +70,15 @@ function FooterUnderlineLink({
   );
 }
 
+const WHATSAPP_URL =
+  "https://wa.me/628123456789?text=Hello%20NusEx%20Team%2C%20I%20would%20like%20to%20enquire%20about%20The%20Nusantara%20Explorer.";
+
 /**
  * Architectural Footer:
+ * - Clearly visible atmospheric train coachwork photography beneath a balanced dark emerald scrim
  * - Row 1: KAI White + Danantara White logos; Row 2: The Nusantara Explorer gold wordmark below
- * - Icon-annotated Contact details (no duplicate corporate line or removed intro copy)
- * - Balanced 2 link columns (Explore + Voyage Info incl. KAI Official Website); Legal kept clean in bottom bar
- * - Smooth Back-to-Top arrow icon button fixed at bottom-right
+ * - Icon-annotated Contact details including WhatsApp-linked NusEx Team (+62 8123456789)
+ * - Clean stacked Bottom-Right Floating Group (@better-layout 12px gap): Back-to-Top (footer-only, borderless) + Floating WhatsApp Concierge
  */
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -85,7 +106,7 @@ export function Footer() {
         id="footer"
         className="relative overflow-hidden border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
       >
-        {/* Atmospheric Photography Background + Dark Luxury Overlay Layer */}
+        {/* Cabins-Inspired Visible Photography Backdrop with Darker Emerald Vignette */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           <img
             src="/images/train-exterior-kawung.webp"
@@ -93,9 +114,9 @@ export function Footer() {
             width={1024}
             height={576}
             loading="lazy"
-            className="h-full w-full object-cover object-center opacity-30"
+            className="h-full w-full transform-gpu object-cover object-center opacity-70"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/92 via-[#051814]/82 to-[#051814]/96" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/82 via-[#051814]/65 to-[#051814]/90" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
@@ -130,7 +151,7 @@ export function Footer() {
                 />
               </div>
 
-              <address className="mt-6 space-y-2.5 text-xs not-italic text-[#9AB3AC]">
+              <address className="mt-6 space-y-2.5 text-xs not-italic text-[#D7E2DE]">
                 <p className="flex items-start gap-2.5">
                   <MapPin
                     className="mt-0.5 size-3.5 shrink-0 text-[#C5A24E]"
@@ -155,11 +176,10 @@ export function Footer() {
                   </FooterUnderlineLink>
                 </p>
                 <p className="flex items-center gap-2.5">
-                  <Compass
-                    className="size-3.5 shrink-0 text-[#C5A24E]"
-                    aria-hidden="true"
-                  />
-                  <span>NusEx Sales Desk · [Dedicated PIC &amp; WhatsApp TBD]</span>
+                  <WhatsAppIcon className="size-3.5 shrink-0 text-[#C5A24E]" />
+                  <FooterUnderlineLink href={WHATSAPP_URL} external>
+                    NusEx Team · +62 8123456789
+                  </FooterUnderlineLink>
                 </p>
               </address>
             </div>
@@ -175,7 +195,7 @@ export function Footer() {
                 </li>
                 <li>
                   <FooterUnderlineLink href="#journey">
-                    Curated Experience
+                    Curated Cultural Experience
                   </FooterUnderlineLink>
                 </li>
                 <li>
@@ -221,7 +241,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#C5A24E]/20 pt-8 text-xs text-[#9AB3AC] sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#C5A24E]/25 pt-8 text-xs text-[#D7E2DE] sm:flex-row sm:items-center">
             <p>© 2026 The Nusantara Explorer</p>
             <div className="flex flex-wrap gap-6">
               <FooterUnderlineLink href="/privacy-policy" nextLink>
@@ -239,28 +259,45 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Floating Bottom-Right Back-to-Top Arrow Icon Button */}
-      <AnimatePresence>
-        {showBackToTop && (
-          <motion.button
-            key="back-to-top"
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.3, ease: LUXURY_EASE }}
-            style={{
-              bottom: "max(1.25rem, env(safe-area-inset-bottom))",
-              right: "max(1.25rem, env(safe-area-inset-right))",
-            }}
-            className="fixed z-30 inline-flex size-11 items-center justify-center rounded-none bg-[#103B32] text-[#DFC378] shadow-lg backdrop-blur-md transition-[background-color,color] duration-200 hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E] cursor-pointer"
-          >
-            <ArrowUp className="size-4" aria-hidden="true" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {/* Unified Floating Control Dock (12px clearance per @better-layout, Safe Area Inset aware) */}
+      <div
+        style={{
+          bottom: "max(1.25rem, env(safe-area-inset-bottom))",
+          right: "max(1.25rem, env(safe-area-inset-right))",
+        }}
+        className="fixed z-30 flex flex-col items-end gap-3"
+      >
+        <AnimatePresence>
+          {showBackToTop && (
+            <motion.button
+              key="back-to-top"
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.3, ease: LUXURY_EASE }}
+              className="inline-flex size-11 items-center justify-center rounded-none bg-[#103B32] text-[#DFC378] shadow-lg backdrop-blur-md transition-[background-color,color] duration-200 hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E] cursor-pointer"
+            >
+              <ArrowUp className="size-4" aria-hidden="true" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contact NusEx Team via WhatsApp (+62 8123456789)"
+          className="inline-flex h-11 items-center gap-2.5 rounded-none border border-[#C5A24E]/80 bg-[#092620]/95 px-3.5 text-[#DFC378] shadow-[0_8px_28px_rgba(5,24,20,0.5)] backdrop-blur-md transition-[background-color,border-color,color] duration-200 hover:border-[#C5A24E] hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E]"
+        >
+          <WhatsAppIcon className="size-4 shrink-0" />
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.16em] sm:inline">
+            WhatsApp
+          </span>
+        </a>
+      </div>
     </>
   );
 }
