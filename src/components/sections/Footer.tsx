@@ -101,7 +101,7 @@ export function Footer() {
 
   const ensureFooterVisibleOnFocus = () => {
     if (
-      window.innerWidth >= 768 &&
+      window.innerWidth >= 1024 &&
       window.scrollY + window.innerHeight <
         document.documentElement.scrollHeight - 24
     ) {
@@ -116,7 +116,7 @@ export function Footer() {
     <>
       <footer
         onFocus={ensureFooterVisibleOnFocus}
-        className="relative z-0 overflow-hidden border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE] md:sticky md:bottom-0"
+        className="relative z-0 overflow-hidden border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE] lg:sticky lg:bottom-0"
       >
         {/* Cabins-Style Visible Photography Backdrop with Darker Emerald Scrim */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
@@ -135,22 +135,22 @@ export function Footer() {
           {/* Centered Top Brand Stack */}
           <div className="flex flex-col items-center text-center">
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <img
-                src="/brand/kai-logo-white.png"
-                alt="KAI"
-                width={64}
-                height={28}
-                className="h-7 w-auto object-contain"
-              />
-              <span aria-hidden="true" className="h-6 w-px bg-[#C5A24E]/45" />
-              <img
-                src="/brand/danantara-logo-white.webp"
-                alt="Danantara Indonesia"
-                width={222}
-                height={72}
-                className="h-7 w-auto object-contain"
-              />
-            </div>
+                <img
+                  src="/brand/kai-logo-white.png"
+                  alt="KAI"
+                  width={372}
+                  height={164}
+                  className="h-7 w-auto object-contain"
+                />
+                <span aria-hidden="true" className="h-6 w-px bg-[#C5A24E]/45" />
+                <img
+                  src="/brand/danantara-logo-white.png"
+                  alt="Danantara Indonesia"
+                  width={385}
+                  height={96}
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
 
             <div className="mt-5 flex justify-center">
               <img
@@ -165,10 +165,10 @@ export function Footer() {
             <DoubleGoldDivider className="mx-auto my-8 w-full max-w-xs" />
           </div>
 
-          {/* Left-Aligned 3-Column Grid (Single-line Location & Explore/Voyage Info shifted cleanly right) */}
-          <div className="mx-auto grid max-w-6xl gap-10 text-left sm:grid-cols-12 lg:gap-8">
-            {/* Column 1: Contacts (extra span for clean 1-line address) */}
-            <div className="sm:col-span-6 lg:col-span-5">
+          {/* Left-Aligned 3 Columns with Identical Equal Horizontal Gaps on Desktop (Contacts · Explore · Voyage Info) */}
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 text-left sm:grid-cols-2 lg:flex lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+            {/* Column 1: Contacts (full row on sm/md tablet to avoid line break; single-line natural width on lg+) */}
+            <div className="sm:col-span-2 lg:w-auto lg:shrink-0">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Contacts
               </h3>
@@ -178,7 +178,7 @@ export function Footer() {
                     className="mt-1.5 size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
                   />
-                  <span className="py-0.5 md:whitespace-nowrap">
+                  <span className="py-0.5 lg:whitespace-nowrap">
                     Jl. Perintis Kemerdekaan No. 1, Bandung 40117
                   </span>
                 </p>
@@ -207,12 +207,12 @@ export function Footer() {
               </address>
             </div>
 
-            {/* Column 2: Explore (shifted rightward for breathing gap) */}
-            <div className="sm:col-span-3 lg:col-span-3 lg:col-start-7">
+            {/* Column 2: Explore (centered smoothly between Contacts and Voyage Info via justify-between) */}
+            <div className="lg:w-auto lg:shrink-0">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Explore
               </h3>
-              <ul className="mt-4 flex flex-col items-start space-y-2.5 text-sm">
+              <ul className="mt-4 flex flex-col items-start space-y-2.5 text-sm lg:whitespace-nowrap">
                 <li>
                   <FooterUnderlineLink href="#about">Our Story</FooterUnderlineLink>
                 </li>
@@ -235,11 +235,11 @@ export function Footer() {
             </div>
 
             {/* Column 3: Voyage Info */}
-            <div className="sm:col-span-3 lg:col-span-3 lg:col-start-10">
+            <div className="lg:w-auto lg:shrink-0">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Voyage Info
               </h3>
-              <ul className="mt-4 flex flex-col items-start space-y-2.5 text-sm">
+              <ul className="mt-4 flex flex-col items-start space-y-2.5 text-sm lg:whitespace-nowrap">
                 <li>
                   <FooterUnderlineLink href="#gallery">
                     Photo Gallery

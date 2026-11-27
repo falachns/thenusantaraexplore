@@ -67,9 +67,9 @@ export function CabinsSection(_props: CabinsSectionProps) {
       {/* Snappy Sticky Scroll Runway (165dvh total for effortless traversal) */}
       <div
         ref={runwayRef}
-        className="relative h-[160dvh] w-full sm:h-[170dvh]"
+        className="relative h-[160dvh] min-h-[920px] w-full sm:h-[170dvh]"
       >
-        <div className="sticky top-[78px] flex h-[calc(100dvh-78px)] min-h-[600px] max-h-[860px] w-full flex-col overflow-hidden border-y border-[#C5A24E]/25 bg-[#051814]">
+        <div className="sticky top-[78px] flex h-[calc(100dvh-78px)] min-h-[560px] max-h-[860px] w-full flex-col overflow-hidden border-y border-[#C5A24E]/25 bg-[#051814]">
           {CABIN_CLASSES.map((cabin: CabinClass, idx: number) => {
             const isOpen = idx === activeIndex;
             const iconSpecs = [

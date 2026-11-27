@@ -59,9 +59,23 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const drawerRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     if (!menuOpen) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPaddingRight = document.body.style.paddingRight;
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.style.overscrollBehavior = "none";
     document.body.style.overflow = "hidden";
     closeBtnRef.current?.focus();
 
@@ -69,11 +83,31 @@ export function Navbar() {
       if (e.key === "Escape") {
         shouldRestoreFocusRef.current = true;
         setMenuOpen(false);
+        return;
+      }
+
+      if (e.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.paddingRight = prevBodyPaddingRight;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -167,9 +201,10 @@ export function Navbar() {
             animate={{ opacity: 1, transition: { duration: 0.36, ease: LUXURY_EASE } }}
             exit={{ opacity: 0, transition: { duration: 0.42, ease: LUXURY_EASE } }}
             onClick={() => handleRequestClose(true)}
-            className="fixed inset-0 z-50 bg-[#051814]/75 backdrop-blur-xs"
+            className="fixed inset-0 z-50 touch-none overscroll-none bg-[#051814]/75 backdrop-blur-xs"
           >
             <motion.aside
+              ref={drawerRef}
               id="luxury-nav-drawer"
               role="dialog"
               aria-modal="true"
@@ -178,7 +213,7 @@ export function Navbar() {
               animate={{ x: 0, transition: { duration: 0.48, ease: LUXURY_EASE } }}
               exit={{ x: "-100%", transition: { duration: 0.45, ease: LUXURY_EASE } }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-dvh w-full max-w-sm flex-col justify-between rounded-none border-r border-[#C5A24E]/30 bg-[#092620] px-6 py-6 text-[#F0F0EF] sm:px-8"
+              className="flex h-dvh w-full max-w-sm touch-pan-y flex-col justify-between overflow-y-auto overscroll-contain rounded-none border-r border-[#C5A24E]/30 bg-[#092620] px-6 py-6 text-[#F0F0EF] sm:px-8"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#C5A24E]/20 pb-5">
