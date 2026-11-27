@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Loader2, Shield } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { DoubleGoldDivider, KawungSingleUnit } from "@/components/brand/KawungPattern";
 import { LuxuryReveal } from "@/components/motion/LuxuryMotion";
 import {
@@ -207,15 +207,11 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
             </span>
           </h2>
           <DoubleGoldDivider className="mx-auto my-6 max-w-xs" />
-          <p className="text-base text-[#D7E2DE]">
-            Share your travel plan below. Our Business concierge will follow up
-            with tailored availability and quotation.
-          </p>
         </LuxuryReveal>
 
         <LuxuryReveal
           delay={0.1}
-          className="relative mx-auto mt-12 max-w-4xl overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10"
+          className="relative mx-auto mt-10 max-w-4xl overflow-hidden rounded-none border border-[#C5A24E]/35 bg-[#092620]/90 p-6 sm:p-10"
         >
           {/* Smooth Submission Overlay Animation */}
           <AnimatePresence>
@@ -464,8 +460,8 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
               </div>
             </div>
 
-            {/* Mandatory Privacy Consent (UU PDP No. 27/2022 compliance) */}
-            <div className="rounded-none border border-[#C5A24E]/30 bg-[#051814]/65 p-4">
+            {/* Mandatory Privacy Consent (no container box) */}
+            <div className="pt-1">
               <label
                 htmlFor="field-consent"
                 className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#D7E2DE]"
@@ -490,17 +486,15 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                   className="mt-0.5 size-5 shrink-0 cursor-pointer rounded-none border-[#C5A24E]/60 bg-[#092620] accent-[#C5A24E]"
                 />
                 <span>
-                  I agree to be contacted by the KAI The Nusantara Explorer
-                  team and consent to the processing of my personal data for
-                  travel inquiry follow-up in accordance with Indonesia’s
-                  Personal Data Protection Law (UU No. 27/2022) and the{" "}
+                  I agree to be contacted and to the processing of my data for
+                  travel inquiry follow-up.{" "}
                   <Link
                     href="/privacy-policy"
                     className="underline decoration-[#C5A24E]/70 underline-offset-2 hover:text-[#DFC378]"
                   >
-                    Privacy Policy
+                    Privacy policy
                   </Link>
-                  . <span className="text-[#DFC378]">*</span>
+                  <span className="text-[#DFC378]">*</span>
                 </span>
               </label>
               {errors.consent && (
@@ -510,14 +504,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
               )}
             </div>
 
-            <div className="flex flex-col items-center justify-between gap-4 border-t border-[#C5A24E]/20 pt-6 sm:flex-row">
-              <p className="flex items-center gap-2 text-xs text-[#9AB3AC]">
-                <Shield className="size-4 text-[#C5A24E]" aria-hidden="true" />
-                <span>
-                  Private concierge consultation · Personal quotation prepared upon review.
-                </span>
-              </p>
-
+            <div className="flex justify-end border-t border-[#C5A24E]/20 pt-6">
               <ReluxButton
                 type="submit"
                 variant="gold"

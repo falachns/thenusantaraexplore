@@ -83,9 +83,22 @@ export function Footer() {
       <footer
         ref={footerRef}
         id="footer"
-        className="border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
+        className="relative overflow-hidden border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        {/* Atmospheric Photography Background + Dark Luxury Overlay Layer */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <img
+            src="/images/train-exterior-kawung.webp"
+            alt=""
+            width={1024}
+            height={576}
+            loading="lazy"
+            className="h-full w-full object-cover object-center opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/92 via-[#051814]/82 to-[#051814]/96" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="grid gap-10 sm:grid-cols-12 lg:gap-12">
             {/* Brand & Icon-Annotated Contact Column */}
             <div className="sm:col-span-12 lg:col-span-6">
@@ -221,7 +234,9 @@ export function Footer() {
           </div>
         </div>
 
-        <KawungEdgeBand edge="bottom" density="dense" height={58} />
+        <div className="relative z-10">
+          <KawungEdgeBand edge="bottom" density="dense" height={58} />
+        </div>
       </footer>
 
       {/* Floating Bottom-Right Back-to-Top Arrow Icon Button */}

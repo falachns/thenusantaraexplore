@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * Curated Cultural Experience / Corridor Routes Section:
- * Row 1: Title ("Curated Cultural Experience")
- * Row 2 (below border): Tabs on Left | Destination Count on Right
- * Row 3: Containerless Left-to-Right Rail Track
+ * - Consistent generous vertical spacing top & bottom (py-24 sm:py-28 lg:py-32)
+ * - Clean borderless transition from section title to tabs/destination bar
+ * - Full-width horizontal rail track spanning flush left-to-right on desktop,
+ *   with line terminating cleanly inside the final checkpoint number box.
  */
 export function JourneyRoutesSection() {
   const [selectedId, setSelectedId] = useState(ROUTE_CORRIDORS[0].id);
@@ -22,7 +23,7 @@ export function JourneyRoutesSection() {
     <section
       id="journey"
       aria-labelledby="journey-heading"
-      className="border-t border-[#C5A24E]/25 bg-[#092620] py-20 text-[#F0F0EF] sm:py-24 lg:py-28"
+      className="border-t border-[#C5A24E]/25 bg-[#092620] py-24 text-[#F0F0EF] sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Clean Standalone Section Title */}
@@ -40,8 +41,8 @@ export function JourneyRoutesSection() {
           </h2>
         </LuxuryReveal>
 
-        {/* Sub-Row (Replacing Southern/Northern Title): Tabs on Left, Destinations Count on Right */}
-        <div className="mt-10 border-t border-[#C5A24E]/25 pt-8 sm:pt-10">
+        {/* Sub-Row (No divider line): Tabs on Left, Destinations Count on Right */}
+        <div className="mt-8 sm:mt-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div
               role="tablist"
@@ -84,34 +85,71 @@ export function JourneyRoutesSection() {
               exit={{ opacity: 0.35 }}
               transition={{ duration: 0.32, ease: LUXURY_EASE }}
             >
-              {/* Left-to-Right Horizontal Route Timeline */}
-              <ol className="relative mt-8 grid grid-cols-1 gap-6 pl-8 before:absolute before:bottom-3 before:left-[9px] before:top-2 before:w-px before:bg-[#C5A24E]/45 md:mt-10 md:grid-flow-col md:auto-cols-fr md:gap-5 md:pl-0 md:before:left-0 md:before:right-0 md:before:top-[13px] md:before:bottom-auto md:before:h-px md:before:w-full">
-                {corridor.stops.map((stop, index) => (
-                  <li
-                    key={stop.city}
-                    className="relative flex min-w-0 flex-col md:pt-10"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-8 top-0.5 flex size-6 items-center justify-center rounded-none border border-[#C5A24E] bg-[#092620] text-[11px] font-semibold tabular-nums text-[#DFC378] md:left-0 md:top-0 md:size-7"
-                    >
-                      {index + 1}
-                    </span>
+              {/* Full-Width Horizontal Rail Timeline: Line starts in Box 1 and ends inside Last Box */}
+              <ol className="relative mt-8 flex flex-col gap-0 md:mt-10 md:flex-row md:items-start md:justify-between md:gap-4">
+                {/* Desktop Continuous Track Span ending cleanly at last checkpoint center */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[14px] right-[14px] top-[14px] hidden h-px bg-[#C5A24E]/45 md:block"
+                />
 
-                    <div className="flex items-start gap-1.5">
-                      <MapPin
-                        className="mt-0.5 size-3.5 shrink-0 text-[#C5A24E]"
+                {corridor.stops.map((stop, index) => {
+                  const isFirst = index === 0;
+                  const isLast = index === corridor.stops.length - 1;
+
+                  return (
+                    <li
+                      key={stop.city}
+                      className={cn(
+                        "relative flex min-w-0 flex-col pl-9 md:pl-0",
+                        !isLast ? "pb-6 md:pb-0" : "pb-0",
+                        isFirst && "md:items-start md:text-left",
+                        !isFirst && !isLast && "md:items-center md:text-center",
+                        isLast && "md:items-end md:text-right"
+                      )}
+                    >
+                      {/* Mobile Vertical Line connecting down to the next box ONLY */}
+                      {!isLast && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 left-[11px] top-6 w-px bg-[#C5A24E]/45 md:hidden"
+                        />
+                      )}
+
+                      {/* Square Number Box (masks track line neatly behind) */}
+                      <span
                         aria-hidden="true"
-                      />
-                      <span className="font-[family-name:var(--font-display)] text-lg leading-snug text-[#F0F0EF]">
-                        {stop.city}
+                        className="absolute left-0 top-0 z-10 flex size-6 items-center justify-center rounded-none border border-[#C5A24E] bg-[#092620] text-[11px] font-semibold tabular-nums text-[#DFC378] md:relative md:size-7"
+                      >
+                        {index + 1}
                       </span>
-                    </div>
-                    <p className="mt-1 text-xs text-[#C7D4cf] md:pl-5">
-                      {stop.note}
-                    </p>
-                  </li>
-                ))}
+
+                      <div
+                        className={cn(
+                          "mt-0 flex items-center gap-1.5 md:mt-3.5",
+                          isLast && "md:flex-row-reverse"
+                        )}
+                      >
+                        <MapPin
+                          className="size-3.5 shrink-0 text-[#C5A24E]"
+                          aria-hidden="true"
+                        />
+                        <span className="font-[family-name:var(--font-display)] text-lg leading-snug text-[#F0F0EF]">
+                          {stop.city}
+                        </span>
+                      </div>
+                      <p
+                        className={cn(
+                          "mt-1 text-xs text-[#C7D4cf]",
+                          !isFirst && !isLast && "md:text-center",
+                          isLast && "md:text-right"
+                        )}
+                      >
+                        {stop.note}
+                      </p>
+                    </li>
+                  );
+                })}
               </ol>
             </motion.div>
           </AnimatePresence>
