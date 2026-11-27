@@ -131,7 +131,7 @@ export function Footer() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/82 via-[#051814]/65 to-[#051814]/92" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-28">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-20 pb-20 sm:px-6 sm:pt-24 sm:pb-[88px] lg:px-8 lg:pt-24 lg:pb-[88px]">
           {/* Centered Top Brand Stack */}
           <div className="flex flex-col items-center text-center">
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -165,10 +165,10 @@ export function Footer() {
             <DoubleGoldDivider className="mx-auto my-8 w-full max-w-xs" />
           </div>
 
-          {/* Left-Aligned 3-Column Grid Centered as Block: Contacts - Explore - Voyage Info */}
-          <div className="mx-auto grid max-w-5xl gap-10 text-left sm:grid-cols-3 lg:gap-12">
-            {/* Column 1: Contacts (same typography text-sm & vertical cadence mt-4 space-y-2.5) */}
-            <div>
+          {/* Left-Aligned 3-Column Grid (Single-line Location & Explore/Voyage Info shifted cleanly right) */}
+          <div className="mx-auto grid max-w-6xl gap-10 text-left sm:grid-cols-12 lg:gap-8">
+            {/* Column 1: Contacts (extra span for clean 1-line address) */}
+            <div className="sm:col-span-6 lg:col-span-5">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Contacts
               </h3>
@@ -178,7 +178,9 @@ export function Footer() {
                     className="mt-1.5 size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
                   />
-                  <span className="py-0.5">Jl. Perintis Kemerdekaan No. 1, Bandung 40117</span>
+                  <span className="py-0.5 md:whitespace-nowrap">
+                    Jl. Perintis Kemerdekaan No. 1, Bandung 40117
+                  </span>
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Phone
@@ -205,8 +207,8 @@ export function Footer() {
               </address>
             </div>
 
-            {/* Column 2: Explore */}
-            <div>
+            {/* Column 2: Explore (shifted rightward for breathing gap) */}
+            <div className="sm:col-span-3 lg:col-span-3 lg:col-start-7">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Explore
               </h3>
@@ -233,7 +235,7 @@ export function Footer() {
             </div>
 
             {/* Column 3: Voyage Info */}
-            <div>
+            <div className="sm:col-span-3 lg:col-span-3 lg:col-start-10">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Voyage Info
               </h3>
@@ -262,7 +264,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-center justify-center gap-3 border-t border-[#C5A24E]/25 pt-8 text-center text-xs text-[#D7E2DE]">
+          <div className="mt-24 flex flex-col items-center justify-center gap-3 border-t border-[#C5A24E]/25 pt-8 text-center text-xs text-[#D7E2DE]">
             <p>© 2026 The Nusantara Explorer</p>
             <div className="flex flex-wrap justify-center gap-6">
               <FooterUnderlineLink href="/privacy-policy" nextLink>

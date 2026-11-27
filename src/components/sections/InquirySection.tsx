@@ -448,7 +448,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                   <textarea
                     id="field-message"
                     name="message"
-                    rows={4}
+                    rows={2}
                     value={form.message}
                     onChange={(e) =>
                       setForm((p) => ({ ...p, message: e.target.value }))
