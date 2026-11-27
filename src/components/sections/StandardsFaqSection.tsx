@@ -48,7 +48,7 @@ export function StandardsFaqSection() {
             </div>
           </div>
 
-          <div className="min-w-0 divide-y divide-[#103B32]/15 border-y border-[#103B32]/15 lg:col-span-7">
+          <div className="min-w-0 divide-y divide-[#103B32]/15 lg:col-span-7">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               return (

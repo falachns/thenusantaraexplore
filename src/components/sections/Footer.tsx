@@ -131,7 +131,7 @@ export function Footer() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/82 via-[#051814]/65 to-[#051814]/92" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-28">
           {/* Centered Top Brand Stack */}
           <div className="flex flex-col items-center text-center">
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -162,32 +162,32 @@ export function Footer() {
               />
             </div>
 
-            <DoubleGoldDivider className="mx-auto my-7 max-w-xs" />
+            <DoubleGoldDivider className="mx-auto my-8 w-full max-w-xs" />
           </div>
 
-          {/* Centered 3-Column Row: Contacts - Explore - Voyage Info */}
-          <div className="mx-auto grid max-w-5xl gap-10 text-center sm:grid-cols-3 lg:gap-12">
-            {/* Column 1: Contacts */}
+          {/* Left-Aligned 3-Column Grid Centered as Block: Contacts - Explore - Voyage Info */}
+          <div className="mx-auto grid max-w-5xl gap-10 text-left sm:grid-cols-3 lg:gap-12">
+            {/* Column 1: Contacts (same typography text-sm & vertical cadence mt-4 space-y-2.5) */}
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Contacts
               </h3>
-              <address className="mt-5 flex flex-col items-center space-y-3 text-xs not-italic text-[#D7E2DE]">
-                <p className="flex items-start justify-center gap-2">
+              <address className="mt-4 flex flex-col items-start space-y-2.5 text-sm not-italic text-[#D7E2DE]">
+                <p className="flex items-start gap-2.5">
                   <MapPin
-                    className="mt-0.5 size-3.5 shrink-0 text-[#C5A24E]"
+                    className="mt-1.5 size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
                   />
-                  <span>Jl. Perintis Kemerdekaan No. 1, Bandung 40117</span>
+                  <span className="py-0.5">Jl. Perintis Kemerdekaan No. 1, Bandung 40117</span>
                 </p>
-                <p className="flex items-center justify-center gap-2">
+                <p className="flex items-center gap-2.5">
                   <Phone
                     className="size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
                   />
-                  <span>Contact Center 121</span>
+                  <span className="py-0.5">Contact Center 121</span>
                 </p>
-                <p className="flex items-center justify-center gap-2">
+                <p className="flex items-center gap-2.5">
                   <Mail
                     className="size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
@@ -196,7 +196,7 @@ export function Footer() {
                     cs@kai.id
                   </FooterUnderlineLink>
                 </p>
-                <p className="flex items-center justify-center gap-2">
+                <p className="flex items-center gap-2.5">
                   <WhatsAppIcon className="size-3.5 shrink-0 text-[#C5A24E]" />
                   <FooterUnderlineLink href={WHATSAPP_URL} external>
                     NusEx Team · +62 8123456789
@@ -210,7 +210,7 @@ export function Footer() {
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Explore
               </h3>
-              <ul className="mt-5 flex flex-col items-center space-y-2.5 text-sm">
+              <ul className="mt-4 flex flex-col items-start space-y-2.5 text-sm">
                 <li>
                   <FooterUnderlineLink href="#about">Our Story</FooterUnderlineLink>
                 </li>
@@ -237,7 +237,7 @@ export function Footer() {
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Voyage Info
               </h3>
-              <ul className="mt-5 flex flex-col items-center space-y-2.5 text-sm">
+              <ul className="mt-4 flex flex-col items-start space-y-2.5 text-sm">
                 <li>
                   <FooterUnderlineLink href="#gallery">
                     Photo Gallery
