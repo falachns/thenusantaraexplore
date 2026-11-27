@@ -407,7 +407,7 @@ export function InquirySection({ preselectedCabin }: InquirySectionProps) {
                         estimatedPlan: e.target.value,
                       }))
                     }
-                    placeholder="e.g. Southern Corridor (Jakarta – Yogyakarta – Surabaya), Q4 2026…"
+                    placeholder="e.g. Jakarta – Yogyakarta – Banyuwangi (Flexible Charter), Q4 2026…"
                     className={reluxInputClasses}
                   />
                 </ReluxField>

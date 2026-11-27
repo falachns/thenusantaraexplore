@@ -196,47 +196,26 @@ export const EXPERIENCE_SLIDES: ExperienceSlide[] = [
 
 export const ROUTE_CORRIDORS: RouteCorridor[] = [
   {
-    id: "southern",
-    name: "Southern Cultural Corridor",
-    subtitle: "",
-    format: "Charter & Curated Open Trip",
-    duration: "Schedule confirmed per release [TBC]",
+    id: "flexible",
+    name: "Flexible Charter & Curated Journeys",
+    subtitle: "Custom routes tailored per voyage release [TBC]",
+    format: "Private Charter & Bespoke Open Trips",
+    duration: "Flexible multi-day itinerary [TBC]",
     stops: [
-      { city: "Jakarta (Gambir)", note: "VIP departure" },
+      { city: "Jakarta (Gambir)", note: "Capital VIP embarkation" },
       { city: "Bandung", note: "Priangan highlands" },
-      { city: "Yogyakarta", note: "Royal heritage" },
-      { city: "Solo Balapan", note: "Batik heartland" },
-      { city: "Surabaya (Gubeng)", note: "Eastern terminus" },
+      { city: "Yogyakarta", note: "Royal cultural heartland" },
+      { city: "Surabaya (Gubeng)", note: "Heritage coachworks hub" },
+      { city: "Banyuwangi", note: "Eastern archipelago gateway" },
     ],
     included: [
-      "Private sleeper cabin across the voyage",
+      "Customizable origin, stopovers & voyage pace",
       "Multi-course onboard dining & refreshments",
       "Lounge, live piano & panoramic carriage",
       "Dedicated train hospitality, no hotel check-in",
     ],
     image: "/images/nusantara-landscape.webp",
     imageAlt: "Scenic Indonesian coastal and mountain landscape representing Nusantara Explorer cultural destinations",
-  },
-  {
-    id: "northern",
-    name: "Northern Heritage Corridor",
-    subtitle: "",
-    format: "Private Charter & State Voyages",
-    duration: "Custom multi-day itinerary [TBC]",
-    stops: [
-      { city: "Jakarta (Gambir)", note: "Capital embarkation" },
-      { city: "Cirebon", note: "Batik crossroads" },
-      { city: "Semarang (Tawang)", note: "Heritage port" },
-      { city: "Surabaya (Pasar Turi)", note: "Eastern gateway" },
-    ],
-    included: [
-      "Tailored charter timings & stopovers",
-      "Bespoke dining & executive briefing setup",
-      "Private lounge & concierge service",
-      "Ground coordination upon request",
-    ],
-    image: "/images/dining-window.webp",
-    imageAlt: "View through the Grand Restaurant panoramic windows along Indonesia's railway corridor",
   },
 ];
 
@@ -460,7 +439,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "routes",
     question: "What routes and schedules are available?",
     answer:
-      "Voyages traverse Indonesia's Northern and Southern rail corridors linking Jakarta, Bandung, Cirebon, Semarang, Yogyakarta, Solo, and Surabaya. Exact dates and durations [TBC] are confirmed upon inquiry.",
+      "The Nusantara Explorer operates on a flexible customized routing model rather than a rigid daily schedule, connecting scenic destinations such as Jakarta, Bandung, Yogyakarta, Surabaya, and Banyuwangi. Exact routes and durations [TBC] are tailored upon inquiry.",
   },
   {
     id: "classes",

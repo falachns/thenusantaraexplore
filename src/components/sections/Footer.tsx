@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
-import { KawungEdgeBand } from "@/components/brand/KawungPattern";
+import { DoubleGoldDivider, KawungEdgeBand } from "@/components/brand/KawungPattern";
 import { LUXURY_EASE } from "@/components/motion/LuxuryMotion";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -74,22 +74,22 @@ const WHATSAPP_URL =
   "https://wa.me/628123456789?text=Hello%20NusEx%20Team%2C%20I%20would%20like%20to%20enquire%20about%20The%20Nusantara%20Explorer.";
 
 /**
- * Architectural Footer:
- * - Clearly visible atmospheric train coachwork photography beneath a balanced dark emerald scrim
- * - Row 1: KAI White + Danantara White logos; Row 2: The Nusantara Explorer gold wordmark below
- * - Icon-annotated Contact details including WhatsApp-linked NusEx Team (+62 8123456789)
- * - Clean stacked Bottom-Right Floating Group (@better-layout 12px gap): Back-to-Top (footer-only, borderless) + Floating WhatsApp Concierge
+ * Centered Unmask-Scroll Architectural Footer:
+ * - Unmask Curtain Reveal on tablet/desktop (`md:sticky md:bottom-0 md:z-0`) beneath `<main className="relative z-10">`
+ * - Visible Cabins-style coachwork backdrop with subtle darker emerald scrim
+ * - Centered vertical stack: White KAI + Danantara logos -> Gold Wordmark -> Batik Accent Divider (`DoubleGoldDivider`) -> Centered 3 columns (Contacts, Explore, Voyage Info)
+ * - Clean borderless Floating "Contact Team" WhatsApp button + footer-only borderless Back-to-Top
  */
 export function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
+  const bottomSentinelRef = useRef<HTMLDivElement>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    const el = footerRef.current;
+    const el = bottomSentinelRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setShowBackToTop(entry.isIntersecting),
-      { threshold: 0.05 }
+      { rootMargin: "320px 0px 0px 0px", threshold: 0 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -99,14 +99,26 @@ export function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const ensureFooterVisibleOnFocus = () => {
+    if (
+      window.innerWidth >= 768 &&
+      window.scrollY + window.innerHeight <
+        document.documentElement.scrollHeight - 24
+    ) {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <>
       <footer
-        ref={footerRef}
-        id="footer"
-        className="relative overflow-hidden border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE]"
+        onFocus={ensureFooterVisibleOnFocus}
+        className="relative z-0 overflow-hidden border-t border-[#C5A24E]/30 bg-[#051814] text-[#D7E2DE] md:sticky md:bottom-0"
       >
-        {/* Cabins-Inspired Visible Photography Backdrop with Darker Emerald Vignette */}
+        {/* Cabins-Style Visible Photography Backdrop with Darker Emerald Scrim */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           <img
             src="/images/train-exterior-kawung.webp"
@@ -116,57 +128,66 @@ export function Footer() {
             loading="lazy"
             className="h-full w-full transform-gpu object-cover object-center opacity-70"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/82 via-[#051814]/65 to-[#051814]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#051814]/82 via-[#051814]/65 to-[#051814]/92" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-          <div className="grid gap-10 sm:grid-cols-12 lg:gap-12">
-            {/* Brand & Icon-Annotated Contact Column */}
-            <div className="sm:col-span-12 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-4">
-                <img
-                  src="/brand/kai-logo-white.png"
-                  alt="KAI"
-                  width={64}
-                  height={28}
-                  className="h-7 w-auto object-contain"
-                />
-                <span aria-hidden="true" className="h-6 w-px bg-[#C5A24E]/45" />
-                <img
-                  src="/brand/danantara-logo-white.webp"
-                  alt="Danantara Indonesia"
-                  width={222}
-                  height={72}
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-24">
+          {/* Centered Top Brand Stack */}
+          <div className="flex flex-col items-center text-center">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <img
+                src="/brand/kai-logo-white.png"
+                alt="KAI"
+                width={64}
+                height={28}
+                className="h-7 w-auto object-contain"
+              />
+              <span aria-hidden="true" className="h-6 w-px bg-[#C5A24E]/45" />
+              <img
+                src="/brand/danantara-logo-white.webp"
+                alt="Danantara Indonesia"
+                width={222}
+                height={72}
+                className="h-7 w-auto object-contain"
+              />
+            </div>
 
-              <div className="mt-5">
-                <img
-                  src="/brand/wordmark-gold.png"
-                  alt="The Nusantara Explorer"
-                  width={280}
-                  height={21}
-                  className="h-4 w-auto object-contain sm:h-5"
-                />
-              </div>
+            <div className="mt-5 flex justify-center">
+              <img
+                src="/brand/wordmark-gold.png"
+                alt="The Nusantara Explorer"
+                width={320}
+                height={24}
+                className="h-5 w-auto object-contain sm:h-6"
+              />
+            </div>
 
-              <address className="mt-6 space-y-2.5 text-xs not-italic text-[#D7E2DE]">
-                <p className="flex items-start gap-2.5">
+            <DoubleGoldDivider className="mx-auto my-7 max-w-xs" />
+          </div>
+
+          {/* Centered 3-Column Row: Contacts - Explore - Voyage Info */}
+          <div className="mx-auto grid max-w-5xl gap-10 text-center sm:grid-cols-3 lg:gap-12">
+            {/* Column 1: Contacts */}
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
+                Contacts
+              </h3>
+              <address className="mt-5 flex flex-col items-center space-y-3 text-xs not-italic text-[#D7E2DE]">
+                <p className="flex items-start justify-center gap-2">
                   <MapPin
                     className="mt-0.5 size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
                   />
-                  <span>Jl. Perintis Kemerdekaan No. 1, Bandung 40117, Indonesia</span>
+                  <span>Jl. Perintis Kemerdekaan No. 1, Bandung 40117</span>
                 </p>
-                <p className="flex items-center gap-2.5">
+                <p className="flex items-center justify-center gap-2">
                   <Phone
                     className="size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
                   />
                   <span>Contact Center 121</span>
                 </p>
-                <p className="flex items-center gap-2.5">
+                <p className="flex items-center justify-center gap-2">
                   <Mail
                     className="size-3.5 shrink-0 text-[#C5A24E]"
                     aria-hidden="true"
@@ -175,7 +196,7 @@ export function Footer() {
                     cs@kai.id
                   </FooterUnderlineLink>
                 </p>
-                <p className="flex items-center gap-2.5">
+                <p className="flex items-center justify-center gap-2">
                   <WhatsAppIcon className="size-3.5 shrink-0 text-[#C5A24E]" />
                   <FooterUnderlineLink href={WHATSAPP_URL} external>
                     NusEx Team · +62 8123456789
@@ -184,12 +205,12 @@ export function Footer() {
               </address>
             </div>
 
-            {/* Navigation Column 1: Explore */}
-            <div className="sm:col-span-6 lg:col-span-3">
+            {/* Column 2: Explore */}
+            <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Explore
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-5 flex flex-col items-center space-y-2.5 text-sm">
                 <li>
                   <FooterUnderlineLink href="#about">Our Story</FooterUnderlineLink>
                 </li>
@@ -211,12 +232,12 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Navigation Column 2: Voyage Info (includes KAI Official Website) */}
-            <div className="sm:col-span-6 lg:col-span-3">
+            {/* Column 3: Voyage Info */}
+            <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A24E]">
                 Voyage Info
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-5 flex flex-col items-center space-y-2.5 text-sm">
                 <li>
                   <FooterUnderlineLink href="#gallery">
                     Photo Gallery
@@ -241,9 +262,9 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#C5A24E]/25 pt-8 text-xs text-[#D7E2DE] sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-center justify-center gap-3 border-t border-[#C5A24E]/25 pt-8 text-center text-xs text-[#D7E2DE]">
             <p>© 2026 The Nusantara Explorer</p>
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
               <FooterUnderlineLink href="/privacy-policy" nextLink>
                 Privacy Policy
               </FooterUnderlineLink>
@@ -259,7 +280,15 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Unified Floating Control Dock (12px clearance per @better-layout, Safe Area Inset aware) */}
+      {/* Non-sticky bottom sentinel: anchors #footer links & detects true bottom unmask zone */}
+      <div
+        ref={bottomSentinelRef}
+        id="footer"
+        aria-hidden="true"
+        className="pointer-events-none h-px w-full"
+      />
+
+      {/* Unified Floating Control Dock (12px gap per @better-layout, Safe Area aware, Borderless) */}
       <div
         style={{
           bottom: "max(1.25rem, env(safe-area-inset-bottom))",
@@ -289,12 +318,12 @@ export function Footer() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Contact NusEx Team via WhatsApp (+62 8123456789)"
-          className="inline-flex h-11 items-center gap-2.5 rounded-none border border-[#C5A24E]/80 bg-[#092620]/95 px-3.5 text-[#DFC378] shadow-[0_8px_28px_rgba(5,24,20,0.5)] backdrop-blur-md transition-[background-color,border-color,color] duration-200 hover:border-[#C5A24E] hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E]"
+          aria-label="Contact Team via WhatsApp (+62 8123456789)"
+          className="inline-flex h-11 items-center gap-2.5 rounded-none bg-[#092620]/95 px-4 text-[#DFC378] shadow-[0_8px_28px_rgba(5,24,20,0.55)] backdrop-blur-md transition-[background-color,color] duration-200 hover:bg-[#C5A24E] hover:text-[#051814] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A24E]"
         >
           <WhatsAppIcon className="size-4 shrink-0" />
           <span className="hidden text-[11px] font-medium uppercase tracking-[0.16em] sm:inline">
-            WhatsApp
+            Contact Team
           </span>
         </a>
       </div>

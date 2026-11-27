@@ -18,7 +18,10 @@ export default function HomePage() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col overflow-x-clip bg-[#092620]">
       <Navbar />
-      <main id="main-content" className="w-full min-w-0 flex-1">
+      <main
+        id="main-content"
+        className="relative z-10 w-full min-w-0 flex-1 bg-[#092620] shadow-[0_24px_60px_rgba(5,24,20,0.95)]"
+      >
         <HeroSection />
         <StoryExperienceSection />
         <JourneyRoutesSection />
